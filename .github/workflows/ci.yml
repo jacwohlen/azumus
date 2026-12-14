@@ -188,8 +188,8 @@ jobs:
         run: supabase db lint
 
       # Supabase's security advisors (the same lints as the dashboard) on the
-      # fresh database: a table without RLS, an exposed view or a new
-      # SECURITY DEFINER function callable by anon fails the PR unless
+      # fresh database: a table without RLS, a view exposing auth.users or a
+      # function without search_path fails the PR unless
       # supabase/checks/advisors_accepted.json accepts it with a reason
       - name: Check Supabase security advisors
         run: >-

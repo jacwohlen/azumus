@@ -23,14 +23,15 @@ Each of these fails the pull request:
 - **Database checks** (`db-validate` in `.github/workflows/ci.yml`): RLS and
   access rules per feature (`supabase/checks/*.sql`) and `supabase db lint`.
 - **Supabase security advisors** (`db-validate`): `supabase db advisors`, the
-  same lints as the dashboard, on the fresh database built from the
-  migrations. A WARN or ERROR finding (a table without RLS, a view exposing
-  `auth.users`, a SECURITY DEFINER function callable by anon, a function
-  without `search_path`) fails the PR unless
-  `supabase/checks/advisors_accepted.json` accepts it with a reason
-  (`scripts/security/check-advisors.mjs`). Keep that list in step with the
-  baseline of the weekly advisor check, which still runs on prod for the
-  platform findings CI cannot see (Postgres version, auth settings).
+  database lints behind the dashboard's advisors, on the fresh database built
+  from the migrations. A WARN or ERROR finding (a table without RLS, a view
+  exposing `auth.users` or bypassing RLS, a function without `search_path`)
+  fails the PR unless `supabase/checks/advisors_accepted.json` accepts it with
+  a reason (`scripts/security/check-advisors.mjs`). The local CLI does not run
+  every lint the hosted advisors do (not the SECURITY DEFINER exposure lints,
+  nor platform findings such as the Postgres version), so the weekly advisor
+  check on prod stays; who may call a SECURITY DEFINER function is checked by
+  `supabase/checks/member_data.sql`.
 
 CodeQL also runs weekly (Thursday) on `main`, so new queries reach code that
 did not change. Its findings are listed in the repository's Security tab

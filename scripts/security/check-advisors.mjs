@@ -17,7 +17,7 @@ const raw = readFileSync(0, 'utf8');
 function findLints(value) {
   if (Array.isArray(value)) return value;
   if (value && typeof value === 'object') {
-    for (const key of ['lints', 'advisors', 'issues', 'result', 'data']) {
+    for (const key of ['results', 'lints', 'advisors', 'issues', 'data']) {
       if (Array.isArray(value[key])) return value[key];
     }
   }
@@ -61,8 +61,10 @@ for (const [key, count] of [...summary].sort()) console.log(`  ${key}: ${count}`
 const unused = accepted.filter(
   (a) => a.object !== '*' && !lints.some((l) => l.name === a.lint && objectOf(l) === a.object)
 );
-for (const a of unused) {
-  console.log(`Note: accepted ${a.lint} for ${a.object} no longer occurs; remove the entry.`);
+if (unused.length) {
+  // The local CLI does not run every lint the hosted advisors do (e.g. the
+  // SECURITY DEFINER exposure lints), so an unused entry is not an error.
+  console.log(`(${unused.length} accepted entries did not occur in this run.)`);
 }
 
 if (failing.length) {
