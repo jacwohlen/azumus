@@ -1,0 +1,28 @@
+name: Workflow security
+
+# zizmor audits the GitHub Actions workflows for template injection, token
+# permissions, credential persistence and unpinned actions. Findings go to
+# the Security tab (Code scanning) and fail the PR. See docs/SECURITY_CHECKS.md.
+
+on:
+  push:
+    branches: [main, prod]
+  pull_request:
+    branches: [main, prod]
+
+permissions:
+  contents: read
+
+jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
