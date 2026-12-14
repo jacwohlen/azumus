@@ -1,0 +1,26 @@
+name: Dependency review
+
+# Fails a pull request that adds or updates a dependency (npm, pip, GitHub
+# Actions) to a version with a known high or critical vulnerability.
+# Complements Dependabot, which only looks at what is already on main.
+# See docs/SECURITY_CHECKS.md.
+
+on:
+  pull_request:
+    branches: [main, prod]
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high

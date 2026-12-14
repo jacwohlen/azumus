@@ -1,0 +1,45 @@
+name: CodeQL
+
+# Static analysis of the app (TypeScript/Svelte), the Webling sync (Python)
+# and the workflows themselves. Findings appear in the repository's Security
+# tab and as annotations on the pull request. See docs/SECURITY_CHECKS.md.
+
+on:
+  push:
+    branches: [main, prod]
+  pull_request:
+    branches: [main, prod]
+  schedule:
+    # Weekly, so new CodeQL queries also run on code that did not change
+    - cron: '23 4 * * 4'
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [javascript-typescript, python, actions]
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+          queries: security-extended
+
+      - uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
