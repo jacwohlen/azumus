@@ -20,11 +20,16 @@ on:
     paths:
       - 'supabase/**'
 
+# Reads the check runs of the PR's head commit, nothing else
+permissions:
+  checks: read
+  contents: read
+
 jobs:
   preview-branch:
     runs-on: ubuntu-latest
     steps:
-      - uses: fountainhead/action-wait-for-check@v1.2.0
+      - uses: fountainhead/action-wait-for-check@5a908a24814494009c4bb27c242ea38c93c593be # v1.2.0
         id: check
         with:
           checkName: Supabase Preview
