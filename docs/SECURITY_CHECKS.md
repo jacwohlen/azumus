@@ -7,16 +7,40 @@ only what CI cannot see (production logs, accounts, the live database).
 
 ## On every pull request (CI)
 
-| Check             | Workflow                                    | What it catches                                                                                                                                                           | Fails the PR                          |
-| ----------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| CodeQL            | `.github/workflows/codeql.yml`              | Static analysis (`security-extended` queries) of TypeScript/Svelte, the Webling sync (Python) and the workflows: XSS, injection, open redirects, unsafe workflow patterns | Yes, on a new alert of error severity |
-| Dependency review | `.github/workflows/dependency-review.yml`   | A PR that adds or updates an npm, pip or Actions dependency to a version with a known high or critical advisory                                                           | Yes                                   |
-| Database checks   | `db-validate` in `.github/workflows/ci.yml` | RLS and access rules per feature (`supabase/checks/*.sql`), `supabase db lint`                                                                                            | Yes                                   |
+Each of these fails the pull request:
+
+- **CodeQL** (`.github/workflows/codeql.yml`): static analysis with the
+  `security-extended` queries of TypeScript/Svelte, the Webling sync (Python)
+  and the workflows, for XSS, injection, open redirects and unsafe workflow
+  patterns. Fails on a new alert of error severity.
+- **Dependency review** (`.github/workflows/dependency-review.yml`): a PR that
+  adds or updates an npm, pip or Actions dependency to a version with a known
+  high or critical advisory.
+- **Workflow security** (`.github/workflows/zizmor.yml`): zizmor audits the
+  workflows and `dependabot.yml` for template injection, broad token
+  permissions, persisted credentials, unpinned actions and a missing
+  Dependabot cooldown (see Workflow rules below).
+- **Database checks** (`db-validate` in `.github/workflows/ci.yml`): RLS and
+  access rules per feature (`supabase/checks/*.sql`) and `supabase db lint`.
 
 CodeQL also runs weekly (Thursday) on `main`, so new queries reach code that
 did not change. Its findings are listed in the repository's Security tab
 (Code scanning). To dismiss a false positive, dismiss the alert there with a
 reason; do not add suppression comments to the code without one.
+
+## Workflow rules
+
+The Webling sync and the demo reset run in Actions with production and demo
+secrets, so the workflows follow zizmor's rules:
+
+- Every workflow sets `permissions: contents: read` at the top; a job that
+  needs more asks for it itself.
+- Every `actions/checkout` sets `persist-credentials: false`.
+- Every action is pinned to a commit SHA with the version as a comment
+  (`uses: actions/checkout@<sha> # v7.0.1`); Dependabot updates both.
+- Dependabot waits 7 days (`cooldown`) before proposing a new release, so a
+  hijacked version is usually pulled before it reaches us. Security updates
+  are not delayed.
 
 ## Repository settings
 
