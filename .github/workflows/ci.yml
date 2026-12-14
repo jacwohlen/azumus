@@ -187,6 +187,15 @@ jobs:
       - name: Lint database schema
         run: supabase db lint
 
+      # Supabase's security advisors (the same lints as the dashboard) on the
+      # fresh database: a table without RLS, an exposed view or a new
+      # SECURITY DEFINER function callable by anon fails the PR unless
+      # supabase/checks/advisors_accepted.json accepts it with a reason
+      - name: Check Supabase security advisors
+        run: >-
+          supabase db advisors --type security --level info --output-format json
+          | node scripts/security/check-advisors.mjs
+
       # Who may read what (member accounts need an active or passive
       # membership): every lifecycle case as member, admin and sync, in one
       # transaction that is rolled back; a failed check stops with its name
