@@ -153,7 +153,7 @@ jobs:
         with:
           # Pinned: keep in step with the supabase devDependency (CLI 3.0
           # renamed [inbucket] to [local_smtp] in config.toml).
-          version: 3.1.0
+          version: 3.5.0
           # Resolving "latest" hits the GitHub API; without a token the runner's
           # shared unauthenticated quota can be exhausted and the job dies in setup.
           github-token: ${{ secrets.GITHUB_TOKEN }}
