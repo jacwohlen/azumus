@@ -19,7 +19,12 @@ Each of these fails the pull request:
 - **Workflow security** (`.github/workflows/zizmor.yml`): zizmor audits the
   workflows and `dependabot.yml` for template injection, broad token
   permissions, persisted credentials, unpinned actions and a missing
-  Dependabot cooldown (see Workflow rules below).
+  Dependabot cooldown (see Workflow rules below). Before it, actionlint checks
+  that GitHub can load every workflow: a duplicate or unknown key makes GitHub
+  reject the whole file without any failing check (the demo reset was broken
+  that way for a week after PR 281). actionlint is downloaded at a fixed
+  version and checked against its SHA-256 in the workflow; Dependabot does not
+  update it, so bump `ACTIONLINT_VERSION` and `ACTIONLINT_SHA256` by hand.
 - **Database checks** (`db-validate` in `.github/workflows/ci.yml`): RLS and
   access rules per feature (`supabase/checks/*.sql`) and `supabase db lint`.
 - **Supabase security advisors** (`db-validate`): `supabase db advisors`, the
