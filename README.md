@@ -337,7 +337,12 @@ Contributions are welcome! This project is designed to help martial arts clubs a
 
 ## License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+Copyright (C) 2023-2026 Andreas Schmid
+
+Azumus is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License, version 3 (`AGPL-3.0-only`), see [LICENSE](LICENSE).
+If you run a modified version as a service for others, the AGPL requires you to offer them
+the source code of your version.
 
 ## Support
 
