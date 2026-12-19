@@ -51,6 +51,13 @@ The demo it links to (demo.azumus.ch) is described in
    [`scripts/marketing-screenshots.mjs`](../scripts/marketing-screenshots.mjs)
    (`--lang en` for the English ones and `assets/og-image-en.png`) whenever
    the app's look changes.
+4. **Photos and icons**: the dojo photos in `public/photos/` (a made-up
+   club, no real people) and the line icons inlined in the home pages were
+   generated with Nano Banana 3 through Higgsfield (December 2026). Icons
+   use `stroke="currentColor"`, so they follow the light/dark colours; a new
+   photo goes in as a 1600 and a 960 px wide WebP with `srcset`, outside
+   `public/img/` (that folder holds only app screenshots, which the tests
+   compare between the languages).
 
 ## Releasing
 
