@@ -1829,6 +1829,23 @@
       "no": "–",
       "trainingsNote": "Every training with a check-in in the period. Part.: participants checked in, without trainers and assistants.",
       "coachingNoteDetail": "Part.: participants checked in, without coaches; the coaching days per coach in brackets."
+    },
+    "oauthConsent": {
+      "title": "Connect an AI assistant",
+      "heading": "{client} wants to access Azumus",
+      "intro": "If you agree, {client} can read {club}'s data in Azumus with your rights: trainings and attendance, members, events, the training plan and, for admins, the activity report.",
+      "reads": "The assistant only reads what you can see in Azumus. Azumus never hands out contact data, notes or photos.",
+      "readOnly": "It cannot change anything: Azumus allows no changes through this connection.",
+      "personalData": "What you ask, and the answers, go to the assistant's provider. Only ask what you need for your role in the club.",
+      "notStaff": "Only approved trainers, viewers and admins can connect an AI assistant to Azumus. Your account is not one of them.",
+      "signedInAs": "Signed in as",
+      "returnsTo": "Returns to",
+      "approve": "Allow",
+      "deny": "Deny",
+      "failed": "That did not work. Start connecting again in the assistant.",
+      "expiredTitle": "Request expired",
+      "expiredMessage": "This request is no longer valid. Start connecting again in the AI assistant.",
+      "revoke": "You can disconnect at any time in the assistant."
     }
   },
   "components": {

@@ -1829,6 +1829,23 @@
       "no": "–",
       "trainingsNote": "Alle Trainings mit Check-in im Zeitraum. Teiln.: eingecheckte Teilnehmende ohne Trainer und Hilfstrainer.",
       "coachingNoteDetail": "Teiln.: eingecheckte Teilnehmende ohne Coaches; in Klammern die Coaching-Tage pro Coach."
+    },
+    "oauthConsent": {
+      "title": "KI-Assistent verbinden",
+      "heading": "{client} möchte auf Azumus zugreifen",
+      "intro": "Wenn du zustimmst, kann {client} die Daten von {club} in Azumus lesen, mit deinen Rechten: Trainings und Anwesenheit, Mitglieder, Anlässe, den Trainingsplan und, für Administratoren, die Einsätze.",
+      "reads": "Der Assistent liest nur, was du in Azumus auch siehst. Kontaktdaten, Notizen und Fotos gibt Azumus nicht heraus.",
+      "readOnly": "Er kann nichts ändern: Azumus lässt über diese Verbindung keine Änderungen zu.",
+      "personalData": "Was du fragst, geht samt den Antworten an den Anbieter des Assistenten. Frag nur, was du für deine Aufgabe im Verein brauchst.",
+      "notStaff": "Nur freigegebene Trainer, Betrachter und Administratoren können einen KI-Assistenten mit Azumus verbinden. Dein Konto gehört nicht dazu.",
+      "signedInAs": "Angemeldet als",
+      "returnsTo": "Zurück zu",
+      "approve": "Zulassen",
+      "deny": "Ablehnen",
+      "failed": "Das hat nicht geklappt. Starte die Verbindung im Assistenten neu.",
+      "expiredTitle": "Anfrage abgelaufen",
+      "expiredMessage": "Diese Anfrage ist nicht mehr gültig. Starte die Verbindung im KI-Assistenten neu.",
+      "revoke": "Du kannst die Verbindung jederzeit im Assistenten trennen."
     }
   },
   "components": {

@@ -4,12 +4,17 @@ import { PUBLIC_MODE } from '$app/env/public';
 import { homePath } from '#lib/roles.ts';
 import { demoAccountFor } from '#lib/server/demoAccounts.ts';
 import { demoSignInLimiter } from '#lib/server/demoRateLimit.ts';
+import { takeConsent } from '#lib/server/oauthConsent.ts';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ parent }) => {
+export const load: PageServerLoad = async ({ parent, cookies }) => {
   // The root layout has the profile and, for member accounts, my_access()
   const { session, userProfile, access } = await parent();
   if (!session) return {};
+
+  // Signed in to connect an AI assistant (/oauth/consent): back there
+  const consent = takeConsent(cookies);
+  if (consent) redirect(303, consent);
 
   redirect(303, homePath(userProfile, access));
 };

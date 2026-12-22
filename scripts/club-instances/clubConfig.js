@@ -197,7 +197,11 @@ export function authConfig(club, op, signInCodeTemplate) {
     smtp_admin_email: op.smtp.senderEmail,
     smtp_sender_name: `${club.name} (Azumus)`,
     smtp_max_frequency: 60,
-    rate_limit_email_sent: 30
+    rate_limit_email_sent: 30,
+    // The OAuth server for AI assistants on /mcp (docs/MCP.md)
+    oauth_server_enabled: true,
+    oauth_server_authorization_path: '/oauth/consent',
+    oauth_server_allow_dynamic_registration: true
   };
 }
 

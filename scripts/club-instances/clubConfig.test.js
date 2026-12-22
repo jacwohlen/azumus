@@ -87,6 +87,19 @@ describe('authConfig', () => {
     expect(config.mailer_templates_magic_link_content).toBe('<p/>');
     expect(config.smtp_sender_name).toBe('Judo Club Muster (Azumus)');
   });
+
+  it('turns on the OAuth server for the MCP server, with the app’s consent page', () => {
+    const config = authConfig(
+      parseClubFile(validClub, 'judo-muster'),
+      parseOperatorEnv(operatorEnv),
+      '<p/>'
+    );
+    expect(config).toMatchObject({
+      oauth_server_enabled: true,
+      oauth_server_authorization_path: '/oauth/consent',
+      oauth_server_allow_dynamic_registration: true
+    });
+  });
 });
 
 describe('siteEnv', () => {
