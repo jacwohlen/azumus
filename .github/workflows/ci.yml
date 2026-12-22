@@ -204,6 +204,13 @@ jobs:
           psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
           -v ON_ERROR_STOP=1 -q -f supabase/checks/member_access.sql
 
+      # AI assistants through the MCP server (docs/MCP.md): a token issued to
+      # an OAuth client reads as its account may but never writes
+      - name: Check MCP read-only tokens
+        run: >-
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+          -v ON_ERROR_STOP=1 -q -f supabase/checks/mcp_read_only.sql
+
       # What member accounts see of other members (badges, grades, medals and
       # photos of the club's members only, staff everything), probed over
       # every table, view and RPC; fails for an API function bypassing RLS

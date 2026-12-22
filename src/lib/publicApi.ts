@@ -103,7 +103,7 @@ export type DateRange = { from: string; to: string };
  * from and to (YYYY-MM-DD, inclusive) of a request, at most MAX_RANGE_DAYS
  * apart; defaults: from as given, to `days` days from from
  */
-function parseRange(
+export function parseRange(
   params: URLSearchParams,
   defaultFrom: string,
   defaultDays: number
@@ -162,7 +162,7 @@ export interface ApiTrainingPlanData {
 }
 
 /** "18.00", "18:00:00" → "18:00", null when it is no time */
-function time(value: string | null | undefined): string | null {
+export function time(value: string | null | undefined): string | null {
   const minutes = parseTime(value);
   if (minutes == null) return null;
   const pad = (n: number) => String(n).padStart(2, '0');
