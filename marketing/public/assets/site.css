@@ -416,6 +416,46 @@ p {
   margin-bottom: 0.4rem;
 }
 
+/* Photos: wide, rounded, cropped taller on small screens */
+
+.photo {
+  margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius-container);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  background: var(--line);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: 70% 50%;
+}
+
+@media (min-width: 48rem) {
+  .photo img {
+    aspect-ratio: 1600 / 686;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .photo img {
+    filter: brightness(0.88);
+  }
+}
+
+:root.dark .photo img {
+  filter: brightness(0.88);
+}
+
+.feature + .photo,
+.photo + .feature {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
 /* Feature rows: text + screenshot, alternating */
 
 .feature {
@@ -514,7 +554,12 @@ p {
   border-radius: var(--radius-container);
   background: var(--color-secondary-100);
   margin-bottom: 0.9rem;
-  font-size: 1.35rem;
+  color: var(--accent-strong);
+}
+
+.icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 @media (prefers-color-scheme: dark) {
