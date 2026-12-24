@@ -31,7 +31,10 @@ async function layout(userProfile: object) {
   const data = await serverLoad({
     parent,
     depends: () => {},
-    locals: { supabase: mockSupabase }
+    locals: {
+      supabase: mockSupabase,
+      safeGetSession: async () => ({ session: {}, user: { id: 'u1' } })
+    }
   } as never);
   return (await load({ data, parent } as never)) as {
     integrationAlert: boolean;
@@ -89,6 +92,20 @@ describe('dashboard layout: integrations', () => {
     expect(mockSupabase.from).toHaveBeenCalledWith('integration_member_groups');
     expect(integrationConfig.loaded).toBe(true);
     expect(integrationConfig.groupHidden.get('Vorstand')).toBe(true);
+  });
+
+  it('asks nothing about the catalog without a session (anon has no grant)', async () => {
+    answer(status(ok));
+    const data = await serverLoad({
+      parent: async () => ({ session: null, userProfile: null, access: null }),
+      depends: () => {},
+      locals: {
+        supabase: mockSupabase,
+        safeGetSession: async () => ({ session: null, user: null })
+      }
+    } as never);
+    expect(data).toMatchObject({ integrationConfig: null, pendingUsers: 0 });
+    expect(mockSupabase.from).not.toHaveBeenCalled();
   });
 
   it('leaves the admin badges to the server: the universal load asks no more', async () => {

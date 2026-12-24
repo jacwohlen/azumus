@@ -10,6 +10,10 @@ events. The third is the _Einsätze_ report admins see in the app
 treasurer's program. More endpoints follow the same rules: versioned path, API key with
 scopes, JSON, only what the key's scope names.
 
+For AI assistants such as Claude there is the MCP server at `/mcp`
+(`docs/MCP.md`): the same views and more, but signed in as a person with
+their rights, not with an API key.
+
 ## Browsing and trying the API
 
 Every instance documents its API itself:

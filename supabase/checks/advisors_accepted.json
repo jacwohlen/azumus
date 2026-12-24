@@ -1,0 +1,80 @@
+{
+  "$comment": "Supabase security advisor findings accepted by design. scripts/security/check-advisors.mjs fails CI for any WARN or ERROR finding not listed here. Each entry: the lint name, the object it names (schema.name, or * for every object) and why it is accepted. Keep in step with the baseline of the weekly advisor check on prod.",
+  "accepted": [
+    {
+      "lint": "function_search_path_mutable",
+      "object": "public.member_grants_access",
+      "reason": "No search_path on purpose so Postgres can inline it; every name is schema-qualified (20261027120000_member_access_requires_membership.sql)."
+    },
+    {
+      "lint": "authenticated_security_definer_function_executable",
+      "object": "*",
+      "reason": "Each function checks the caller inside; supabase/checks/member_data.sql fails for one that bypasses RLS without a listed guard."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.api_activity_report",
+      "reason": "API endpoint, starts with api_key_use(p_key, scope)."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.api_event_participants",
+      "reason": "API endpoint, starts with api_key_use(p_key, scope)."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.api_events",
+      "reason": "API endpoint, starts with api_key_use(p_key, scope)."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.api_training_plan",
+      "reason": "API endpoint, starts with api_key_use(p_key, scope)."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.calendar_feed",
+      "reason": "The secret feed token is the only key (supabase/checks/calendar_feeds.sql)."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.cancel_trial",
+      "reason": "Trial status page, keyed by the candidate's secret token."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.complete_trial_email",
+      "reason": "Trial e-mail flow, keyed by the candidate's secret token."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.confirm_trial",
+      "reason": "Trial status page, keyed by the candidate's secret token."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.get_trial_status",
+      "reason": "Trial status page, keyed by the candidate's secret token."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.register_trial",
+      "reason": "Public trial registration form."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.is_admin",
+      "reason": "Role check used by RLS; returns false for anon."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.is_approved_user",
+      "reason": "Role check used by RLS; returns false for anon."
+    },
+    {
+      "lint": "anon_security_definer_function_executable",
+      "object": "public.is_writer",
+      "reason": "Role check used by RLS; returns false for anon."
+    }
+  ]
+}
