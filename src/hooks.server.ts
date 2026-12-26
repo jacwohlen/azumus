@@ -16,9 +16,15 @@ import { parseUserLocale, USER_LOCALE_COOKIE } from '#lib/userLocale.ts';
 import { fallbackLocaleFor, setAppLocale } from '#lib/i18n/appLocale.ts';
 
 // Error reports from the server, see docs/ERROR_MONITORING.md.
-Sentry.init(
-  sentryOptions(PUBLIC_SENTRY_DSN, __NETLIFY_CONTEXT__, PUBLIC_SENTRY_TRACES_SAMPLE_RATE)
-);
+Sentry.init({
+  ...sentryOptions(PUBLIC_SENTRY_DSN, __NETLIFY_CONTEXT__, PUBLIC_SENTRY_TRACES_SAMPLE_RATE),
+  // No runtime module hook: on Node 22 every module the function loads then
+  // passes through Sentry's loader hook, which made each cold start of the
+  // Netlify function about a third slower (docs/PERFORMANCE.md). It only adds
+  // spans for libraries such as the Anthropic and MCP SDKs; errors, requests
+  // and the fetch calls to Supabase are traced without it.
+  enableRuntimeChannelInjection: false
+});
 
 // This deploy's Supabase (a preview branch's on Deploy Previews), see
 // src/lib/server/preconnect.ts

@@ -144,6 +144,20 @@ and most frequent statements).
    connection". (In a sandbox behind a proxy that opens a new connection
    per request, the gain does not show.)
 
+6. **The server function starts quickly.** With little traffic most page
+   loads meet a cold Netlify function: in Sentry (30 days to 26.12.2026)
+   the browser waited 1.4 s (p75) for the dashboard's first byte while the
+   server worked 0.2–0.8 s. Sentry's server SDK registers a runtime module
+   hook that every module of the function then passes through; on Node 22
+   that made the start about a third slower (locally 320 → 235 ms to the
+   first answer, 15 → 3 ms for the first visit of another route).
+   `hooks.server.ts` turns it off (`enableRuntimeChannelInjection: false`).
+   It only adds spans for libraries such as the Anthropic and MCP SDKs;
+   errors, server requests and the fetch calls to Supabase are traced
+   without it. Measure the start with a production build: import
+   `.netlify/v1/functions/sveltekit-render.mjs` in Node and time the first
+   and second request.
+
 ## Known, not changed
 
 - **Check-in writes**: an insert into `logs` takes about 25 ms in the

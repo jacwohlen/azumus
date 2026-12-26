@@ -42,8 +42,13 @@ export function sentryOptions(
       stackFrameVariables: false
     },
     beforeSend: scrubEvent,
-    // Transaction names and spans contain URLs too; request URLs (Supabase's
-    // filters) also lose their query values, which can hold a name
+    // Spans carry URLs too (url.full, url.path, span names): secret tokens in
+    // paths (calendar feeds, trial status), e-mail addresses, and Supabase's
+    // filter values, which can hold a name. Sentry 11 streams spans one by
+    // one (traceLifecycle 'stream', the default) and then only calls
+    // beforeSendSpan, never beforeSendTransaction; the latter stays for the
+    // static lifecycle.
+    beforeSendSpan: scrubTransaction,
     beforeSendTransaction: scrubTransaction
   };
 }

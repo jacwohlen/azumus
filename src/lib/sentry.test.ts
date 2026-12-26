@@ -53,6 +53,31 @@ describe('browserBeforeSend', () => {
 });
 
 describe('sentryOptions', () => {
+  it('scrubs streamed spans: tokens in paths, e-mails and filter values', () => {
+    const { beforeSendSpan } = sentryOptions('https://key@o0.ingest.de.sentry.io/0', 'production');
+    // The shape Sentry 11 passes with traceLifecycle 'stream' (the default)
+    const span = {
+      trace_id: 't',
+      span_id: 's',
+      name: 'GET https://x.supabase.co/rest/v1/members?select=id&lastname=eq.Muster',
+      start_timestamp: 0,
+      status: 'ok' as const,
+      is_segment: true,
+      attributes: {
+        'url.full': 'https://admin.example/api/calendar/SECRET123/mine.ics?email=anna@example.ch',
+        'url.path': '/probetraining/status/00000000-0000-4000-8000-000000000001',
+        'url.query': 'select=id&lastname=eq.Muster'
+      }
+    };
+    const json = JSON.stringify(beforeSendSpan(span));
+    expect(json).not.toContain('SECRET123');
+    expect(json).not.toContain('00000000-0000-4000-8000-000000000001');
+    expect(json).not.toContain('anna');
+    expect(json).not.toContain('Muster');
+    expect(json).toContain('/api/calendar/[token]/mine.ics');
+    expect(json).toContain('select=id');
+  });
+
   it('collects no personal data: no bodies, AI prompts or stack frame variables', () => {
     const { dataCollection } = sentryOptions('https://key@o0.ingest.de.sentry.io/0', 'production');
     expect(dataCollection).toMatchObject({

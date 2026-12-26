@@ -22,9 +22,15 @@ Without `PUBLIC_SENTRY_DSN` nothing is sent (local development, tests, CI).
 With `PUBLIC_SENTRY_TRACES_SAMPLE_RATE` (default `0.2`, `0` turns it off)
 a share of page loads, navigations and server requests is sent as a trace:
 Web Vitals, load functions and the Supabase requests of the page. See
-`docs/PERFORMANCE.md`. Query values in request URLs are filtered
-(`scrubTransaction` in `src/lib/sentryScrub.ts`): Supabase's filters carry
-names and e-mail addresses.
+`docs/PERFORMANCE.md`. Every span is scrubbed like an error report, and
+query values in its URLs are filtered too (`scrubTransaction` in
+`src/lib/sentryScrub.ts`): Supabase's filters carry names and e-mail
+addresses, and `url.full` / `url.path` the calendar feed and trial status
+tokens. Sentry 11 streams spans one by one (`traceLifecycle: 'stream'`, the
+default) and then calls only `beforeSendSpan`, never
+`beforeSendTransaction`: `src/lib/sentry.ts` sets both, and
+`sentry.test.ts` checks the streamed span shape. Check a new Sentry major
+version for a changed hook.
 
 ## Privacy
 
