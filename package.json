@@ -71,6 +71,6 @@
     "@anthropic-ai/sdk": "1.23.0",
     "@sentry/sveltekit": "^11.28.0",
     "@supabase/ssr": "^0.12.7",
-    "nodemailer": "^10.6.8"
+    "nodemailer": "^11.1.0"
   }
 }
