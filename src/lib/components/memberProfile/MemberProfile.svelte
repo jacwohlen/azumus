@@ -156,12 +156,7 @@
             <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
               {#each achievements.currentGrades as g (g.section)}
                 <span class="inline-flex items-center gap-2 text-sm" title={g.grade}>
-                  <BeltStrip
-                    color={g.beltColor}
-                    color2={g.beltColor2}
-                    isDan={g.isDan}
-                    grade={g.grade}
-                  />
+                  <BeltStrip color={g.beltColor} color2={g.beltColor2} stripes={g.stripes} />
                   <span class="font-semibold">{g.grade}</span>
                   <span class="text-surface-600-400">{g.section}</span>
                 </span>

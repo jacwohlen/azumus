@@ -281,22 +281,23 @@ function sameAsRecorded(examDate: string, written: string, recorded: string): bo
   return isPartialDate(written) ? recorded.startsWith(written) : true;
 }
 
-/** The section of the pass the assistant is offered for ("Judo-Pass einlesen") */
-const PASS_SECTION = 'Judo';
-
 /**
- * The section the pass is reviewed in: the model's, else Judo (the
- * assistant reads the Judo pass), else the member's current one, else the
+ * The section the pass is reviewed in: the model's, else the club's first
+ * section with a ladder (its main sport, whose pass the assistant reads:
+ * `clubConfig.sections` in order), else the member's current one, else the
  * first. Never the member's first section by the alphabet just because the
- * model left the section open: a Judo pass would map to the Aikido ladder.
+ * model left the section open: a pass of the main sport would map to
+ * another sport's ladder.
  */
 export function initialSection(
   proposal: GradesProposal,
   ladders: Map<string, GradeDefinition[]>,
-  current: MemberCurrentGrade[]
+  current: MemberCurrentGrade[],
+  clubSections: string[] = []
 ): string {
   if (ladders.has(proposal.section)) return proposal.section;
-  if (ladders.has(PASS_SECTION)) return PASS_SECTION;
+  const main = clubSections.find((s) => ladders.has(s));
+  if (main) return main;
   return current.find((g) => ladders.has(g.section))?.section ?? [...ladders.keys()][0] ?? '';
 }
 

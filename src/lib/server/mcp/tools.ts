@@ -763,7 +763,7 @@ export const TOOLS: readonly Tool[] = [
   tool(
     'list_trainings',
     'List trainings',
-    'All trainings of the club with id, title, section (e.g. Judo), weekday, start and end ' +
+    'All trainings of the club with id, title, section (a sport or group of the club), weekday, start and end ' +
       'time, age range, main trainer and whether the training plan covers it. Use it to find ' +
       'training ids, e.g. for "Kindertraining".',
     {},

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trainerIcon } from '#lib/trainerIcon.ts';
   import { error as err } from '@sveltejs/kit';
   import Fa from 'svelte-fa';
   import {
@@ -66,7 +67,7 @@
               <span class="chip preset-tonal-success text-xs">
                 <img
                   class="inline-block w-3"
-                  src="/judo-icon.svg"
+                  src={trainerIcon}
                   alt={$_('page.users.role.trainer')}
                 />
                 <span class="ml-0.5">{i.totalTrainerCount}</span>

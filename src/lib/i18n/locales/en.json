@@ -20,7 +20,7 @@
       "settings": "Settings",
       "myProfile": "My profile",
       "js": "J+S export",
-      "exams": "Gradings",
+      "exams": "[[Exams]]",
       "assistant": "Data assistant",
       "integrations": "Integrations",
       "integrationsAlert": "An integration needs your attention",
@@ -49,7 +49,7 @@
       "unlinked": "No member linked",
       "roleLabel": "Role",
       "memberLabel": "Linked member",
-      "examRoleLabel": "Exam role (gradings)",
+      "examRoleLabel": "Exam role ([[exams]])",
       "you": "You",
       "selfLocked": "You cannot change your own role or status",
       "pendingCount": "{count} users waiting for approval",
@@ -377,7 +377,7 @@
         "new": "New",
         "gone": "No longer in {provider}",
         "calendars": "Calendars",
-        "calendarsHelp": "Events go to the section, holidays to the training plan. Holidays up to the number of days given close the dojo, empty means always. Applies from the next events run.",
+        "calendarsHelp": "Events go to the section, holidays to the training plan. Holidays up to the number of days given count as “[[venueClosed]]”, empty means always. Applies from the next events run.",
         "noCalendars": "No calendars yet.",
         "calendar": "Calendar",
         "target": "Target",
@@ -387,7 +387,7 @@
           "ignore": "Ignore"
         },
         "section": "Section",
-        "closedMaxDays": "Dojo closed up to (days)",
+        "closedMaxDays": "[[venueClosed]] up to (days)",
         "invalid": "Rank and days are numbers from 0 to 999.",
         "preview": "Preview",
         "save": "Save",
@@ -544,7 +544,7 @@
       "edit_training": "Edit Training",
       "form": {
         "title": "Training Title",
-        "title_placeholder": "e.g. Kids Judo, Advanced Aikido…",
+        "title_placeholder": "e.g. Kids, Youth, Advanced…",
         "weekday": "Weekday",
         "select_weekday": "Select a weekday…",
         "time_from": "Start Time",
@@ -692,7 +692,7 @@
           "grades": "Grades",
           "medals": "Medals",
           "badges": "Badges",
-          "exams": "Kyu gradings",
+          "exams": "[[Exams]]",
           "trialEmails": "Trial e-mails",
           "planSessions": "Training plan entries",
           "mainTrainer": "Main trainer of trainings",
@@ -706,12 +706,12 @@
         },
         "conflictsTitle": "On both records",
         "conflict": {
-          "gradeExam": "{grade} ({section}): the grade from the kyu grading stays, the notes are combined.",
+          "gradeExam": "{grade} ({section}): the grade from the grading stays, the notes are combined.",
           "gradeKeep": "{grade} ({section}): the grade of the record that stays is kept, the notes are combined.",
           "medal": "{competition}: {kept} stays, {dropped} is dropped.",
           "medalSame": "{competition}: {medal} on both, kept once.",
-          "examSheet": "Kyu grading {title} ({date}): the registration with the started exam sheet stays. It gets the further status of both (called up before registered before withdrawn) and the notes of both.",
-          "examStatus": "Kyu grading {title} ({date}): the registration with the further status stays (called up before registered before withdrawn). The notes are combined, empty details come from the other.",
+          "examSheet": "[[Exam]] {title} ({date}): the registration with the started exam sheet stays. It gets the further status of both (called up before registered before withdrawn) and the notes of both.",
+          "examStatus": "[[Exam]] {title} ({date}): the registration with the further status stays (called up before registered before withdrawn). The notes are combined, empty details come from the other.",
           "other": "{ref}: one entry stays."
         },
         "fieldsTitle": "Details of the record that stays",
@@ -759,7 +759,7 @@
           "BOTH_IN_PROVIDER": "Both records come from {provider}. Merge them there first.",
           "KEEP_PROVIDER_ROW": "The record from {provider} must stay.",
           "ACCOUNT_CONFLICT": "Both records are linked to a user account. Unlink one under Users first.",
-          "EXAM_CONFLICT": "Both records were examined on the same exam day. Sort that out in the kyu gradings first.",
+          "EXAM_CONFLICT": "Both records were examined on the same exam day. Sort that out in the [[exams]] first.",
           "UNHANDLED_REFERENCE": "Merging is blocked: the database has a new link to members that merging does not handle yet.",
           "unknown": "Merging failed."
         }
@@ -1168,7 +1168,7 @@
       "allSections": "All",
       "noMatches": "Nobody found",
       "exams": {
-        "title": "Grading",
+        "title": "[[Exam]]",
         "deadline": "Register by {date}",
         "closed": "Registration closed",
         "askTrainer": "For changes, please talk to your trainer.",
@@ -1272,7 +1272,7 @@
       "period": "Course period",
       "form": {
         "title": "Name",
-        "title_placeholder": "e.g. Judo youth 2026",
+        "title_placeholder": "e.g. Youth 2026",
         "course_number": "Course number (NDS)",
         "date_from": "Course start",
         "date_to": "Course end",
@@ -1314,8 +1314,8 @@
       "backToCourse": "Back to J+S course"
     },
     "exams": {
-      "title": "Gradings",
-      "intro": "Grading days, registrations and scoring of the kyu gradings. Examiners pick their candidates and score them right on their phone.",
+      "title": "[[Exams]]",
+      "intro": "Grading days, registrations and scoring of the [[exams]]. Examiners pick their candidates and score them right on their phone.",
       "create": "New grading day",
       "edit": "Edit grading day",
       "empty": "No grading days yet",
@@ -1327,9 +1327,9 @@
       "registrationOpen": "Registration open",
       "registrationClosed": "Registration closed",
       "toEvent": "To the event",
-      "backToList": "Back to the gradings",
+      "backToList": "Back to the [[exams]]",
       "backToDay": "Back to the grading day",
-      "deleteConfirm": "Delete the grading day \"{title}\" with all registrations and scores? Belts already recorded stay.",
+      "deleteConfirm": "Delete the grading day \"{title}\" with all registrations and scores? Grades already recorded stay.",
       "deleteSuccess": "Grading day deleted",
       "deleteError": "Error deleting the grading day",
       "stats": {
@@ -1344,8 +1344,8 @@
       "noCandidates": "Nobody registered yet",
       "noMine": "You are not examining anyone yet. Select candidates and tap \"Score\".",
       "noGroup": "No group",
-      "selectHint": "Select candidates to score them or to assign them to a group. Two with the same belt form a pair on one sheet, in the order you tap them; swipe to switch between several sheets.",
-      "selectHintGrade": "Select candidates to score them. Two with the same belt form a pair on one sheet, in the order you tap them; swipe to switch between several sheets.",
+      "selectHint": "Select candidates to score them or to assign them to a group. Two with the same grade form a pair on one sheet, in the order you tap them; swipe to switch between several sheets.",
+      "selectHintGrade": "Select candidates to score them. Two with the same grade form a pair on one sheet, in the order you tap them; swipe to switch between several sheets.",
       "selectHintAssign": "Select candidates to assign them to a group and call them up.",
       "select": "Select {name}",
       "selected": "{count, plural, one {# candidate selected} other {# candidates selected}}",
@@ -1413,7 +1413,7 @@
         "staffNoteHint": "Internal for the team in the dashboard; members never see it.",
         "statusLocked": "The result is recorded. It can only change once an examiner or the technical committee reopens the sheet.",
         "removeLocked": "Grading has started meanwhile; only the technical committee can remove the candidate now.",
-        "removeExaminedHint": "The sheet and its scores are deleted. A belt already recorded stays on the profile."
+        "removeExaminedHint": "The sheet and its scores are deleted. A grade already recorded stays on the profile."
       },
       "sheet": {
         "title": "Grading sheet",
@@ -1432,13 +1432,13 @@
         "suggestFailed": "Suggestion: not passed",
         "feedback": "Feedback",
         "feedbackPlaceholder": "What went well, what to work on…",
-        "feedbackHint": "Internal for the team in the dashboard: notes for the feedback to the member. The member only sees the new kyu.",
+        "feedbackHint": "Internal for the team in the dashboard: notes for the feedback to the member. The member only sees the new grade.",
         "pass": "Passed",
         "fail": "Not passed",
         "reopen": "Reopen",
-        "confirmPass": "Did {name} pass? The belt {grade} is added to the profile.",
+        "confirmPass": "Did {name} pass? {grade} is added to the profile.",
         "confirmFail": "Did {name} not pass?",
-        "confirmReopen": "Reopen {name}'s sheet? A belt recorded with it is removed again.",
+        "confirmReopen": "Reopen {name}'s sheet? A grade recorded with it is removed again.",
         "againstSuggestion": "The points do not reach the minimum – record as passed anyway?",
         "saved": "Result saved",
         "reopened": "Sheet reopened",
@@ -1457,7 +1457,7 @@
         "lastname": "Last name",
         "firstname": "First name",
         "year": "Born",
-        "grade": "Kyu / belt",
+        "grade": "[[Grade]]",
         "beltLength": "Belt length (cm)",
         "trainer": "Trainer",
         "group": "Group · time"
@@ -1465,8 +1465,8 @@
       "programs": {
         "title": "Grading programs",
         "backToList": "Back to the grading programs",
-        "short": "Tasks and points per belt",
-        "intro": "What has to be shown for each belt. Programs are internal; the technical committee maintains them.",
+        "short": "Tasks and points per [[grade]]",
+        "intro": "What has to be shown for each grade. Programs are internal; the technical committee maintains them.",
         "summary": "Max. {max} points · min. {min} to pass",
         "points": "{points} pts",
         "none": "No program yet",
@@ -1478,7 +1478,7 @@
         "oneSide": "once",
         "sides": "Sides",
         "editHint": "Changes apply to gradings started afterwards. Running and finished sheets keep their version.",
-        "beltName": "Belt",
+        "beltName": "[[Grade]]",
         "minPoints": "Points to pass",
         "useDefaultMin": "Set to 75 %",
         "maxPoints": "Maximum {max} points",
@@ -1547,9 +1547,9 @@
         "label": "Takes place",
         "auto": "Takes place",
         "autoBreak": "Automatic: cancelled ({title})",
-        "held": "Takes place (even when the dojo is closed)",
+        "held": "Takes place (even on “[[venueClosed]]” days)",
         "cancelled": "Cancelled",
-        "hint": "When the dojo is closed (under \"Trainings & holidays\"), trainings are cancelled automatically."
+        "hint": "On “[[venueClosed]]” days (under \"Trainings & holidays\"), trainings are cancelled automatically."
       },
       "rotation": {
         "button": "Rotation",
@@ -1584,21 +1584,21 @@
         "trainings": "Planned trainings",
         "trainingsHint": "These trainings appear in the training plan, usually the adult trainings.",
         "breaks": "Holidays and breaks",
-        "breaksHint": "School holidays for orientation (adult training takes place) and days the dojo is closed (Christmas, public holidays, bridge days): then all planned trainings are cancelled, unless a date is explicitly set to \"Takes place\". Single days with the same from and to date.",
+        "breaksHint": "School holidays for orientation (adult training takes place) and “[[venueClosed]]” days (Christmas, public holidays, bridge days): then all planned trainings are cancelled, unless a date is explicitly set to \"Takes place\". Single days with the same from and to date.",
         "breakTitle": "Name",
         "breakTitlePlaceholder": "e.g. Autumn holidays",
         "breakInvalid": "Please enter a name and a valid period",
         "breakDeleteConfirm": "Delete \"{title}\"?",
         "noBreaks": "No holidays yet",
-        "closed": "Dojo closed: all planned trainings are cancelled",
-        "closedShort": "Dojo closed",
-        "fromProvider": "From {provider}: maintained there, only \"Dojo closed\" here"
+        "closed": "[[venueClosedLong]]: all planned trainings are cancelled",
+        "closedShort": "[[venueClosed]]",
+        "fromProvider": "From {provider}: maintained there, only \"[[venueClosed]]\" here"
       },
       "checkin": {
         "cancelled": "According to the training plan this training is cancelled",
         "cancelledBreak": "According to the training plan this training is cancelled: {title}"
       },
-      "breakClosed": "Dojo closed, no training",
+      "breakClosed": "[[venueClosedLong]], no training",
       "breakOpen": "Adult training takes place",
       "mainTrainer": "main trainer",
       "mainTrainerHint": "As main trainer you plan your own trainings ({trainings}): trainer and substitute, topic, note and cancellations, also with the rotation and in the table. The technical committee sets the holidays and which trainings are in the plan.",
@@ -2017,8 +2017,8 @@
       "description": "Led the most training sessions in a section that year"
     },
     "black_belt": {
-      "name": "Black Belt",
-      "description": "Passed the first Dan grading"
+      "name": "[[masterBadge]]",
+      "description": "Passed the first [[MasterGrade]] grading"
     },
     "medalist": {
       "name": "Medalist",
@@ -2137,10 +2137,10 @@
     "modelWarnings": "Notes on the material",
     "kinds": {
       "grades": {
-        "title": "Read a judo pass",
-        "hint": "Take photos of the pages with the gradings (kyu and dan).",
-        "description": "Import kyu and dan gradings from a member's judo pass.",
-        "example": "“5th kyu on 12 June 2019, 4th kyu on 3 May 2021”"
+        "title": "Read a [[gradeBook]]",
+        "hint": "Take photos of the pages with the gradings.",
+        "description": "Import a member's gradings from a [[gradeBook]] or certificate.",
+        "example": "[[gradeExample]]"
       },
       "attendance": {
         "title": "Read an attendance list",
@@ -2212,7 +2212,7 @@
     },
     "page": {
       "intro": "The assistant helps you get started: existing records on paper, as PDF or in Excel are read in instead of typing everything by hand.",
-      "step1": "Upload a photo, PDF or text, e.g. a judo pass, an attendance list or a training plan.",
+      "step1": "Upload a photo, PDF or text, e.g. a [[gradeBook]], an attendance list or a training plan.",
       "step2": "Claude reads the material and makes a proposal.",
       "step3": "You check the proposal, fill in what is missing and correct differences; uncertain values are marked.",
       "step4": "Only when you press “Apply” is anything saved, with your normal permissions.",
@@ -2253,7 +2253,7 @@
         "beforeLower": "Dated before the lower {grade} ({date}) – check the order.",
         "afterHigher": "Dated after the higher {grade} ({date}) – check the order.",
         "mismatch": "The pass says “{written}”, which does not match the chosen grade.",
-        "dan": "Dan grade: becomes the current belt{badge, select, true { and awards the “{badgeName}” badge} other {}}."
+        "dan": "[[MasterGrade]] grade: becomes the current grade{badge, select, true { and awards the “{badgeName}” badge} other {}}."
       },
       "saved": "Saved",
       "saveFailed": {
@@ -2386,12 +2386,12 @@
         "empty": "Nothing entered – not applied.",
         "trainerUnconfirmed": "“{name}” is probably {member} – please confirm or choose someone else.",
         "trainerUnmatched": "No member for “{name}”, the name stays in the note.",
-        "closedBreak": "Dojo closed ({title}): the training is cancelled anyway.",
+        "closedBreak": "[[venueClosedLong]] ({title}): the training is cancelled anyway.",
         "unusualYear": "Unusual year – is the date right?",
         "trainingUnconfirmed": "The document names no planned training; by the weekday it would be this one. Please confirm or choose another."
       },
       "holidays": "Holidays",
-      "holidaysHint": "Added to the holidays and closures. “Dojo closed” cancels all planned trainings during that time.",
+      "holidaysHint": "Added to the holidays and closures. “[[venueClosed]]” cancels all planned trainings during that time.",
       "addHoliday": "Add",
       "holidayExists": "Already recorded, not added again.",
       "holidayFromProvider": "Comes from {provider} as \"{title}\" ({range}) and is maintained there, so it is not added.",
@@ -2414,7 +2414,7 @@
       "saveRetry": "{count, plural, one {One entry was} other {# entries were}} not saved. Try again or close the assistant – what was saved stays saved.",
       "holidayNotPreselected": "Not preselected because the period overlaps recorded holidays. Only tick “Add” if these are additional holidays.",
       "holidayOverlapsRow": "Overlaps with row {row}, “{title}” ({range}).",
-      "holidayClosesOpen": "Overlaps with “{title}” ({range}), recorded without “Dojo closed”: the trainings take place then. With “Dojo closed”, all planned trainings in the overlap are cancelled."
+      "holidayClosesOpen": "Overlaps with “{title}” ({range}), recorded without “[[venueClosed]]”: the trainings take place then. With “[[venueClosed]]”, all planned trainings in the overlap are cancelled."
     },
     "lessonPlan": {
       "forDate": "Lesson plan for {date}",
@@ -2507,5 +2507,22 @@
   "demo": {
     "banner": "Demo – all data is made up and reset every week.",
     "learnMore": "More about Azumus"
+  },
+  "term": {
+    "venue": "dojo",
+    "Venue": "Dojo",
+    "venueClosed": "Dojo closed",
+    "venueClosedLong": "Dojo closed",
+    "grade": "belt",
+    "Grade": "Belt",
+    "exam": "grading",
+    "Exam": "Grading",
+    "exams": "gradings",
+    "Exams": "Gradings",
+    "gradeBook": "judo pass",
+    "masterGrade": "dan",
+    "MasterGrade": "Dan",
+    "masterBadge": "Black Belt",
+    "gradeExample": "“5th kyu on 12 June 2019, 4th kyu on 3 May 2021”"
   }
 }

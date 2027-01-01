@@ -27,12 +27,18 @@ export interface ClubConfig {
   defaultLocale: PublicLocale;
 }
 
+/**
+ * What a deployment shows before anyone configured it: Azumus itself, no
+ * sections. Every club sets its own values (PUBLIC_CLUB_* per Netlify site,
+ * written by scripts/club-instances/provision.js, or the settings page), so
+ * no club is built into the code.
+ */
 export const DEFAULT_CLUB_CONFIG: ClubConfig = {
-  name: 'JAC Wohlen',
-  url: 'https://jacwohlen.ch',
-  logo: 'https://jacwohlen.ch/wp-content/uploads/2019/01/jacw_logo_favicon-1-300x300.png',
+  name: 'Azumus',
+  url: 'https://azumus.ch',
+  logo: '/brand/logo/administra-logo.svg',
   contactEmail: null,
-  sections: ['Judo', 'Aikido'],
+  sections: [],
   trialSessionThreshold: 3,
   trialInactiveDays: 60,
   defaultLocale: 'de'
@@ -73,7 +79,7 @@ function optionalText(raw: string | undefined): string | null {
   return value ? value : null;
 }
 
-/** Comma-separated list. An empty or blank value falls back rather than yielding no sections. */
+/** Comma-separated list. An empty or blank value falls back to the default. */
 function list(raw: string | undefined, fallback: string[]): string[] {
   const items = (raw ?? '')
     .split(',')

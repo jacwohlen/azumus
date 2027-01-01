@@ -14532,3 +14532,9 @@ INSERT INTO public.member_links (connection, external_id, member_id)
 SELECT 'webling', id::text, id
 FROM public.members
 WHERE id >= 1000 AND id < 10000000;
+
+-- The sections of the seeded trainings and ladders: the app has none built
+-- in (deployed sites set PUBLIC_CLUB_SECTIONS), so local runs get them here.
+INSERT INTO public.app_settings (key, value) VALUES
+  ('club.sections', '["Judo", "Aikido"]')
+ON CONFLICT (key) DO NOTHING;
