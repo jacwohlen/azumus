@@ -9,7 +9,9 @@
   import { _ } from 'svelte-i18n';
   import { PUBLIC_MODE } from '$app/env/public';
   import ModuleSettings from './ModuleSettings.svelte';
-  import { MODULES_OFF_KEY } from '#lib/modules.ts';
+  import { MODULES_OFF_KEY, moduleOn } from '#lib/modules.ts';
+  import Fa from 'svelte-fa';
+  import { faChevronRight, faMedal } from '@fortawesome/free-solid-svg-icons';
 
   let { data }: { data: PageData } = $props();
   let busy = $state(false);
@@ -151,6 +153,20 @@
 </div>
 
 <p class="text-sm text-surface-600-400 mb-4">{$_('page.settings.intro')}</p>
+
+{#if moduleOn('grades')}
+  <a
+    href="/dashboard/settings/grades"
+    class="card p-3 mb-2 bg-surface-50-950 border border-surface-300-700 flex items-center gap-3 hover:bg-surface-100-900 transition-colors"
+  >
+    <Fa icon={faMedal} class="text-surface-600-400" />
+    <div class="flex-1 min-w-0">
+      <div class="font-semibold">{$_('page.gradeLadders.link')}</div>
+      <div class="text-xs text-surface-600-400">{$_('page.gradeLadders.linkHint')}</div>
+    </div>
+    <Fa icon={faChevronRight} class="text-surface-400-600" />
+  </a>
+{/if}
 
 {#snippet fieldInput(field: SettingField)}
   <label class="label" for={field.key}>
