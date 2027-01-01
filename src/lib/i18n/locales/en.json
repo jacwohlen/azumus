@@ -197,6 +197,32 @@
           "de": "German",
           "en": "English"
         }
+      },
+      "modules": {
+        "title": "Modules",
+        "intro": "Switch off what your club does not need. The switch applies to everyone at once: menu, pages, API, calendar feeds and the data assistant.",
+        "needs": "Needs first: {module}",
+        "dataKept": "Switching off deletes nothing: switch a module back on and its data is there again.",
+        "grades": {
+          "title": "Grades",
+          "description": "[[Grade]] levels per section, on the member profile and the check-in."
+        },
+        "medals": {
+          "title": "Medals",
+          "description": "Placements and medals at events."
+        },
+        "exams": {
+          "title": "[[Exams]]",
+          "description": "Exam days, registrations and the scoring sheet."
+        },
+        "trainingPlan": {
+          "title": "Training plan",
+          "description": "Who leads which training, topics, cancellations, calendar feeds and substitutes."
+        },
+        "assistant": {
+          "title": "Data assistant",
+          "description": "Read photos, PDFs and lists with AI."
+        }
       }
     },
     "integrations": {
@@ -1916,7 +1942,8 @@
         "integrations": {
           "title": "Integrations",
           "text": "J+S export, API for the website"
-        }
+        },
+        "switch": "Not needed? Switch modules off in the settings"
       },
       "ready": {
         "title": "Your club is ready!",

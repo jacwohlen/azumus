@@ -8,6 +8,7 @@ import {
   type DisplayConfig,
   type SettingValues
 } from './appSettingsParser';
+import { moduleConfig, modulesFrom, MODULES_OFF_KEY } from './modules';
 
 /**
  * Runtime settings, resolved as: `app_settings` table rows over environment
@@ -67,6 +68,7 @@ function applySettingRows(rows: AppSettingRow[]): void {
   const values: SettingValues = Object.fromEntries(rows.map((row) => [row.key, row.value]));
   Object.assign(clubConfig, applyClubSettings(envClubConfig, values));
   Object.assign(displayConfig, applyDisplaySettings(DEFAULT_DISPLAY_CONFIG, values));
+  Object.assign(moduleConfig, modulesFrom(values[MODULES_OFF_KEY]));
   for (const key of Object.keys(settingValues)) delete settingValues[key];
   Object.assign(settingValues, values);
   loaded = true;
