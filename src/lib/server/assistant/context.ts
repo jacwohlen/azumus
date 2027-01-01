@@ -156,5 +156,10 @@ export async function loadPromptContext(
       const { club } = await loadMailSettings(supabase);
       return { text: `Club sections: ${tagSafe(club.sections.join(', '))}`, sanitize: {} };
     }
+
+    case 'members': {
+      // Nothing from the database: the list is compared with the members in the browser
+      return { text: '', sanitize: {} };
+    }
   }
 }

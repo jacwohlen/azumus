@@ -1,22 +1,23 @@
 # Daten-Assistent (AI import)
 
-Getting a club into Azumus means typing in years of paper: kyu
-gradings from Judo passes, attendance lists, the training plan, lesson
-plans, club dates. The _Daten-Assistent_ reads a photo, a PDF or pasted
+Getting a club into Azumus means typing in years of paper: the member
+list, kyu gradings from Judo passes, attendance lists, the training plan,
+lesson plans, club dates. The _Daten-Assistent_ reads a photo, a PDF or pasted
 text with Claude (Anthropic) and turns it into a proposal; the user checks,
 completes and corrects it, and only then is it saved.
 
-| Kind                       | Where                                   | Saved to                                         | Who                            |
-| -------------------------- | --------------------------------------- | ------------------------------------------------ | ------------------------------ |
-| **Judo-Pass einlesen**     | member page → _Graduierungen_           | `member_grades`                                  | trainers, admins (`is_writer`) |
-| **Präsenzliste einlesen**  | check-in page of a training and date    | `logs` (`set_attendance`), `participants`        | trainers, admins               |
-| **Trainingsplan einlesen** | _Trainingsplanung → Trainings & Ferien_ | `training_plan_sessions`, `training_plan_breaks` | the TK (`is_exam_manager`)     |
-| **Lektionsplan einlesen**  | check-in page → _Lektionsplan_          | `lesson_plans`                                   | trainers, admins               |
-| **Termine einlesen**       | _Anlässe_                               | `events`                                         | trainers, admins               |
+| Kind                         | Where                                          | Saved to                                         | Who                            |
+| ---------------------------- | ---------------------------------------------- | ------------------------------------------------ | ------------------------------ |
+| **Judo-Pass einlesen**       | member page → _Graduierungen_                  | `member_grades`                                  | trainers, admins (`is_writer`) |
+| **Präsenzliste einlesen**    | check-in page of a training and date           | `logs` (`set_attendance`), `participants`        | trainers, admins               |
+| **Trainingsplan einlesen**   | _Trainingsplanung → Trainings & Ferien_        | `training_plan_sessions`, `training_plan_breaks` | the TK (`is_exam_manager`)     |
+| **Lektionsplan einlesen**    | check-in page → _Lektionsplan_                 | `lesson_plans`                                   | trainers, admins               |
+| **Termine einlesen**         | _Anlässe_                                      | `events`                                         | trainers, admins               |
+| **Mitgliederliste einlesen** | _Mitglieder_, setup guide (docs/ONBOARDING.md) | `members`                                        | trainers, admins               |
 
 On these pages the assistant is the small wand attached to the page's own
-create button (_Prüfung erfassen_, _Event erstellen_, _Lektionsplan
-erstellen_ or _Bearbeiten_), so it takes no extra room. Where there is no
+create button (_Prüfung erfassen_, _Event erstellen_, _Mitglied
+hinzufügen_, _Lektionsplan erstellen_ or _Bearbeiten_), so it takes no extra room. Where there is no
 create button it stays out of the way: a quiet _Liste einlesen_ next to
 the attendance count on the check-in page. The training plan has no manual
 import, so there the assistant is a labelled button, _Trainingsplan
@@ -165,6 +166,22 @@ within a day (also ones synced from Webling) are marked _Doppelt_ and not
 created unless ticked; the review loads the existing events of the period
 itself and saves only once they are loaded.
 
+**Mitgliederliste** (_Mitglieder_, or _Liste einlesen_ in the setup guide).
+A spreadsheet export (pasted from Excel, or a `.csv`), a PDF or a photo of
+a list: one row per person with first and last name, birthday, e-mail,
+mobile, Lizenznummer and the groups as written. Compared with all members
+already recorded, archived ones and trial candidates included: the same
+first and last name (folded like names are matched, see _Name matching_),
+or the same last name and birthday, is _Doppelt_ and not created unless
+ticked, as is a person listed twice. A missing name, an invalid e-mail
+address or a birthday in the future has to be fixed or the row unticked;
+a birthday more than 100 years ago is a warning. The list's groups become
+labels (lowercase, like the member form's; `new` and `probetraining` are
+never taken) unless _Gruppen als Labels übernehmen_ is unticked; every
+member gets `new` like one created by hand. Existing members are never
+changed. A member list holds contact data: it goes to Anthropic like any
+other upload (see _Privacy_).
+
 ## Safety
 
 The assistant is built so that the model cannot do anything but propose
@@ -268,11 +285,12 @@ group by 1, 2, 3;
 - `src/lib/assistant/`: shared types, answer checks (`proposals.ts`), name
   matching, upload preparation, the browser client, and the review logic
   per kind (`grades.ts`, `attendance.ts`, `trainingPlan.ts`,
-  `lessonPlan.ts`, `events.ts`)
+  `lessonPlan.ts`, `events.ts`, `members.ts`)
 - `src/lib/components/assistant/`: the dialog, the button and the review
   per kind (the training plan's next to its page,
   `src/routes/dashboard/training-plan/settings/TrainingPlanReview.svelte`,
   as it uses the plan's trainer picker)
 - `src/routes/dashboard/assistant/`: the overview
 - `supabase/migrations/20261026090000_ai_assistant.sql`: `ai_imports`,
-  `ai_import_begin()`, `ai_import_finish()`, `ai_import_remaining()`
+  `ai_import_begin()`, `ai_import_finish()`, `ai_import_remaining()`;
+  `20270101120000_ai_import_members.sql` adds the kind `members`

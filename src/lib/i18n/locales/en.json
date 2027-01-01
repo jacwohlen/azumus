@@ -1846,6 +1846,82 @@
       "expiredTitle": "Request expired",
       "expiredMessage": "This request is no longer valid. Start connecting again in the AI assistant.",
       "revoke": "You can disconnect at any time in the assistant."
+    },
+    "onboarding": {
+      "title": "Welcome to Azumus!",
+      "intro": "Six steps and Azumus is ready for {club}. You can stop at any time: each step is done as soon as its data is there.",
+      "progress": "{done} of {total} done",
+      "collapsed": "Setting up Azumus: {done} of {total} done",
+      "resume": "Continue",
+      "optional": "optional",
+      "done": "done",
+      "fine": "Looks good",
+      "later": "Continue later",
+      "dismiss": "Hide guide",
+      "openGuide": "Setup guide",
+      "saveError": "Could not be saved",
+      "club": {
+        "title": "Set up the club",
+        "text": "Check name, logo, website, contact e-mail, sections and language.",
+        "open": "Open settings"
+      },
+      "trainings": {
+        "title": "Add trainings",
+        "text": "Enter the weekly trainings with weekday, time and section.",
+        "add": "Add training",
+        "count": "{count, plural, one {# training recorded} other {# trainings recorded}}"
+      },
+      "members": {
+        "title": "Add members",
+        "text": "Read an existing member list (Excel, CSV or photo) or add members one by one.",
+        "import": "Read list",
+        "add": "Add member",
+        "count": "{count, plural, one {# member recorded} other {# members recorded}}"
+      },
+      "team": {
+        "title": "Invite your team",
+        "text": "Send your team the link to Azumus. Approve whoever signs in under Users and give them a role (read, trainer, admin).",
+        "copy": "Copy link",
+        "copied": "Link copied",
+        "copyFailed": "Link could not be copied",
+        "users": "Manage users",
+        "count": "{count, plural, one {# more account approved} other {# more accounts approved}}"
+      },
+      "attendance": {
+        "title": "Record the first attendance",
+        "text": "Open a training and tick who is there. This is how your team will use it on the phone.",
+        "open": "Open training",
+        "needsTraining": "Add a training first.",
+        "count": "{count, plural, one {# check-in recorded} other {# check-ins recorded}}"
+      },
+      "modules": {
+        "title": "Choose modules",
+        "text": "What else your club needs:",
+        "trial": {
+          "title": "Trial training",
+          "text": "Sign-up page and e-mails for newcomers"
+        },
+        "exams": {
+          "title": "Kyu gradings",
+          "text": "Exam days, registrations and sheets"
+        },
+        "plan": {
+          "title": "Training plan",
+          "text": "Who leads when, holidays, calendar"
+        },
+        "assistant": {
+          "title": "Data assistant",
+          "text": "Read Judo passes, lists and plans"
+        },
+        "integrations": {
+          "title": "Integrations",
+          "text": "J+S export, API for the website"
+        }
+      },
+      "ready": {
+        "title": "Your club is ready!",
+        "text": "Azumus is set up for {club}. You can find the guide again in the settings at any time."
+      }
     }
   },
   "components": {
@@ -2166,6 +2242,12 @@
         "hint": "Competitions, courses, camps or club events, e.g. from an invitation.",
         "description": "Import competitions, courses and club events from a list or an invitation.",
         "example": "“Kids Cup on 14 November in Wohlen, 9 am to 4 pm”"
+      },
+      "members": {
+        "title": "Read a member list",
+        "hint": "A list or table with names and e.g. birthday, e-mail, phone and groups: copied from Excel, as a CSV or as a photo.",
+        "description": "Create members from an existing list instead of typing them in one by one.",
+        "example": "«Lena Müller, 4 March 2014, Judo Kids; Tim Weber, 12 July 2011, Juniors»"
       }
     },
     "errors": {
@@ -2501,6 +2583,34 @@
         "denied": "No access to the microphone. Allow it in the browser settings.",
         "noSpeech": "Nothing heard. Please try again.",
         "failed": "Speech recognition failed. Type the text or try again."
+      }
+    },
+    "members": {
+      "intro": "{count, plural, one {# person read} other {# people read}}. Ticked people are created as new members; existing members stay unchanged.",
+      "withGroups": "Take groups as labels",
+      "include": "Create as member",
+      "includeAnyway": "Create as new member anyway",
+      "duplicateOf": {
+        "name": "Already recorded: {name}",
+        "birthday": "Same last name and birthday as {name}"
+      },
+      "duplicateOfRow": "Same person as no. {row}",
+      "archived": "archived",
+      "empty": "No people were found in the list.",
+      "comparing": "Loading the existing members to compare …",
+      "compareFailed": "The existing members could not be loaded. Without this comparison nothing is saved, so nobody is recorded twice.",
+      "saved": "Saved",
+      "saveFailed": "Not saved – try again or untick the person.",
+      "failedNames": "Not saved: {names}",
+      "blocked": "{count, plural, one {# person is incomplete: correct or untick.} other {# people are incomplete: correct or untick.}}",
+      "retry": "{count, plural, one {# person was not saved (marked red).} other {# people were not saved (marked red).}} Saved ones are marked and not created again.",
+      "issues": {
+        "noFirstname": "First name missing.",
+        "noLastname": "Last name missing.",
+        "badBirthday": "Not a valid date.",
+        "futureBirthday": "The birthday is in the future.",
+        "badEmail": "Not a valid e-mail address.",
+        "old": "More than 100 years old: check the year."
       }
     }
   },

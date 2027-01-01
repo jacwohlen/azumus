@@ -1846,6 +1846,82 @@
       "expiredTitle": "Anfrage abgelaufen",
       "expiredMessage": "Diese Anfrage ist nicht mehr gültig. Starte die Verbindung im KI-Assistenten neu.",
       "revoke": "Du kannst die Verbindung jederzeit im Assistenten trennen."
+    },
+    "onboarding": {
+      "title": "Willkommen bei Azumus!",
+      "intro": "In sechs Schritten ist Azumus für {club} bereit. Du kannst jederzeit unterbrechen: Jeder Schritt gilt als erledigt, sobald die Daten da sind.",
+      "progress": "{done} von {total} erledigt",
+      "collapsed": "Einrichtung von Azumus: {done} von {total} erledigt",
+      "resume": "Weitermachen",
+      "optional": "optional",
+      "done": "erledigt",
+      "fine": "Passt so",
+      "later": "Später weitermachen",
+      "dismiss": "Guide ausblenden",
+      "openGuide": "Einrichtungs-Guide",
+      "saveError": "Konnte nicht gespeichert werden",
+      "club": {
+        "title": "Verein einrichten",
+        "text": "Name, Logo, Website, Kontakt-E-Mail, Sektionen und Sprache prüfen.",
+        "open": "Einstellungen öffnen"
+      },
+      "trainings": {
+        "title": "Trainings anlegen",
+        "text": "Die wöchentlichen Trainings mit Wochentag, Zeit und Sektion erfassen.",
+        "add": "Training anlegen",
+        "count": "{count, plural, one {# Training erfasst} other {# Trainings erfasst}}"
+      },
+      "members": {
+        "title": "Mitglieder erfassen",
+        "text": "Eine bestehende Mitgliederliste einlesen (Excel, CSV oder Foto) oder Mitglieder einzeln erfassen.",
+        "import": "Liste einlesen",
+        "add": "Mitglied erfassen",
+        "count": "{count, plural, one {# Mitglied erfasst} other {# Mitglieder erfasst}}"
+      },
+      "team": {
+        "title": "Team einladen",
+        "text": "Schick deinem Team den Link zu Azumus. Wer sich anmeldet, gibst du unter Benutzer frei und vergibst die Rolle (Lesen, Trainer, Admin).",
+        "copy": "Link kopieren",
+        "copied": "Link kopiert",
+        "copyFailed": "Link konnte nicht kopiert werden",
+        "users": "Benutzer verwalten",
+        "count": "{count, plural, one {# weiteres Konto freigegeben} other {# weitere Konten freigegeben}}"
+      },
+      "attendance": {
+        "title": "Erste Präsenz erfassen",
+        "text": "Ein Training öffnen und abhaken, wer da ist. So sieht es dein Team später auf dem Handy.",
+        "open": "Training öffnen",
+        "needsTraining": "Zuerst ein Training anlegen.",
+        "count": "{count, plural, one {# Präsenz erfasst} other {# Präsenzen erfasst}}"
+      },
+      "modules": {
+        "title": "Module auswählen",
+        "text": "Was euer Verein sonst noch braucht:",
+        "trial": {
+          "title": "Probetraining",
+          "text": "Anmeldeseite und E-Mails für Neue"
+        },
+        "exams": {
+          "title": "Q-Prüfungen",
+          "text": "Prüfungstage, Anmeldungen und Bögen"
+        },
+        "plan": {
+          "title": "Trainingsplanung",
+          "text": "Wer leitet wann, Ferien, Kalender"
+        },
+        "assistant": {
+          "title": "Daten-Assistent",
+          "text": "Judo-Pässe, Listen und Pläne einlesen"
+        },
+        "integrations": {
+          "title": "Integrationen",
+          "text": "J+S-Export, API für die Website"
+        }
+      },
+      "ready": {
+        "title": "Euer Verein ist bereit!",
+        "text": "Azumus ist für {club} eingerichtet. Den Guide findest du jederzeit wieder in den Einstellungen."
+      }
     }
   },
   "components": {
@@ -2166,6 +2242,12 @@
         "hint": "Wettkämpfe, Kurse, Lager oder Anlässe, z. B. aus einer Ausschreibung.",
         "description": "Wettkämpfe, Kurse und Anlässe aus einer Liste oder Ausschreibung übernehmen.",
         "example": "«Kids Cup am 14. November in Wohlen, 9 bis 16 Uhr»"
+      },
+      "members": {
+        "title": "Mitgliederliste einlesen",
+        "hint": "Eine Liste oder Tabelle mit Namen und z. B. Geburtstag, E-Mail, Telefon und Gruppen: aus Excel kopiert, als CSV oder als Foto.",
+        "description": "Mitglieder aus einer bestehenden Liste erfassen, statt alle einzeln einzutippen.",
+        "example": "«Lena Müller, 4. März 2014, Judo Kids; Tim Weber, 12. Juli 2011, Junioren»"
       }
     },
     "errors": {
@@ -2501,6 +2583,34 @@
         "denied": "Kein Zugriff auf das Mikrofon. Erlaube es in den Einstellungen des Browsers.",
         "noSpeech": "Nichts gehört. Bitte nochmals versuchen.",
         "failed": "Die Spracherkennung ist fehlgeschlagen. Tippe den Text oder versuche es nochmals."
+      }
+    },
+    "members": {
+      "intro": "{count, plural, one {# Person gelesen} other {# Personen gelesen}}. Angehakte Personen werden als neue Mitglieder erfasst, bestehende Mitglieder bleiben unverändert.",
+      "withGroups": "Gruppen als Labels übernehmen",
+      "include": "Als Mitglied erfassen",
+      "includeAnyway": "Trotzdem als neues Mitglied erfassen",
+      "duplicateOf": {
+        "name": "Schon erfasst: {name}",
+        "birthday": "Gleicher Nachname und Geburtstag wie {name}"
+      },
+      "duplicateOfRow": "Gleiche Person wie Nr. {row}",
+      "archived": "archiviert",
+      "empty": "In der Liste wurden keine Personen gefunden.",
+      "comparing": "Die bestehenden Mitglieder werden zum Vergleich geladen …",
+      "compareFailed": "Die bestehenden Mitglieder konnten nicht geladen werden. Ohne diesen Vergleich wird nichts gespeichert, damit niemand doppelt erfasst wird.",
+      "saved": "Gespeichert",
+      "saveFailed": "Nicht gespeichert – versuche es nochmals oder wähle die Person ab.",
+      "failedNames": "Nicht gespeichert: {names}",
+      "blocked": "{count, plural, one {# Person ist unvollständig: korrigieren oder abwählen.} other {# Personen sind unvollständig: korrigieren oder abwählen.}}",
+      "retry": "{count, plural, one {# Person wurde nicht gespeichert (rot markiert).} other {# Personen wurden nicht gespeichert (rot markiert).}} Gespeicherte sind markiert und werden nicht nochmals erfasst.",
+      "issues": {
+        "noFirstname": "Vorname fehlt.",
+        "noLastname": "Nachname fehlt.",
+        "badBirthday": "Kein gültiges Datum.",
+        "futureBirthday": "Der Geburtstag liegt in der Zukunft.",
+        "badEmail": "Keine gültige E-Mail-Adresse.",
+        "old": "Mehr als 100 Jahre alt: Jahr prüfen."
       }
     }
   },

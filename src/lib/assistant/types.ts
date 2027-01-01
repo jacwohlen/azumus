@@ -13,7 +13,8 @@ export const ASSISTANT_KINDS = [
   'attendance',
   'training_plan',
   'lesson_plan',
-  'events'
+  'events',
+  'members'
 ] as const;
 
 /** What the assistant extracts; also the `kind` column of `ai_imports`. */
@@ -137,12 +138,34 @@ export interface EventsProposal {
   warnings: string[];
 }
 
+/** One person on a member list (Mitgliederliste). */
+export interface MemberEntry {
+  firstname: string;
+  lastname: string;
+  /** YYYY-MM-DD or '' */
+  birthday: string;
+  email: string;
+  mobile: string;
+  /** Lizenznummer (J+S person number) as written, '' if none */
+  licenseNumber: string;
+  /** Groups, roles or categories as written (Aktiv, Junioren, Trainer) */
+  groups: string[];
+  confidence: Confidence;
+  remark: string;
+}
+
+export interface MembersProposal {
+  members: MemberEntry[];
+  warnings: string[];
+}
+
 export interface ProposalMap {
   grades: GradesProposal;
   attendance: AttendanceProposal;
   training_plan: TrainingPlanProposal;
   lesson_plan: LessonPlanProposal;
   events: EventsProposal;
+  members: MembersProposal;
 }
 
 /**

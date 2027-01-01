@@ -138,7 +138,10 @@ Then three manual steps, which the script prints with the exact values:
    OAuth client's redirect URIs (Google offers no API for this).
 2. DNS: `CNAME <domain> → administra-<slug>.netlify.app`.
 3. Ask the club's admin to sign in. They become admin on their first
-   confirmed sign-in and approve everybody else from `/dashboard/users`.
+   confirmed sign-in; the setup guide on the dashboard then leads them
+   through the club settings, trainings, the member list, inviting and
+   approving the team (`/dashboard/users`) and the first check-in (see
+   `docs/ONBOARDING.md`).
 
 ## Releasing
 
