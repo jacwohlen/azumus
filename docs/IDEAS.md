@@ -18,10 +18,14 @@ the same labels.
    `status: submitted`, no personal data and no club name, since the
    repository is public. If another club already asked for it, raise
    _Clubs asking_ on the existing issue instead (one vote per club).
-3. Triage: set one status label and answer the club.
+3. Triage: set one status label and answer the club. Check in this order
+   whether a setting, a sport preset value or a module covers it
+   (`status: already possible`, `kind: preset`, `kind: setting`); code for
+   exactly one club is not built (generalization plan). For a planned
+   feature, decide whether it belongs in the core or becomes a module.
 4. For the roadmap fill in both public titles (German, Swiss spelling, and
-   English) and optionally the public descriptions. Without both titles an
-   issue never appears.
+   English; they describe a plan, never with a date) and optionally the
+   public descriptions. Without both titles an issue never appears.
 5. Close the issue when the feature is released to the clubs, with
    `status: shipped`; it stays on the roadmap for a year.
 
