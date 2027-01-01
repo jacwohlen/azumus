@@ -200,9 +200,8 @@
       },
       "modules": {
         "title": "Modules",
-        "intro": "Switch off what your club does not need. The switch applies to everyone at once: menu, pages, API, calendar feeds and the data assistant.",
+        "intro": "Switch off what your club does not need. It applies to everyone at once: menu, pages, API, calendar feeds and the data assistant. The data is kept.",
         "needs": "Needs first: {module}",
-        "dataKept": "Switching off deletes nothing: switch a module back on and its data is there again.",
         "grades": {
           "title": "Grades",
           "description": "[[Grade]] levels per section, on the member profile and the check-in."
@@ -222,7 +221,14 @@
         "assistant": {
           "title": "Data assistant",
           "description": "Read photos, PDFs and lists with AI."
-        }
+        },
+        "switchedOn": "{module} is switched on",
+        "switchedOff": "{module} is switched off",
+        "error": "Switching failed",
+        "confirmTitle": "Switch off {module}?",
+        "confirmAlso": "Also switched off: {modules}.",
+        "more": "Connections such as Webling and the J+S module are switched under",
+        "integrations": "Integrations"
       }
     },
     "integrations": {
@@ -1954,7 +1960,6 @@
       "title": "Grades",
       "back": "Back to settings",
       "link": "Grades",
-      "linkHint": "Levels and [[grade]] colours per section, for any sport",
       "intro": "Every section has its own ladder of levels, the lowest first. Gradings, exam registrations and exam programs refer to these levels: a renamed level is renamed everywhere, a level still in use cannot be removed.",
       "gradeCount": "{count, plural, one {# level} other {# levels}}",
       "noLadderShort": "no levels",
@@ -2001,7 +2006,8 @@
         "duplicate": "Two levels have the same name",
         "stale": "The levels were changed in the meantime. Reload the page and try again.",
         "notAllowed": "Only admins can edit grades"
-      }
+      },
+      "edit": "Edit levels"
     }
   },
   "components": {

@@ -13,7 +13,7 @@ or a sport without belts needs no SQL.
 
 ## Editing (admins)
 
-_Settings → Grade ladders_ (`/dashboard/settings/grades`, linked from the
+_Settings → Modules → Stufen bearbeiten_ (`/dashboard/settings/grades`, linked from the
 exam programs too) lists the club's sections (`club.sections`, Settings →
 Club) and every section that has a ladder. For a section without one, start
 from a preset, copy another section's ladder or start empty. Per grade:

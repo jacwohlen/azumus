@@ -200,9 +200,8 @@
       },
       "modules": {
         "title": "Module",
-        "intro": "Schalte aus, was dein Verein nicht braucht. Der Schalter gilt sofort für alle: Menü, Seiten, API, Kalender-Abos und Daten-Assistent.",
+        "intro": "Schalte aus, was dein Verein nicht braucht. Das gilt sofort für alle: Menü, Seiten, API, Kalender-Abos und Daten-Assistent. Die Daten bleiben erhalten.",
         "needs": "Braucht zuerst: {module}",
-        "dataKept": "Ausschalten löscht nichts: schaltest du ein Modul wieder ein, sind die Daten wieder da.",
         "grades": {
           "title": "Graduierungen",
           "description": "[[Grade]]-Stufen pro Sektion, auf Mitgliederprofil und Check-in."
@@ -222,7 +221,14 @@
         "assistant": {
           "title": "Daten-Assistent",
           "description": "Fotos, PDFs und Listen mit KI einlesen."
-        }
+        },
+        "switchedOn": "{module} ist eingeschaltet",
+        "switchedOff": "{module} ist ausgeschaltet",
+        "error": "Umschalten fehlgeschlagen",
+        "confirmTitle": "{module} ausschalten?",
+        "confirmAlso": "Mit ausgeschaltet wird: {modules}.",
+        "more": "Verbindungen wie Webling und das J+S-Modul schaltest du unter",
+        "integrations": "Integrationen"
       }
     },
     "integrations": {
@@ -1954,7 +1960,6 @@
       "title": "Graduierungen",
       "back": "Zurück zu den Einstellungen",
       "link": "Graduierungen",
-      "linkHint": "Stufen und [[Grade]]farben pro Sektion, für jede Sportart",
       "intro": "Jede Sektion hat ihre eigene Reihe von Stufen, die tiefste zuerst. Graduierungen, Prüfungsanmeldungen und Prüfungsprogramme verweisen auf diese Stufen: Eine umbenannte Stufe heisst überall neu, eine Stufe, die noch verwendet wird, lässt sich nicht entfernen.",
       "gradeCount": "{count, plural, one {# Stufe} other {# Stufen}}",
       "noLadderShort": "keine Stufen",
@@ -2001,7 +2006,8 @@
         "duplicate": "Zwei Stufen haben denselben Namen",
         "stale": "Die Stufen wurden inzwischen geändert. Lade die Seite neu und versuche es nochmals.",
         "notAllowed": "Nur Admins können Graduierungen bearbeiten"
-      }
+      },
+      "edit": "Stufen bearbeiten"
     }
   },
   "components": {

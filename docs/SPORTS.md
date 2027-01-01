@@ -39,7 +39,7 @@ site for all contexts; the demo sets them in `supabase/demo/seed.sql`;
 for the existing kyu/dan ladders exactly as the app computed them before. A
 new ladder sets them itself. The current-grade RPCs return both.
 
-Admins edit ladders in the app (_Einstellungen → Graduierungen_), starting
+Admins edit ladders in the app (_Einstellungen → Module → Stufen bearbeiten_), starting
 from a preset in `src/lib/presets/gradeLadders.json` or from scratch; see
 docs/GRADE_LADDERS.md.
 

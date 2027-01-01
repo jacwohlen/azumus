@@ -184,18 +184,19 @@
 <!-- Sections -->
 <div class="flex flex-wrap items-center gap-2 mb-4" role="tablist">
   {#each sections as s (s.section)}
+    {@const active = s.section === section}
     <button
       type="button"
       role="tab"
-      aria-selected={s.section === section}
-      class="btn btn-sm {s.section === section
-        ? 'preset-filled-primary-500'
-        : 'preset-tonal-surface'}"
+      aria-selected={active}
+      class="card border px-3 py-2 text-left transition-colors {active
+        ? 'border-primary-500 bg-primary-500/5 ring-1 ring-primary-500'
+        : 'border-surface-200-800 hover:bg-surface-100-900'}"
       disabled={busy}
       onclick={() => (selected = s.section)}
     >
-      <span>{s.section}</span>
-      <span class="text-xs opacity-75">
+      <span class="block text-sm font-semibold leading-tight">{s.section}</span>
+      <span class="block text-xs text-surface-600-400">
         {s.grades > 0
           ? $_('page.gradeLadders.gradeCount', { values: { count: s.grades } })
           : $_('page.gradeLadders.noLadderShort')}
