@@ -14,6 +14,7 @@ import {
   authCallbackUrl,
   authConfig,
   bootstrapAdminsSql,
+  clubSetupSql,
   generateDbPassword,
   parseOperatorEnv,
   projectName,
@@ -25,6 +26,7 @@ import {
   loadClub,
   loadState,
   migrationsAt,
+  presetsAt,
   registryDir,
   resolveCommit,
   saveState,
@@ -106,6 +108,15 @@ console.log(applied.length ? `  ${applied.length} migration(s)` : '  up to date'
 
 step(`Bootstrap admins: ${club.adminEmails.join(', ')}`);
 if (!dryRun) await supabase.query(ref, bootstrapAdminsSql(club));
+
+// Only what is not there yet: admins may have changed it in the app since
+const setupSql = clubSetupSql(club, club.preset ? presetsAt(release) : null);
+if (setupSql) {
+  step(
+    `Sport preset ${club.preset ?? '(none)'}, modules off: ${club.modulesOff.join(', ') || 'none'}`
+  );
+  if (!dryRun) await supabase.query(ref, setupSql);
+}
 
 // 3. Auth and storage ---------------------------------------------------------
 step('Auth settings (site URL, Google, sign-in code mail, SMTP)');

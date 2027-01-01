@@ -5,6 +5,9 @@
 /** Lower-case letters, digits and single dashes; becomes the subdomain and resource names. */
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/** The switchable modules (src/lib/modules.ts MODULE_IDS; a test keeps them equal). */
+export const CLUB_MODULE_IDS = ['grades', 'medals', 'exams', 'trainingPlan', 'assistant'];
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
@@ -61,6 +64,23 @@ export function parseClubFile(raw, fileSlug) {
     errors.push('contactEmail: a valid address');
   }
 
+  const preset = club.preset ?? null;
+  if (preset !== null && (typeof preset !== 'string' || !SLUG_PATTERN.test(preset))) {
+    errors.push('preset: the id of a sport preset such as "karate" (src/lib/presets/)');
+  }
+
+  const modulesOff = Array.isArray(club.modulesOff) ? club.modulesOff : [];
+  if (club.modulesOff !== undefined && !Array.isArray(club.modulesOff)) {
+    errors.push(`modulesOff: a list of modules (${CLUB_MODULE_IDS.join(', ')})`);
+  }
+  const unknownModules = modulesOff.filter((m) => !CLUB_MODULE_IDS.includes(m));
+  if (unknownModules.length) {
+    errors.push(`modulesOff: unknown ${unknownModules.join(', ')} (${CLUB_MODULE_IDS.join(', ')})`);
+  }
+  if (modulesOff.includes('grades') && !modulesOff.includes('exams')) {
+    errors.push('modulesOff: exams need grades, so switch exams off too');
+  }
+
   if (errors.length) {
     throw new Error(
       `Invalid club file ${fileSlug || slug || '?'}.json:\n  - ${errors.join('\n  - ')}`
@@ -77,7 +97,9 @@ export function parseClubFile(raw, fileSlug) {
     region,
     url: club.url,
     logo: club.logo,
-    contactEmail: club.contactEmail
+    contactEmail: club.contactEmail,
+    preset: /** @type {string | null} */ (preset),
+    modulesOff: /** @type {string[]} */ ([...new Set(modulesOff)])
   };
 }
 
@@ -251,6 +273,67 @@ export function siteEnv(club, op, project) {
 export function bootstrapAdminsSql(club) {
   const values = club.adminEmails.map((e) => `(${sqlLiteral(e)})`).join(', ');
   return `BEGIN;\nDELETE FROM public.bootstrap_admins;\nINSERT INTO public.bootstrap_admins (email) VALUES ${values};\nCOMMIT;`;
+}
+
+/**
+ * SQL that gives a new club its sport preset and modules: the words
+ * (`app_settings` row `terms`, src/lib/termSettings.ts), the modules switched
+ * off (`modules.off`) and the preset's grade ladder for every section that has
+ * none yet. It never overwrites: a row that exists stays, so a re-run keeps
+ * what the club's admins changed in the app since. Null when there is nothing
+ * to set.
+ *
+ * @param {Club} club
+ * @param {null | { terms: { presets: Record<string, object> }, ladders: { presets: { id: string, ladder: { grade: Record<string, string>, beltColor: string, beltColor2?: string | null, isDan: boolean, stripes?: number }[] }[] } }} presets
+ *   the preset files of the release (src/lib/presets/terms.json, gradeLadders.json)
+ */
+export function clubSetupSql(club, presets) {
+  const statements = [];
+  if (club.preset) {
+    if (!presets) throw new Error(`Preset files needed for preset "${club.preset}"`);
+    const terms = presets.terms.presets[club.preset];
+    const ladder = presets.ladders.presets.find((p) => p.id === club.preset);
+    if (!terms || !ladder) {
+      const known = Object.keys(presets.terms.presets).join(', ');
+      throw new Error(`Unknown preset "${club.preset}" (known: ${known})`);
+    }
+    const words = Object.fromEntries(
+      Object.entries(terms).filter(([, value]) => Object.keys(value).length > 0)
+    );
+    if (Object.keys(words).length) {
+      statements.push(
+        `INSERT INTO public.app_settings (key, value) VALUES ('terms', ${sqlLiteral(JSON.stringify(words))}::jsonb) ON CONFLICT (key) DO NOTHING;`
+      );
+    }
+    let kyu = 0;
+    let dan = 0;
+    const rows = ladder.ladder.map((g, i) => {
+      const level = g.isDan ? 100 + ++dan : ++kyu;
+      const name = g.grade[club.defaultLocale] ?? g.grade.de;
+      return [
+        sqlLiteral(name),
+        i + 1,
+        sqlLiteral(g.beltColor),
+        g.beltColor2 ? sqlLiteral(g.beltColor2) : 'NULL',
+        g.isDan ? 'true' : 'false',
+        Number(g.stripes ?? 0),
+        level
+      ].join(', ');
+    });
+    for (const section of club.sections) {
+      statements.push(
+        `INSERT INTO public.grade_definitions (section, grade, "gradeRank", "beltColor", "beltColor2", "isDan", stripes, level)\n` +
+          `SELECT ${sqlLiteral(section)}, v.* FROM (VALUES (${rows.join('), (')})) AS v(grade, rank, color, color2, is_dan, stripes, level)\n` +
+          `WHERE NOT EXISTS (SELECT 1 FROM public.grade_definitions g WHERE g.section = ${sqlLiteral(section)});`
+      );
+    }
+  }
+  if (club.modulesOff.length) {
+    statements.push(
+      `INSERT INTO public.app_settings (key, value) VALUES ('modules.off', ${sqlLiteral(JSON.stringify(club.modulesOff))}::jsonb) ON CONFLICT (key) DO NOTHING;`
+    );
+  }
+  return statements.length ? `BEGIN;\n${statements.join('\n')}\nCOMMIT;` : null;
 }
 
 /** Quote a string as an SQL literal. */

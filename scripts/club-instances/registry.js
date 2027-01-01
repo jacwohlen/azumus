@@ -78,6 +78,12 @@ export function migrationsAt(commit) {
     }));
 }
 
+/** The sport preset files of a release (clubConfig.js clubSetupSql). */
+export function presetsAt(commit) {
+  const read = (file) => JSON.parse(git(['show', `${commit}:src/lib/presets/${file}`]));
+  return { terms: read('terms.json'), ladders: read('gradeLadders.json') };
+}
+
 /** The repo's sign-in code mail template, as of a commit. */
 export function signInTemplateAt(commit) {
   return git(['show', `${commit}:supabase/templates/sign_in_code.html`]);

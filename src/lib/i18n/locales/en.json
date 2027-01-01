@@ -204,7 +204,7 @@
         "needs": "Needs first: {module}",
         "grades": {
           "title": "Grades",
-          "description": "[[Grade]] levels per section, on the member profile and the check-in."
+          "description": "Levels per section, on the member profile and the check-in."
         },
         "medals": {
           "title": "Medals",
@@ -229,6 +229,27 @@
         "confirmAlso": "Also switched off: {modules}.",
         "more": "Connections such as Webling and the J+S module are switched under",
         "integrations": "Integrations"
+      },
+      "terms": {
+        "title": "Terms",
+        "intro": "The words Azumus needs for your sport, e.g. where you train or what a grade is called. Empty means the built-in word (grey). A preset fills the fields for a sport; you can then change each one.",
+        "save": "Save terms",
+        "saved": "Terms saved",
+        "error": "Terms could not be saved",
+        "reset": "Clear all",
+        "invalid": "A term has at most 60 characters and no brackets { } < > [[ ]].",
+        "labels": {
+          "venue": "Training venue",
+          "venueClosed": "Venue closed (short)",
+          "venueClosedLong": "Venue closed",
+          "grade": "Grade (belt, level)",
+          "exam": "Grading",
+          "exams": "Gradings (plural)",
+          "gradeBook": "Record of grades",
+          "masterGrade": "Master grade",
+          "masterBadge": "Badge for the first master grade",
+          "gradeExample": "Example of grades"
+        }
       }
     },
     "integrations": {
@@ -1975,7 +1996,7 @@
       "orderHint": "Lowest level first. The order decides which level comes next.",
       "grade": "Level",
       "gradePlaceholder": "e.g. Yellow belt",
-      "color": "[[Grade]] colour",
+      "color": "Colour",
       "color2": "Second colour",
       "twoColors": "Two colours",
       "master": "Master grade",
