@@ -9,6 +9,8 @@
   import { _ } from 'svelte-i18n';
   import { PUBLIC_MODE } from '$app/env/public';
   import ModuleSettings from './ModuleSettings.svelte';
+  import TermSettings from './TermSettings.svelte';
+  import { TERMS_KEY } from '#lib/termSettings.ts';
   import { MODULES_OFF_KEY } from '#lib/modules.ts';
 
   let { data }: { data: PageData } = $props();
@@ -153,6 +155,7 @@
 <p class="text-sm text-surface-600-400 mb-4">{$_('page.settings.intro')}</p>
 
 <ModuleSettings value={data.overrides[MODULES_OFF_KEY]} />
+<TermSettings value={data.overrides[TERMS_KEY]} />
 
 {#snippet fieldInput(field: SettingField)}
   <label class="label" for={field.key}>

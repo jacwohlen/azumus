@@ -204,7 +204,7 @@
         "needs": "Braucht zuerst: {module}",
         "grades": {
           "title": "Graduierungen",
-          "description": "[[Grade]]-Stufen pro Sektion, auf Mitgliederprofil und Check-in."
+          "description": "Stufen pro Sektion, auf Mitgliederprofil und Check-in."
         },
         "medals": {
           "title": "Medaillen",
@@ -229,6 +229,27 @@
         "confirmAlso": "Mit ausgeschaltet wird: {modules}.",
         "more": "Verbindungen wie Webling und das J+S-Modul schaltest du unter",
         "integrations": "Integrationen"
+      },
+      "terms": {
+        "title": "Begriffe",
+        "intro": "Die Wörter, die Azumus für euren Sport braucht, z. B. wo trainiert wird oder wie eine Graduierung heisst. Leer heisst: das vorgegebene Wort (grau). Eine Vorlage füllt die Felder für eine Sportart, danach könnt ihr jedes anpassen.",
+        "save": "Begriffe speichern",
+        "saved": "Begriffe gespeichert",
+        "error": "Begriffe konnten nicht gespeichert werden",
+        "reset": "Alle leeren",
+        "invalid": "Ein Begriff darf höchstens 60 Zeichen haben und keine Klammern { } < > [[ ]].",
+        "labels": {
+          "venue": "Trainingsort",
+          "venueClosed": "Trainingsort zu (kurz)",
+          "venueClosedLong": "Trainingsort geschlossen",
+          "grade": "Graduierung (Gurt, Stufe)",
+          "exam": "Prüfung",
+          "exams": "Prüfungen (Mehrzahl)",
+          "gradeBook": "Nachweis der Graduierungen",
+          "masterGrade": "Meistergrad",
+          "masterBadge": "Abzeichen für den ersten Meistergrad",
+          "gradeExample": "Beispiel für Graduierungen"
+        }
       }
     },
     "integrations": {
@@ -1975,7 +1996,7 @@
       "orderHint": "Tiefste Stufe zuerst. Die Reihenfolge bestimmt, welche Stufe als nächste folgt.",
       "grade": "Stufe",
       "gradePlaceholder": "z.B. Gelbgurt",
-      "color": "[[Grade]]farbe",
+      "color": "Farbe",
       "color2": "Zweite Farbe",
       "twoColors": "2 Farben",
       "master": "Meistergrad",

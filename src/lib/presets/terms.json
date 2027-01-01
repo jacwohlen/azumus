@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "presets": {
+    "judo": { "de": {}, "en": {} },
+    "karate": {
+      "de": {
+        "exam": "Kyu-Prüfung",
+        "exams": "Kyu-Prüfungen",
+        "gradeBook": "Karate-Pass",
+        "gradeExample": "«8. Kyu am 12. Juni 2019, 7. Kyu am 3. Mai 2021»"
+      },
+      "en": {
+        "gradeBook": "karate pass",
+        "gradeExample": "“8th kyu on 12 June 2019, 7th kyu on 3 May 2021”"
+      }
+    },
+    "aikido": {
+      "de": {
+        "exam": "Kyu-Prüfung",
+        "exams": "Kyu-Prüfungen",
+        "gradeBook": "Aikido-Pass"
+      },
+      "en": { "gradeBook": "aikido pass" }
+    },
+    "bjj": {
+      "de": {
+        "venue": "Gym",
+        "venueClosed": "Gym zu",
+        "venueClosedLong": "Gym geschlossen",
+        "exam": "Graduierung",
+        "exams": "Graduierungen",
+        "gradeBook": "Gurtnachweis",
+        "masterGrade": "Schwarzgurt",
+        "gradeExample": "«Blaugurt am 12. Juni 2019, Lilagurt am 3. Mai 2021»"
+      },
+      "en": {
+        "venue": "gym",
+        "venueClosed": "Gym closed",
+        "venueClosedLong": "Gym closed",
+        "exam": "promotion",
+        "exams": "promotions",
+        "gradeBook": "belt record",
+        "masterGrade": "black belt",
+        "gradeExample": "“blue belt on 12 June 2019, purple belt on 3 May 2021”"
+      }
+    },
+    "levels": {
+      "de": {
+        "venue": "Halle",
+        "venueClosed": "Halle zu",
+        "venueClosedLong": "Halle geschlossen",
+        "grade": "Stufe",
+        "exam": "Prüfung",
+        "exams": "Prüfungen",
+        "gradeBook": "Leistungsausweis",
+        "masterGrade": "Meister",
+        "masterBadge": "Meisterstufe",
+        "gradeExample": "«Stufe 1 am 12. Juni 2019, Stufe 2 am 3. Mai 2021»"
+      },
+      "en": {
+        "venue": "hall",
+        "venueClosed": "Hall closed",
+        "venueClosedLong": "Hall closed",
+        "grade": "level",
+        "exam": "test",
+        "exams": "tests",
+        "gradeBook": "record book",
+        "masterGrade": "master",
+        "masterBadge": "Master level",
+        "gradeExample": "“level 1 on 12 June 2019, level 2 on 3 May 2021”"
+      }
+    }
+  }
+}

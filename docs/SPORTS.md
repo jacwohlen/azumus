@@ -55,7 +55,17 @@ in when a locale loads, before svelte-i18n parses the messages.
   "Graduierung" instead of "Gurt" where an article would depend on the word).
 - Capitalised variants (`Venue`, `Exam`) exist for English sentence starts.
 - `terms.test.ts` fails for an unknown or unfilled term.
-- Phase 3 lets a preset override the values (`withTerms(messages, overrides)`).
+- **A club's own words:** admins change them on the settings page (section
+  _Begriffe_), German and English side by side, starting from a sport preset
+  (`src/lib/presets/terms.json`, one per grade ladder preset; `judo` is the
+  file's own words). Stored in the `app_settings` row `terms`
+  (`{ "de": { "venue": "Halle" }, … }`, only the words that differ);
+  `src/lib/termSettings.ts` checks each word (at most 60 characters, no
+  braces, angle brackets or `[[`, which would break a message) and derives the
+  capitalised twins. The root layout passes them to `setTermOverrides()`
+  (`src/lib/i18n/index.ts`), which fills them in as a locale loads, or again
+  into one already loaded. A new club instance gets its preset's words from
+  `provision.js` (docs/CLUB_INSTANCES.md).
 
 Tests that load `de.json` into svelte-i18n themselves use
 `addMessages('de', withTerms(de))`.

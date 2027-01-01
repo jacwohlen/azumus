@@ -8,5 +8,7 @@
   "region": "eu-central-2",
   "url": "https://judo-muster.ch",
   "logo": "https://judo-muster.ch/logo.png",
-  "contactEmail": "info@judo-muster.ch"
+  "contactEmail": "info@judo-muster.ch",
+  "preset": "judo",
+  "modulesOff": ["assistant"]
 }

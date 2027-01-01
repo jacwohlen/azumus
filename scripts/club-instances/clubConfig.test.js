@@ -3,6 +3,8 @@ import {
   applyMigrationSql,
   authConfig,
   bootstrapAdminsSql,
+  CLUB_MODULE_IDS,
+  clubSetupSql,
   migrationVersion,
   parseClubFile,
   parseOperatorEnv,
@@ -178,5 +180,77 @@ describe('releaseBranch', () => {
   it('defaults to clubs and refuses working branches', () => {
     expect(releaseBranch({})).toBe('clubs');
     expect(() => releaseBranch({ CLUB_RELEASE_BRANCH: 'prod' })).toThrow(/must not be prod/);
+  });
+});
+
+describe('sport preset and modules', () => {
+  const presets = {
+    terms: { presets: { judo: { de: {}, en: {} }, levels: { de: { venue: 'Halle' }, en: {} } } },
+    ladders: {
+      presets: [
+        { id: 'judo', ladder: [{ grade: { de: '6. Kyu' }, beltColor: '#fff', isDan: false }] },
+        {
+          id: 'levels',
+          ladder: [
+            { grade: { de: 'Stufe 1', en: 'Level 1' }, beltColor: '#fff', isDan: false },
+            { grade: { de: "Meister's", en: 'Master' }, beltColor: '#000', isDan: true, stripes: 1 }
+          ]
+        }
+      ]
+    }
+  };
+
+  it('reads preset and modulesOff', () => {
+    const club = parseClubFile(
+      { ...validClub, preset: 'levels', modulesOff: ['assistant', 'assistant'] },
+      'judo-muster'
+    );
+    expect(club.preset).toBe('levels');
+    expect(club.modulesOff).toEqual(['assistant']);
+    expect(parseClubFile(validClub, 'judo-muster')).toMatchObject({ preset: null, modulesOff: [] });
+  });
+
+  it('refuses unknown modules and grades without exams', () => {
+    expect(() => parseClubFile({ ...validClub, modulesOff: ['chess'] }, 'judo-muster')).toThrow(
+      /unknown chess/
+    );
+    expect(() => parseClubFile({ ...validClub, modulesOff: ['grades'] }, 'judo-muster')).toThrow(
+      /exams need grades/
+    );
+    expect(() => parseClubFile({ ...validClub, preset: 'Kara te' }, 'judo-muster')).toThrow(
+      /preset/
+    );
+  });
+
+  it('lists the same modules as the app', async () => {
+    const { MODULE_IDS } = await import('../../src/lib/modules.ts');
+    expect(CLUB_MODULE_IDS).toEqual([...MODULE_IDS]);
+  });
+
+  it('writes words, ladders and modules without overwriting', () => {
+    const club = parseClubFile(
+      { ...validClub, preset: 'levels', modulesOff: ['exams'] },
+      'judo-muster'
+    );
+    const sql = /** @type {string} */ (clubSetupSql(club, presets));
+    expect(sql).toMatch(/^BEGIN;/);
+    expect(sql).toContain(
+      `('terms', '{"de":{"venue":"Halle"}}'::jsonb) ON CONFLICT (key) DO NOTHING`
+    );
+    expect(sql).toContain(`('modules.off', '["exams"]'::jsonb) ON CONFLICT (key) DO NOTHING`);
+    expect(sql).toContain(
+      `('Stufe 1', 1, '#fff', NULL, false, 0, 1), ('Meister''s', 2, '#000', NULL, true, 1, 101)`
+    );
+    expect(sql).toContain(`SELECT 'Ju-Jitsu', v.*`);
+    expect(sql.match(/WHERE NOT EXISTS/g)).toHaveLength(2);
+  });
+
+  it('writes no words for the built-in preset, nothing without either', () => {
+    const judo = parseClubFile({ ...validClub, preset: 'judo' }, 'judo-muster');
+    expect(clubSetupSql(judo, presets)).not.toContain("'terms'");
+    expect(clubSetupSql(parseClubFile(validClub, 'judo-muster'), null)).toBeNull();
+    expect(() =>
+      clubSetupSql(parseClubFile({ ...validClub, preset: 'curling' }, 'judo-muster'), presets)
+    ).toThrow(/Unknown preset "curling"/);
   });
 });
