@@ -1,0 +1,56 @@
+# An idea from a club for the roadmap (docs/IDEAS.md). Filed by the
+# maintainers for a club; only issues by maintainers with status
+# planned, in progress or shipped appear on azumus.ch/roadmap, with the
+# public fields below and never the club's name.
+name: Idea from a club
+description: A club's idea for Azumus, for triage and the public roadmap
+title: 'Idea: '
+labels: ['idea', 'status: submitted']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No names of people, e-mail addresses or other personal data: this repository is public.
+        The club's name stays out of the issue; keep it in the private club registry if needed.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What the club wants to achieve
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How they do it today
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: Urgency
+      options:
+        - Nice to have
+        - Important
+        - Blocks the club
+  - type: input
+    id: clubs
+    attributes:
+      label: Clubs asking
+      description: How many clubs want this (one vote per club)
+      value: '1'
+  - type: input
+    id: title_de
+    attributes:
+      label: Public title (German)
+      description: Shown on azumus.ch/roadmap once planned. Swiss spelling (ss, never ß).
+  - type: input
+    id: title_en
+    attributes:
+      label: Public title (English)
+  - type: textarea
+    id: summary_de
+    attributes:
+      label: Public description (German)
+      description: One or two sentences for the roadmap (optional)
+  - type: textarea
+    id: summary_en
+    attributes:
+      label: Public description (English)
