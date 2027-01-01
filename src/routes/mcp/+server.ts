@@ -4,6 +4,7 @@ import { bearerToken, mcpCaller, resourceMetadataUrl } from '#lib/server/mcp/aut
 import { JSON_RPC, PROTOCOL_VERSIONS, handleMessage } from '#lib/server/mcp/protocol.ts';
 import { toolHost } from '#lib/server/mcp/tools.ts';
 import { readTextLimited } from '#lib/server/readBody.ts';
+import { MODULES_OFF_KEY, modulesFrom } from '#lib/modules.ts';
 
 /**
  * POST /mcp: the MCP server (docs/MCP.md). AI assistants such as Claude
@@ -89,9 +90,26 @@ export const POST: RequestHandler = async ({ request, url }) => {
   }
   if (!caller.ok) return challenge(url.origin, caller.status, caller.error, caller.message);
 
+  // The club's switched-off modules hide their tools (readable by every
+  // signed-in account); only asked for when the message is about tools
+  const method = (message as { method?: unknown } | null)?.method;
+  let modules;
+  if (typeof method === 'string' && method.startsWith('tools/')) {
+    const { data: modulesRow } = await caller.client
+      .from('app_settings')
+      .select('value')
+      .eq('key', MODULES_OFF_KEY)
+      .maybeSingle<{ value: unknown }>();
+    modules = modulesFrom(modulesRow?.value);
+  }
   const response = await handleMessage(
     message,
-    toolHost({ client: caller.client, role: caller.profile.role, now: new Date() })
+    toolHost({
+      client: caller.client,
+      role: caller.profile.role,
+      now: new Date(),
+      modules
+    })
   );
   if (!response) return new Response(null, { status: 202, headers: HEADERS });
   return json(response);

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trainerIcon } from '#lib/trainerIcon.ts';
   import ConfirmDialog from '#lib/components/ConfirmDialog.svelte';
   import Fa from 'svelte-fa';
   import {
@@ -184,7 +185,7 @@
         <span
           class="absolute -bottom-0 -right-0 z-10 bg-primary-600-400 rounded-full w-4 h-4 flex items-center justify-center"
         >
-          <img class="w-2.5" src="/judo-icon.svg" alt={$_('page.stats.mainTrainer')} />
+          <img class="w-2.5" src={trainerIcon} alt={$_('page.stats.mainTrainer')} />
         </span>
       {:else if member.trainerRole === 'assistant'}
         <span
@@ -223,8 +224,7 @@
             <BeltStrip
               color={grade.beltColor}
               color2={grade.beltColor2}
-              isDan={grade.isDan}
-              grade={grade.grade}
+              stripes={grade.stripes}
               size="sm"
             />
             {grade.grade}
@@ -330,7 +330,7 @@
                     : ''}"
                   onclick={() => setTrainerRole('main_trainer')}
                 >
-                  <img class="w-4 flex-shrink-0" src="/judo-icon.svg" alt="" />
+                  <img class="w-4 flex-shrink-0" src={trainerIcon} alt="" />
                   {$_('components.ParticipantCard.SetAsMainTrainer')}
                 </button>
               </li>

@@ -152,7 +152,7 @@ SELECT pg_temp.eq('S2 authenticated only selects, anon and PUBLIC nothing',
   'SELECT true');
 SELECT pg_temp.eq('S3 the policy: staff read',
   (SELECT string_agg(cmd || ' ' || qual, ', ') FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'training_plan_requests'),
+    WHERE schemaname = 'public' AND permissive = 'PERMISSIVE' AND tablename = 'training_plan_requests'),
   'SELECT ( SELECT is_staff() AS is_staff)');
 SELECT pg_temp.eq('S4 the API functions: SECURITY DEFINER, fixed search_path, authenticated only',
   (SELECT string_agg(p.proname || ' ' || concat_ws(' ', p.prosecdef, array_to_string(p.proconfig, ','),

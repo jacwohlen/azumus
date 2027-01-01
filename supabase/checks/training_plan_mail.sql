@@ -284,7 +284,7 @@ SELECT pg_temp.eq('S5 the policies',
   (SELECT string_agg(tablename || ' ' || cmd || ' ' || coalesce(pg_temp.expr(qual), '-') || ' '
                      || coalesce(pg_temp.expr(with_check), '-'), E'\n' ORDER BY tablename, cmd)
      FROM pg_policies
-    WHERE schemaname = 'public'
+    WHERE schemaname = 'public' AND permissive = 'PERMISSIVE'
       AND tablename IN ('training_plan_told_trainings', 'training_plan_told',
                         'training_plan_mail_optouts', 'training_plan_mails')),
   'training_plan_mail_optouts DELETE (SELECT is_exam_manager() AS is_exam_manager) -'

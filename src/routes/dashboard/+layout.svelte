@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { moduleOn } from '#lib/modules.ts';
   import { navigating, page } from '$app/state';
   import { preloadCode } from '$app/navigation';
   import Fa from 'svelte-fa';
@@ -69,7 +70,7 @@
       icon: faUserPlus
     },
     { id: 'stats', href: '/dashboard/stats', label: 'page.dashboard.stats', icon: faChartSimple }
-  ] as const;
+  ].filter((tab) => tab.id !== 'exams' || moduleOn('exams'));
 
   let activeTab = $derived.by(() => {
     const id = page.route.id;
@@ -281,7 +282,7 @@
               <span>{$_('page.dashboard.reports')}</span>
             </a>
           {/if}
-          {#if assistantConfigured && (data.canWrite || data.canPlanTrainings)}
+          {#if assistantConfigured && moduleOn('assistant') && (data.canWrite || data.canPlanTrainings)}
             <a
               href="/dashboard/assistant"
               class="btn preset-tonal-surface w-full mb-2"

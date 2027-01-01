@@ -193,17 +193,21 @@ describe('starting the review', () => {
     warnings: []
   };
 
-  it('picks the section of the pass, else Judo, else the member current one, else the first', () => {
+  it('picks the section of the pass, else the club main one, else the member current one, else the first', () => {
     const current = [{ section: 'Aikido' } as never];
-    expect(initialSection({ ...proposal, section: 'Judo' }, ladders, current)).toBe('Judo');
-    expect(initialSection({ ...proposal, section: 'Aikido' }, ladders, [])).toBe('Aikido');
-    // No section read (or "Judo-Pass", "SJV"): the Judo pass, not the member's first section
-    expect(initialSection(proposal, ladders, current)).toBe('Judo');
-    expect(initialSection({ ...proposal, section: 'Karate' }, ladders, current)).toBe('Judo');
-    // A club without a Judo ladder
+    const club = ['Judo', 'Aikido'];
+    expect(initialSection({ ...proposal, section: 'Judo' }, ladders, current, club)).toBe('Judo');
+    expect(initialSection({ ...proposal, section: 'Aikido' }, ladders, [], club)).toBe('Aikido');
+    // No section read (or "Judo-Pass", "SJV"): the club's main sport, not the member's first section
+    expect(initialSection(proposal, ladders, current, club)).toBe('Judo');
+    expect(initialSection({ ...proposal, section: 'Karate' }, ladders, current, club)).toBe('Judo');
+    expect(initialSection(proposal, ladders, current, ['Aikido', 'Judo'])).toBe('Aikido');
+    // No club section has a ladder
     const noJudo = gradesBySection([...aikido, { ...aikido[0], section: 'Kendo' }]);
-    expect(initialSection(proposal, noJudo, [{ section: 'Kendo' } as never])).toBe('Kendo');
-    expect(initialSection(proposal, noJudo, [])).toBe([...noJudo.keys()][0]);
+    expect(initialSection(proposal, noJudo, [{ section: 'Kendo' } as never], ['Judo'])).toBe(
+      'Kendo'
+    );
+    expect(initialSection(proposal, noJudo, [], [])).toBe([...noJudo.keys()][0]);
   });
 
   it('prefills grade, full dates and a short note', () => {

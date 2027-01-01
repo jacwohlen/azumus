@@ -156,8 +156,7 @@
         <BeltStrip
           color={g.beltColor}
           color2={g.beltColor2}
-          isDan={g.isDan}
-          grade={g.grade}
+          stripes={g.stripes}
           size="lg"
           title={g.grade}
         />
@@ -188,8 +187,7 @@
         <BeltStrip
           color={d?.beltColor ?? '#999'}
           color2={d?.beltColor2}
-          isDan={d?.isDan ?? false}
-          grade={h.grade}
+          stripes={d?.stripes}
           size="sm"
         />
         <span class="font-semibold">{h.grade}</span>

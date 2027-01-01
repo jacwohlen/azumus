@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trainerIcon } from '#lib/trainerIcon.ts';
   import Fa from 'svelte-fa';
   import { faCalendarDays, faChevronRight } from '@fortawesome/free-solid-svg-icons';
   import { _ } from 'svelte-i18n';
@@ -38,7 +39,7 @@
   </div>
   {#if entry.isCoach}
     <span class="chip preset-tonal-success text-sm flex-none" title={$_('page.events.coach')}>
-      <img class="inline-block w-3.5" src="/judo-icon.svg" alt={$_('page.events.coach')} />
+      <img class="inline-block w-3.5" src={trainerIcon} alt={$_('page.events.coach')} />
       <span>
         {$_(
           entry.coachDay === 'half'
@@ -73,7 +74,7 @@
         >
           <img
             class="inline-block w-3.5"
-            src="/judo-icon.svg"
+            src={trainerIcon}
             alt={$_('page.members.eventsHistory.coachingDays')}
           />
           <span class="tabular-nums">{coachingDays(list)}</span>

@@ -99,8 +99,7 @@
                   <BeltStrip
                     color={m.topGrade.beltColor}
                     color2={m.topGrade.beltColor2}
-                    isDan={m.topGrade.isDan}
-                    grade={m.topGrade.grade}
+                    stripes={m.topGrade.stripes}
                     size="sm"
                   />
                   <span class="truncate">{m.topGrade.grade}</span>

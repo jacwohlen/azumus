@@ -517,7 +517,7 @@ ROLLBACK TO SAVEPOINT s;
 -- is_approved_user() alone lets every member account read every member
 SELECT pg_temp.eq('read policies on member rows without a member guard',
   (SELECT string_agg(pol.tablename || '.' || pol.policyname, ',' ORDER BY 1) FROM pg_policies pol
-   WHERE pol.schemaname = 'public' AND pol.cmd IN ('SELECT', 'ALL')
+   WHERE pol.schemaname = 'public' AND pol.permissive = 'PERMISSIVE' AND pol.cmd IN ('SELECT', 'ALL')
      AND (pol.tablename = 'members' OR EXISTS (
            SELECT 1 FROM information_schema.columns c
            WHERE c.table_schema = 'public' AND c.table_name = pol.tablename

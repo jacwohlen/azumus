@@ -2,12 +2,13 @@ import { describe, it, expect, vi, afterEach, beforeAll, beforeEach } from 'vite
 import { render, screen, cleanup, fireEvent, waitFor, within } from '@testing-library/svelte';
 import { addMessages, init } from 'svelte-i18n';
 import de from '#lib/i18n/locales/de.json';
+import { withTerms } from '#lib/i18n/terms.ts';
 import { toaster } from '#lib/toast.ts';
 import CalendarFeedDialog from './CalendarFeedDialog.svelte';
 
 // The real German texts, so a broken message (ICU syntax, missing key) shows here
 beforeAll(() => {
-  addMessages('de', de);
+  addMessages('de', withTerms(de));
   init({ fallbackLocale: 'de', initialLocale: 'de' });
 });
 

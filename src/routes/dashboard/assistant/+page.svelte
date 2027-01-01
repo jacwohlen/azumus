@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { moduleOn } from '#lib/modules.ts';
   import { goto } from '$app/navigation';
   import { _ } from 'svelte-i18n';
   import Fa from 'svelte-fa';
@@ -11,6 +12,7 @@
     faShieldHalved,
     faTableList,
     faTriangleExclamation,
+    faUsers,
     faWandMagicSparkles
   } from '@fortawesome/free-solid-svg-icons';
   import { supabaseClient } from '#lib/supabase.ts';
@@ -115,40 +117,59 @@
   {#if data.canWrite}
     <section class="card p-4 space-y-3">
       <h2 class="h4 flex items-center gap-2">
-        <Fa icon={faAward} />
-        <span>{$_('assistant.kinds.grades.title')}</span>
+        <Fa icon={faUsers} />
+        <span>{$_('assistant.kinds.members.title')}</span>
       </h2>
-      <p class="text-sm text-surface-600-400">{$_('assistant.kinds.grades.description')}</p>
-      <label class="label">
-        <span>{$_('assistant.page.member')}</span>
-        <input
-          class="input"
-          type="search"
-          autocomplete="off"
-          placeholder={$_('assistant.page.memberPlaceholder')}
-          disabled={!ready}
-          bind:value={memberTerm}
-          oninput={searchMembers}
-        />
-      </label>
-      {#if hits.length > 0}
-        <ul class="space-y-1">
-          {#each hits as hit (hit.id)}
-            <li>
-              <a
-                class="btn preset-tonal-surface w-full justify-between"
-                href={assistantHref(`/dashboard/members/${hit.id}`, 'grades')}
-              >
-                <span>{hit.lastname} {hit.firstname}</span>
-                <Fa icon={faArrowRight} />
-              </a>
-            </li>
-          {/each}
-        </ul>
-      {:else if memberTerm.trim().length >= 2}
-        <p class="text-sm text-surface-600-400">{$_('assistant.review.noMatch')}</p>
+      <p class="text-sm text-surface-600-400">{$_('assistant.kinds.members.description')}</p>
+      {#if ready}
+        <a
+          class="btn preset-filled-primary-500"
+          href={assistantHref('/dashboard/members', 'members')}
+        >
+          <span>{$_('assistant.page.start')}</span>
+          <Fa icon={faArrowRight} />
+        </a>
       {/if}
     </section>
+
+    {#if moduleOn('grades')}
+      <section class="card p-4 space-y-3">
+        <h2 class="h4 flex items-center gap-2">
+          <Fa icon={faAward} />
+          <span>{$_('assistant.kinds.grades.title')}</span>
+        </h2>
+        <p class="text-sm text-surface-600-400">{$_('assistant.kinds.grades.description')}</p>
+        <label class="label">
+          <span>{$_('assistant.page.member')}</span>
+          <input
+            class="input"
+            type="search"
+            autocomplete="off"
+            placeholder={$_('assistant.page.memberPlaceholder')}
+            disabled={!ready}
+            bind:value={memberTerm}
+            oninput={searchMembers}
+          />
+        </label>
+        {#if hits.length > 0}
+          <ul class="space-y-1">
+            {#each hits as hit (hit.id)}
+              <li>
+                <a
+                  class="btn preset-tonal-surface w-full justify-between"
+                  href={assistantHref(`/dashboard/members/${hit.id}`, 'grades')}
+                >
+                  <span>{hit.lastname} {hit.firstname}</span>
+                  <Fa icon={faArrowRight} />
+                </a>
+              </li>
+            {/each}
+          </ul>
+        {:else if memberTerm.trim().length >= 2}
+          <p class="text-sm text-surface-600-400">{$_('assistant.review.noMatch')}</p>
+        {/if}
+      </section>
+    {/if}
 
     <section class="card p-4 space-y-3">
       <h2 class="h4 flex items-center gap-2">
@@ -205,7 +226,7 @@
     </section>
   {/if}
 
-  {#if data.canPlanTrainings}
+  {#if data.canPlanTrainings && moduleOn('trainingPlan')}
     <section class="card p-4 space-y-3">
       <h2 class="h4 flex items-center gap-2">
         <Fa icon={faTableList} />
