@@ -152,6 +152,8 @@
 
 <p class="text-sm text-surface-600-400 mb-4">{$_('page.settings.intro')}</p>
 
+<ModuleSettings value={data.overrides[MODULES_OFF_KEY]} />
+
 {#snippet fieldInput(field: SettingField)}
   <label class="label" for={field.key}>
     <span class="font-medium">
@@ -269,5 +271,3 @@
     </button>
   </div>
 </form>
-
-<ModuleSettings value={data.overrides[MODULES_OFF_KEY]} />

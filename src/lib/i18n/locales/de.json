@@ -200,12 +200,11 @@
       },
       "modules": {
         "title": "Module",
-        "intro": "Schalte aus, was dein Verein nicht braucht. Der Schalter gilt sofort für alle: Menü, Seiten, API, Kalender-Abos und Daten-Assistent.",
+        "intro": "Schalte aus, was dein Verein nicht braucht. Das gilt sofort für alle: Menü, Seiten, API, Kalender-Abos und Daten-Assistent. Die Daten bleiben erhalten.",
         "needs": "Braucht zuerst: {module}",
-        "dataKept": "Ausschalten löscht nichts: schaltest du ein Modul wieder ein, sind die Daten wieder da.",
         "grades": {
           "title": "Graduierungen",
-          "description": "[[Grade]]-Stufen pro Sparte, auf Mitgliederprofil und Check-in."
+          "description": "[[Grade]]-Stufen pro Sektion, auf Mitgliederprofil und Check-in."
         },
         "medals": {
           "title": "Medaillen",
@@ -222,7 +221,14 @@
         "assistant": {
           "title": "Daten-Assistent",
           "description": "Fotos, PDFs und Listen mit KI einlesen."
-        }
+        },
+        "switchedOn": "{module} ist eingeschaltet",
+        "switchedOff": "{module} ist ausgeschaltet",
+        "error": "Umschalten fehlgeschlagen",
+        "confirmTitle": "{module} ausschalten?",
+        "confirmAlso": "Mit ausgeschaltet wird: {modules}.",
+        "more": "Verbindungen wie Webling und das J+S-Modul schaltest du unter",
+        "integrations": "Integrationen"
       }
     },
     "integrations": {
@@ -1949,6 +1955,59 @@
         "title": "Euer Verein ist bereit!",
         "text": "Azumus ist für {club} eingerichtet. Den Guide findest du jederzeit wieder in den Einstellungen."
       }
+    },
+    "gradeLadders": {
+      "title": "Graduierungen",
+      "back": "Zurück zu den Einstellungen",
+      "link": "Graduierungen",
+      "intro": "Jede Sektion hat ihre eigene Reihe von Stufen, die tiefste zuerst. Graduierungen, Prüfungsanmeldungen und Prüfungsprogramme verweisen auf diese Stufen: Eine umbenannte Stufe heisst überall neu, eine Stufe, die noch verwendet wird, lässt sich nicht entfernen.",
+      "gradeCount": "{count, plural, one {# Stufe} other {# Stufen}}",
+      "noLadderShort": "keine Stufen",
+      "newSection": "Andere Sektion",
+      "addSection": "Stufen für eine weitere Sektion erfassen",
+      "notClubSection": "«{section}» ist keine Sektion des Vereins (Einstellungen → Verein). Die Stufen bleiben erhalten, die App bietet sie aber nirgends an, bis die Sektion wieder erfasst ist.",
+      "empty": "{section} hat noch keine Stufen. Starte mit einer Vorlage, kopiere die Stufen einer anderen Sektion oder beginne leer.",
+      "template": {
+        "use": "Vorlage:"
+      },
+      "copyFrom": "Kopieren von:",
+      "startEmpty": "Leer beginnen",
+      "orderHint": "Tiefste Stufe zuerst. Die Reihenfolge bestimmt, welche Stufe als nächste folgt.",
+      "grade": "Stufe",
+      "gradePlaceholder": "z.B. Gelbgurt",
+      "color": "[[Grade]]farbe",
+      "color2": "Zweite Farbe",
+      "twoColors": "2 Farben",
+      "master": "Meistergrad",
+      "masterHint": "Meistergrade zählen für das Abzeichen «[[masterBadge]]»",
+      "stripes": "Streifen",
+      "stripesHint": "Streifen auf dem [[grade]], z.B. einer pro [[MasterGrade]]",
+      "inUse": "{count, plural, one {einmal verwendet} other {#-mal verwendet}}",
+      "inUseHint": "Von Graduierungen, Prüfungsanmeldungen oder einem Prüfungsprogramm verwendet: umbenennen und verschieben ja, entfernen nein",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "remove": "Stufe entfernen",
+      "addGrade": "Stufe hinzufügen",
+      "discard": "Änderungen verwerfen",
+      "save": "Stufen speichern",
+      "confirmRemove": "Diese Stufen werden gelöscht: {grades}",
+      "confirmDeleteLadder": "Die Stufen von {section} werden gelöscht.",
+      "problem": {
+        "emptyName": "Stufe {n} braucht einen Namen.",
+        "nameTooLong": "Der Name von Stufe {n} ist länger als {max} Zeichen.",
+        "duplicate": "«{grade}» kommt zweimal vor.",
+        "badColor": "Stufe {n} hat eine ungültige Farbe.",
+        "badStripes": "Stufe {n}: Streifen von 0 bis {max}."
+      },
+      "toast": {
+        "saved": "Stufen gespeichert",
+        "failed": "Fehler beim Speichern der Stufen",
+        "inUse": "Noch verwendet, nicht entfernt: {grades}",
+        "duplicate": "Zwei Stufen haben denselben Namen",
+        "stale": "Die Stufen wurden inzwischen geändert. Lade die Seite neu und versuche es nochmals.",
+        "notAllowed": "Nur Admins können Graduierungen bearbeiten"
+      },
+      "edit": "Stufen bearbeiten"
     }
   },
   "components": {

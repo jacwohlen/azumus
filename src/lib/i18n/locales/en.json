@@ -200,9 +200,8 @@
       },
       "modules": {
         "title": "Modules",
-        "intro": "Switch off what your club does not need. The switch applies to everyone at once: menu, pages, API, calendar feeds and the data assistant.",
+        "intro": "Switch off what your club does not need. It applies to everyone at once: menu, pages, API, calendar feeds and the data assistant. The data is kept.",
         "needs": "Needs first: {module}",
-        "dataKept": "Switching off deletes nothing: switch a module back on and its data is there again.",
         "grades": {
           "title": "Grades",
           "description": "[[Grade]] levels per section, on the member profile and the check-in."
@@ -222,7 +221,14 @@
         "assistant": {
           "title": "Data assistant",
           "description": "Read photos, PDFs and lists with AI."
-        }
+        },
+        "switchedOn": "{module} is switched on",
+        "switchedOff": "{module} is switched off",
+        "error": "Switching failed",
+        "confirmTitle": "Switch off {module}?",
+        "confirmAlso": "Also switched off: {modules}.",
+        "more": "Connections such as Webling and the J+S module are switched under",
+        "integrations": "Integrations"
       }
     },
     "integrations": {
@@ -1949,6 +1955,59 @@
         "title": "Your club is ready!",
         "text": "Azumus is set up for {club}. You can find the guide again in the settings at any time."
       }
+    },
+    "gradeLadders": {
+      "title": "Grades",
+      "back": "Back to settings",
+      "link": "Grades",
+      "intro": "Every section has its own ladder of levels, the lowest first. Gradings, exam registrations and exam programs refer to these levels: a renamed level is renamed everywhere, a level still in use cannot be removed.",
+      "gradeCount": "{count, plural, one {# level} other {# levels}}",
+      "noLadderShort": "no levels",
+      "newSection": "Other section",
+      "addSection": "Add levels for another section",
+      "notClubSection": "“{section}” is not one of the club's sections (Settings → Club). Its levels are kept, but the app offers them nowhere until the section is added again.",
+      "empty": "{section} has no levels yet. Start from a template, copy another section's levels or start empty.",
+      "template": {
+        "use": "Template:"
+      },
+      "copyFrom": "Copy from:",
+      "startEmpty": "Start empty",
+      "orderHint": "Lowest level first. The order decides which level comes next.",
+      "grade": "Level",
+      "gradePlaceholder": "e.g. Yellow belt",
+      "color": "[[Grade]] colour",
+      "color2": "Second colour",
+      "twoColors": "Two colours",
+      "master": "Master grade",
+      "masterHint": "Master grades count for the “[[masterBadge]]” badge",
+      "stripes": "Stripes",
+      "stripesHint": "Stripes on the [[grade]], e.g. one per [[masterGrade]]",
+      "inUse": "{count, plural, one {used once} other {used # times}}",
+      "inUseHint": "Used by gradings, exam registrations or an exam program: rename and move yes, remove no",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove level",
+      "addGrade": "Add level",
+      "discard": "Discard changes",
+      "save": "Save levels",
+      "confirmRemove": "These levels will be deleted: {grades}",
+      "confirmDeleteLadder": "The levels of {section} will be deleted.",
+      "problem": {
+        "emptyName": "Level {n} needs a name.",
+        "nameTooLong": "The name of level {n} is longer than {max} characters.",
+        "duplicate": "“{grade}” appears twice.",
+        "badColor": "Level {n} has an invalid colour.",
+        "badStripes": "Level {n}: stripes from 0 to {max}."
+      },
+      "toast": {
+        "saved": "Levels saved",
+        "failed": "Error saving the levels",
+        "inUse": "Still in use, not removed: {grades}",
+        "duplicate": "Two levels have the same name",
+        "stale": "The levels were changed in the meantime. Reload the page and try again.",
+        "notAllowed": "Only admins can edit grades"
+      },
+      "edit": "Edit levels"
     }
   },
   "components": {

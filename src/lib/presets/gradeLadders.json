@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "judo",
+      "name": {
+        "de": "Judo",
+        "en": "Judo"
+      },
+      "ladder": [
+        {
+          "grade": {
+            "de": "6. Kyu",
+            "en": "6. Kyu"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "5. Kyu",
+            "en": "5. Kyu"
+          },
+          "beltColor": "#f4d03f",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "4. Kyu",
+            "en": "4. Kyu"
+          },
+          "beltColor": "#f0932b",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "3. Kyu",
+            "en": "3. Kyu"
+          },
+          "beltColor": "#27ae60",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "2. Kyu",
+            "en": "2. Kyu"
+          },
+          "beltColor": "#2e86de",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "1. Kyu",
+            "en": "1. Kyu"
+          },
+          "beltColor": "#7b4a2d",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "1. Dan",
+            "en": "1. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 1
+        },
+        {
+          "grade": {
+            "de": "2. Dan",
+            "en": "2. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 2
+        },
+        {
+          "grade": {
+            "de": "3. Dan",
+            "en": "3. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 3
+        },
+        {
+          "grade": {
+            "de": "4. Dan",
+            "en": "4. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 4
+        },
+        {
+          "grade": {
+            "de": "5. Dan",
+            "en": "5. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 5
+        }
+      ]
+    },
+    {
+      "id": "karate",
+      "name": {
+        "de": "Karate",
+        "en": "Karate"
+      },
+      "ladder": [
+        {
+          "grade": {
+            "de": "9. Kyu",
+            "en": "9. Kyu"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "8. Kyu",
+            "en": "8. Kyu"
+          },
+          "beltColor": "#f4d03f",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "7. Kyu",
+            "en": "7. Kyu"
+          },
+          "beltColor": "#f0932b",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "6. Kyu",
+            "en": "6. Kyu"
+          },
+          "beltColor": "#c0392b",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "5. Kyu",
+            "en": "5. Kyu"
+          },
+          "beltColor": "#27ae60",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "4. Kyu",
+            "en": "4. Kyu"
+          },
+          "beltColor": "#2e86de",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "3. Kyu",
+            "en": "3. Kyu"
+          },
+          "beltColor": "#8e44ad",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "2. Kyu",
+            "en": "2. Kyu"
+          },
+          "beltColor": "#7b4a2d",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "1. Kyu",
+            "en": "1. Kyu"
+          },
+          "beltColor": "#7b4a2d",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "1. Dan",
+            "en": "1. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 1
+        },
+        {
+          "grade": {
+            "de": "2. Dan",
+            "en": "2. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 2
+        },
+        {
+          "grade": {
+            "de": "3. Dan",
+            "en": "3. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 3
+        },
+        {
+          "grade": {
+            "de": "4. Dan",
+            "en": "4. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 4
+        },
+        {
+          "grade": {
+            "de": "5. Dan",
+            "en": "5. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 5
+        }
+      ]
+    },
+    {
+      "id": "aikido",
+      "name": {
+        "de": "Aikido",
+        "en": "Aikido"
+      },
+      "ladder": [
+        {
+          "grade": {
+            "de": "6. Kyu",
+            "en": "6. Kyu"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "5. Kyu",
+            "en": "5. Kyu"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "4. Kyu",
+            "en": "4. Kyu"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "3. Kyu",
+            "en": "3. Kyu"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "2. Kyu",
+            "en": "2. Kyu"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "1. Kyu",
+            "en": "1. Kyu"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "1. Dan",
+            "en": "1. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 1
+        },
+        {
+          "grade": {
+            "de": "2. Dan",
+            "en": "2. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 2
+        },
+        {
+          "grade": {
+            "de": "3. Dan",
+            "en": "3. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 3
+        },
+        {
+          "grade": {
+            "de": "4. Dan",
+            "en": "4. Dan"
+          },
+          "beltColor": "#111111",
+          "isDan": true,
+          "stripes": 4
+        }
+      ]
+    },
+    {
+      "id": "bjj",
+      "name": {
+        "de": "Brazilian Jiu-Jitsu",
+        "en": "Brazilian Jiu-Jitsu"
+      },
+      "ladder": [
+        {
+          "grade": {
+            "de": "Weissgurt",
+            "en": "White belt"
+          },
+          "beltColor": "#f5f5f5",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "Blaugurt",
+            "en": "Blue belt"
+          },
+          "beltColor": "#2e86de",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "Violettgurt",
+            "en": "Purple belt"
+          },
+          "beltColor": "#8e44ad",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "Braungurt",
+            "en": "Brown belt"
+          },
+          "beltColor": "#7b4a2d",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "Schwarzgurt",
+            "en": "Black belt"
+          },
+          "beltColor": "#111111",
+          "isDan": true
+        }
+      ]
+    },
+    {
+      "id": "levels",
+      "name": {
+        "de": "Stufen (neutral)",
+        "en": "Levels (neutral)"
+      },
+      "ladder": [
+        {
+          "grade": {
+            "de": "Stufe 1",
+            "en": "Level 1"
+          },
+          "beltColor": "#d5dbdb",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "Stufe 2",
+            "en": "Level 2"
+          },
+          "beltColor": "#85c1e9",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "Stufe 3",
+            "en": "Level 3"
+          },
+          "beltColor": "#3498db",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "Stufe 4",
+            "en": "Level 4"
+          },
+          "beltColor": "#1f618d",
+          "isDan": false
+        },
+        {
+          "grade": {
+            "de": "Stufe 5",
+            "en": "Level 5"
+          },
+          "beltColor": "#111111",
+          "isDan": true
+        }
+      ]
+    }
+  ]
+}

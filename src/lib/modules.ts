@@ -36,6 +36,7 @@ export const MODULE_REQUIRES: Record<ModuleId, readonly ModuleId[]> = {
 /** Dashboard and club routes that belong to a module (checked by modules.test.ts) */
 export const MODULE_ROUTES: Record<string, ModuleId> = {
   '/dashboard/exams': 'exams',
+  '/dashboard/settings/grades': 'grades',
   '/dashboard/training-plan': 'trainingPlan',
   '/dashboard/assistant': 'assistant'
 };
