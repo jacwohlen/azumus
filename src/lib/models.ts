@@ -456,7 +456,12 @@ export interface GradeDefinition {
   beltColor: string;
   /** Second colour of a two-coloured (half) belt */
   beltColor2?: string | null;
+  /** A master grade (e.g. a dan): no registration for it, the black belt badge */
   isDan: boolean;
+  /** Height comparable across sections (higher = more advanced); null: use gradeRank */
+  level?: number | null;
+  /** Marks drawn on the belt or badge, e.g. one per dan */
+  stripes?: number;
 }
 
 /** One grading a member passed */
@@ -477,6 +482,8 @@ export interface MemberCurrentGrade {
   beltColor: string;
   beltColor2?: string | null;
   isDan: boolean;
+  level?: number | null;
+  stripes?: number;
   examDate: string;
   nextGrade: string | null;
 }
@@ -490,6 +497,8 @@ export interface MemberSectionGrade {
   beltColor: string;
   beltColor2?: string | null;
   isDan: boolean;
+  level?: number | null;
+  stripes?: number;
 }
 
 /** One task on an exam sheet, e.g. a throw */

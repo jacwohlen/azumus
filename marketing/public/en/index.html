@@ -192,7 +192,7 @@
               <ul class="ticks">
                 <li>Record main trainers, assistant trainers and participants with a single tap</li>
                 <li>Everyone’s belt, medals and attendance streak right on the list</li>
-                <li>Add new participants on the spot, during the training</li>
+                <li>One search field: find names or add new participants on the spot</li>
                 <li>A lesson plan for each training: typed in, as a photo or as a PDF</li>
               </ul>
             </div>
@@ -327,7 +327,10 @@
               <ul class="ticks">
                 <li>Attendance per month, section and training</li>
                 <li>Member retention: new, returning, left – by age and training</li>
-                <li>Sessions per trainer and coach, and rankings to export as CSV</li>
+                <li>
+                  Activity per person and period as a PDF: trainings as main or assistant trainer
+                  and coaching days at events
+                </li>
                 <li>
                   Badges for attendance, streaks and medals – especially motivating for the kids
                 </li>
@@ -354,7 +357,7 @@
                 password needed.
               </p>
               <ul class="ticks">
-                <li>Belts, medals, badges and attendance at a glance</li>
+                <li>Belts, medals, badges, attendance and events at a glance</li>
                 <li>Parents see all their children with one account</li>
                 <li>Register for a belt grading in a few taps</li>
                 <li>A member directory that leaves out birthdays and contact details</li>
@@ -385,16 +388,16 @@
               <div class="icon" aria-hidden="true">🏆</div>
               <h3>Events and tournaments</h3>
               <p class="muted">
-                Tournaments, camps and courses with participants, coaches and a registration
-                deadline.
+                Tournaments, camps and courses with a registration deadline. Check people in just
+                like at a training, coaches with half or full days.
               </p>
             </div>
             <div class="card">
               <div class="icon" aria-hidden="true">📷</div>
               <h3>Data assistant</h3>
               <p class="muted">
-                Take a photo of old attendance lists, judo passes or training plans: the AI suggests
-                the entries, you check and save them. Optional.
+                Read member lists, old attendance lists, judo passes or training plans: the AI
+                suggests the entries, you check and save them. Optional.
               </p>
             </div>
             <div class="card">
@@ -418,8 +421,16 @@
               <h3>An API for your website</h3>
               <p class="muted">
                 Your club website shows the training plan straight from Azumus, other programs read
-                events and participants – with their own keys, documented and testable. And trainers
-                ask Claude who was at training: read-only, with their own rights.
+                events, participants and activity – with their own keys, documented and testable.
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">🤖</div>
+              <h3>Ask your AI assistant</h3>
+              <p class="muted">
+                “Who came to the kids’ training in November?” Trainers and the board connect Azumus
+                to their AI assistant, such as Claude or any other that supports MCP: read-only,
+                with their own rights.
               </p>
             </div>
             <div class="card">
@@ -428,6 +439,23 @@
               <p class="muted">
                 Your club’s name, logo and sections, in German or English – Azumus stays in the
                 background.
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">📱</div>
+              <h3>On your phone like an app</h3>
+              <p class="muted">
+                Azumus runs in the browser and goes onto your home screen with one tap – no app
+                store needed.
+              </p>
+            </div>
+            <div class="card">
+              <div class="icon" aria-hidden="true">▶️</div>
+              <h3>Video tutorials</h3>
+              <p class="muted">
+                Short videos show step by step how check-in, the calendar feed, swaps or exam
+                registration work – in German, on our
+                <a href="https://www.youtube.com/@azumusapp">YouTube channel</a>.
               </p>
             </div>
           </div>
@@ -491,7 +519,8 @@
             <li class="card">
               <h3>Explore the demo</h3>
               <p class="muted">
-                Click through the demo as a board member, a trainer or a club member.
+                Click through the demo as a board member, a trainer or a club member – or watch the
+                <a href="https://www.youtube.com/@azumusapp">video tutorials</a> (in German).
               </p>
             </li>
             <li class="card">
@@ -510,8 +539,8 @@
             <li class="card">
               <h3>Get going</h3>
               <p class="muted">
-                Together with you, we enter your members, for example from a list. Then you invite
-                your trainers.
+                On your first sign-in a guide takes you through the setup: read your members from a
+                list, invite your trainers, record the first attendance.
               </p>
             </li>
           </ol>
@@ -551,7 +580,19 @@
               <div>
                 <p>
                   No. Azumus runs in the browser – on phones, tablets and computers. Just open your
-                  club’s web address.
+                  club’s web address and, if you like, add it to your home screen.
+                </p>
+              </div>
+            </details>
+            <details>
+              <summary>Can we use Azumus with an AI assistant?</summary>
+              <div>
+                <p>
+                  Yes. Azumus offers an MCP server, the open standard through which AI assistants
+                  reach other programs. Trainers and the board add their club’s address in Claude or
+                  another assistant that supports MCP, sign in with their Azumus account and can
+                  then ask about attendance, the training plan or events. The assistant only reads
+                  and sees exactly what the person sees in Azumus; member accounts have no access.
                 </p>
               </div>
             </details>
@@ -600,6 +641,11 @@
                   sent to the AI provider Anthropic in the USA to be read. No personal data from
                   your database goes with them, only training times, belt grades and sections, so
                   the entries can be matched.
+                </p>
+                <p>
+                  When someone connects Azumus to an AI assistant, the answers to their questions go
+                  to that assistant’s provider – only what this person may see anyway, without
+                  contact details, notes or photos.
                 </p>
               </div>
             </details>
@@ -712,6 +758,8 @@
         <nav aria-label="Footer">
           <a href="https://demo.azumus.ch">Demo</a>
           <a href="/en/#contact">Contact</a>
+          <a href="https://www.youtube.com/@azumusapp">YouTube</a>
+          <a href="/en/roadmap/">Roadmap</a>
           <a href="/impressum/" hreflang="de">Legal notice (German)</a>
           <a href="/datenschutz/" hreflang="de">Privacy policy (German)</a>
         </nav>

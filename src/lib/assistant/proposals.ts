@@ -12,6 +12,8 @@ import {
   type HolidayEntry,
   type LessonPlanProposal,
   type LessonPlanSection,
+  type MemberEntry,
+  type MembersProposal,
   type PlanSessionEntry,
   type ProposalMap,
   type TrainingPlanProposal
@@ -39,7 +41,9 @@ export const MAX_LENGTH = {
   remark: 300,
   warning: 300,
   heading: 120,
-  item: 300
+  item: 300,
+  email: 254,
+  phone: 40
 } as const;
 
 /** Most rows kept per list; a real document never has more. */
@@ -52,7 +56,9 @@ export const MAX_ROWS = {
   sections: 12,
   items: 40,
   warnings: 10,
-  dates: 60
+  dates: 60,
+  members: 500,
+  groups: 10
 } as const;
 
 type Raw = Record<string, unknown>;
@@ -356,6 +362,53 @@ export function sanitizeEvents(raw: unknown): EventsProposal {
   return { events, warnings: cleanWarnings(r.warnings) };
 }
 
+/** An e-mail address as a member record keeps it: lowercase, no spaces, '' if none. */
+export function cleanEmail(value: unknown): string {
+  return cleanText(value, MAX_LENGTH.email)
+    .replace(/^mailto:/i, '')
+    .replace(/\s+/g, '')
+    .replace(/[<>()[\]\\,;:"`]/g, '')
+    .toLowerCase();
+}
+
+/**
+ * A phone number: digits, spaces and + ( ) / . - only; a leading + of an
+ * international number is kept (cleanText drops it as a formula prefix).
+ */
+export function cleanPhone(value: unknown): string {
+  const international = typeof value === 'string' && /^\s*\+\s*\d/.test(value);
+  const digits = cleanText(value, MAX_LENGTH.phone)
+    .replace(/[^\d\s+()/.-]/g, '')
+    .replace(/\(\s*\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return international && digits ? `+${digits.replace(/^\+/, '')}` : digits;
+}
+
+export function sanitizeMembers(raw: unknown): MembersProposal {
+  const r = obj(raw);
+  const members: MemberEntry[] = list(r.members, MAX_ROWS.members)
+    .map((value) => {
+      const m = obj(value);
+      const groups = list(m.groups, MAX_ROWS.groups)
+        .map((g) => cleanText(g, MAX_LENGTH.short))
+        .filter(Boolean);
+      return {
+        firstname: cleanName(m.firstname),
+        lastname: cleanName(m.lastname),
+        birthday: cleanDate(m.birthday),
+        email: cleanEmail(m.email),
+        mobile: cleanPhone(m.mobile),
+        licenseNumber: cleanText(m.licenseNumber, MAX_LENGTH.short).replace(/[^\p{L}\d-]/gu, ''),
+        groups: [...new Set(groups)],
+        confidence: cleanConfidence(m.confidence),
+        remark: cleanText(m.remark, MAX_LENGTH.remark)
+      };
+    })
+    .filter((m) => m.firstname || m.lastname);
+  return { members, warnings: cleanWarnings(r.warnings) };
+}
+
 /** Reference data the server gave the model, needed to check its answer. */
 export interface SanitizeContext {
   ladder?: LadderGrade[];
@@ -372,7 +425,8 @@ export function sanitizeProposal<K extends AssistantKind>(
     attendance: () => sanitizeAttendance(raw),
     training_plan: () => sanitizeTrainingPlan(raw, context.trainingKeys ?? new Map()),
     lesson_plan: () => sanitizeLessonPlan(raw),
-    events: () => sanitizeEvents(raw)
+    events: () => sanitizeEvents(raw),
+    members: () => sanitizeMembers(raw)
   };
   return result[kind]() as ProposalMap[K];
 }

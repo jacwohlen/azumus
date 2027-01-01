@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trainerIcon } from '#lib/trainerIcon.ts';
   import MoreMenu from '#lib/components/MoreMenu.svelte';
   import type { PageData } from './$types';
   import { supabaseClient } from '#lib/supabase.ts';
@@ -571,7 +572,7 @@
         </span>
         {#if coachCount > 0}
           <span class="chip bg-surface-100-900 text-surface-900-50" title={$_('page.events.coach')}>
-            <img class="inline-block w-3.5" src="/judo-icon.svg" alt={$_('page.events.coach')} />
+            <img class="inline-block w-3.5" src={trainerIcon} alt={$_('page.events.coach')} />
             <span>{coachCount}</span>
           </span>
         {/if}
@@ -635,7 +636,7 @@
             <span
               class="absolute -bottom-0 -right-0 z-10 bg-primary-600-400 rounded-full w-4 h-4 flex items-center justify-center"
             >
-              <img class="w-2.5" src="/judo-icon.svg" alt={$_('page.events.coach')} />
+              <img class="w-2.5" src={trainerIcon} alt={$_('page.events.coach')} />
             </span>
           {/if}
         </div>

@@ -166,7 +166,7 @@ jobs:
         with:
           # Pinned: keep in step with the supabase devDependency (CLI 3.0
           # renamed [inbucket] to [local_smtp] in config.toml).
-          version: 3.6.0
+          version: 3.7.0
           # Resolving "latest" hits the GitHub API; without a token the runner's
           # shared unauthenticated quota can be exhausted and the job dies in setup.
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -210,6 +210,20 @@ jobs:
         run: >-
           psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
           -v ON_ERROR_STOP=1 -q -f supabase/checks/mcp_read_only.sql
+
+      # A module a club switched off is closed for the app, the API, the
+      # calendar feeds and the Daten-Assistent, and its data stays
+      - name: Check switchable modules
+        run: >-
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+          -v ON_ERROR_STOP=1 -q -f supabase/checks/modules.sql
+
+      # Grade ladders edited in the app: admins only, renames move gradings,
+      # exam registrations and programs along, used grades stay, ranks 1..n
+      - name: Check grade ladders
+        run: >-
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+          -v ON_ERROR_STOP=1 -q -f supabase/checks/grade_ladders.sql
 
       # What member accounts see of other members (badges, grades, medals and
       # photos of the club's members only, staff everything), probed over

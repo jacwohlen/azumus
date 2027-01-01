@@ -1,0 +1,38 @@
+name: Roadmap
+
+# Rebuilds the marketing site when an idea on GitHub changes, so
+# azumus.ch/roadmap (marketing/build-roadmap.mjs) shows the new status.
+# Only issues by the maintainers count, as on the page itself (the list is
+# ROADMAP_AUTHORS in marketing/build-roadmap.mjs; author_association does not
+# work, private organisation members show up as CONTRIBUTOR): an issue
+# someone else opens never reaches the roadmap and never triggers a build.
+# See docs/IDEAS.md.
+
+on:
+  issues:
+    types: [edited, labeled, unlabeled, closed, reopened, deleted]
+
+permissions: {}
+
+concurrency:
+  group: roadmap
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: >-
+      contains(fromJSON('["kraeki"]'), github.event.issue.user.login) &&
+      (contains(github.event.issue.labels.*.name, 'idea') || github.event.label.name == 'idea')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger the Netlify build of azumus.ch
+        env:
+          # A build hook of the Netlify project azumus-marketing, as a secret
+          BUILD_HOOK: ${{ secrets.NETLIFY_ROADMAP_BUILD_HOOK }}
+        run: |
+          if [ -z "$BUILD_HOOK" ]; then
+            echo "NETLIFY_ROADMAP_BUILD_HOOK is not set: nothing to trigger."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 -X POST -d '{}' "$BUILD_HOOK"

@@ -7,7 +7,8 @@ import {
   type ActivityReportLabels,
   type ReportInput
 } from './activityReport';
-import { buildPdf } from './pdf';
+import { buildPdf, glyphs, pdfGlyphString } from './pdf';
+import { testPdfFonts } from './test/pdfFonts.ts';
 import type { TrainingPlanSession } from './models';
 
 const session = (
@@ -225,10 +226,10 @@ describe('downloads', () => {
     const doc = activityReportPdf(report, labels, '14.11.2026 21:00');
     expect(doc.tables[0].rows[0]).toEqual(['Beispiel Ben', '1', '1', '0.5']);
     expect(doc.tables[0].footer).toEqual(['Total', '3', '1', '3.5']);
-    const text = new TextDecoder('latin1').decode(buildPdf(doc));
+    const text = new TextDecoder('latin1').decode(buildPdf(doc, testPdfFonts));
     expect(text.startsWith('%PDF-1.4')).toBe(true);
-    expect(text).toContain('(Beispiel Ben)');
-    expect(text).toContain('Seite 1 von 1');
+    expect(text).toContain(pdfGlyphString(glyphs('Beispiel Ben', testPdfFonts.regular)));
+    expect(text).toContain('/Count 1');
   });
 
   it('formats days', () => {

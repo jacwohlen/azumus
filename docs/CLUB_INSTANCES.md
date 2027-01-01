@@ -63,6 +63,8 @@ Club file fields:
 | `defaultLocale`               | no       | `de` (default) or `en`                                                        |
 | `region`                      | no       | Supabase region, default `eu-central-1` (Frankfurt). Zurich is `eu-central-2` |
 | `url`, `logo`, `contactEmail` | no       | `PUBLIC_CLUB_URL`, `PUBLIC_CLUB_LOGO`, `PUBLIC_CLUB_CONTACT_EMAIL`            |
+| `preset`                      | no       | Sport preset (`judo`, `karate`, `aikido`, `bjj`, `levels`): words and ladder  |
+| `modulesOff`                  | no       | Modules switched off at the start, e.g. `["assistant"]` (docs/SPORTS.md)      |
 
 State files hold no secrets (project ref, site id, released commit). The
 scripts never store database passwords or API keys: everything goes through
@@ -122,6 +124,11 @@ node scripts/club-instances/provision.js judo-muster
    exactly as `supabase db push` would. No seed data.
 3. Replaces `public.bootstrap_admins` with the club's `adminEmails`, so the
    JAC admin address from the migration is not an admin there.
+   With a `preset` or `modulesOff`, it then writes the preset's words
+   (`app_settings` row `terms`), its grade ladder for every section that has
+   none yet (in the club's default language) and `modules.off`, from the
+   release's `src/lib/presets/`. Only rows that do not exist yet: a re-run
+   keeps what the club's admins changed in the app since.
 4. Sets the auth configuration the JAC projects get from `config.toml`:
    site URL and redirect allow list for the club's domain, Google sign-in,
    the sign-in code mail template, custom SMTP.
@@ -138,7 +145,10 @@ Then three manual steps, which the script prints with the exact values:
    OAuth client's redirect URIs (Google offers no API for this).
 2. DNS: `CNAME <domain> → administra-<slug>.netlify.app`.
 3. Ask the club's admin to sign in. They become admin on their first
-   confirmed sign-in and approve everybody else from `/dashboard/users`.
+   confirmed sign-in; the setup guide on the dashboard then leads them
+   through the club settings, trainings, the member list, inviting and
+   approving the team (`/dashboard/users`) and the first check-in (see
+   `docs/ONBOARDING.md`).
 
 ## Releasing
 

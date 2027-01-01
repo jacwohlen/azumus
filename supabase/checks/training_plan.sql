@@ -910,7 +910,7 @@ SELECT pg_temp.eq('P2 sessions: the TK or the main trainer, for the old and the 
   (SELECT string_agg(policyname || ' ' || coalesce(pg_temp.expr(qual), '-') || ' '
                      || coalesce(pg_temp.expr(with_check), '-'), ' / ' ORDER BY policyname)
      FROM pg_policies
-    WHERE schemaname = 'public' AND tablename = 'training_plan_sessions' AND cmd <> 'SELECT'),
+    WHERE schemaname = 'public' AND permissive = 'PERMISSIVE' AND tablename = 'training_plan_sessions' AND cmd <> 'SELECT'),
   'training_plan_sessions_delete ((SELECT is_exam_manager() AS is_exam_manager) OR (training_id IN (SELECT my_main_training_ids() AS my_main_training_ids))) -'
   || ' / training_plan_sessions_insert - ((SELECT is_exam_manager() AS is_exam_manager) OR (training_id IN (SELECT my_main_training_ids() AS my_main_training_ids)))'
   || ' / training_plan_sessions_update ((SELECT is_exam_manager() AS is_exam_manager) OR (training_id IN (SELECT my_main_training_ids() AS my_main_training_ids)))'
@@ -919,7 +919,7 @@ SELECT pg_temp.eq('P3 holidays and the planned trainings: only the TK writes',
   (SELECT string_agg(tablename || ' ' || cmd || ' ' || coalesce(pg_temp.expr(qual), '-') || ' '
                      || coalesce(pg_temp.expr(with_check), '-'), ' / ' ORDER BY tablename, cmd)
      FROM pg_policies
-    WHERE schemaname = 'public' AND tablename IN ('training_plan_breaks', 'training_plan_trainings')
+    WHERE schemaname = 'public' AND permissive = 'PERMISSIVE' AND tablename IN ('training_plan_breaks', 'training_plan_trainings')
       AND cmd <> 'SELECT'),
   'training_plan_breaks DELETE (SELECT is_exam_manager() AS is_exam_manager) -'
   || ' / training_plan_breaks INSERT - (SELECT is_exam_manager() AS is_exam_manager)'
@@ -929,7 +929,7 @@ SELECT pg_temp.eq('P3 holidays and the planned trainings: only the TK writes',
 SELECT pg_temp.eq('P4 reading unchanged: all staff',
   (SELECT string_agg(tablename || ' ' || cmd || ' ' || pg_temp.expr(qual), ', ' ORDER BY tablename)
      FROM pg_policies
-    WHERE schemaname = 'public' AND cmd IN ('SELECT', 'ALL')
+    WHERE schemaname = 'public' AND permissive = 'PERMISSIVE' AND cmd IN ('SELECT', 'ALL')
       -- the mail tables: training_plan_mail.sql
       AND tablename IN ('training_plan_breaks', 'training_plan_sessions', 'training_plan_trainings')),
   'training_plan_breaks SELECT (SELECT is_staff() AS is_staff), '

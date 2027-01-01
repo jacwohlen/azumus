@@ -3,19 +3,20 @@
 The public website for Azumus (formerly Administra, Adsumus and Alleda,
 see [`docs/BRAND.md`](../docs/BRAND.md); the repository is still called
 administra): what it does, the demo link, and a contact form for interested
-clubs. Plain static HTML and CSS in [`public/`](public/), no build step, no cookies, no tracking, no third-party
+clubs. Plain static HTML and CSS in [`public/`](public/), no build step except the roadmap, which [`build-roadmap.mjs`](build-roadmap.mjs) fills from the ideas on GitHub (see [`docs/IDEAS.md`](../docs/IDEAS.md)), no cookies, no tracking, no third-party
 fonts or scripts; two small scripts of our own (the light/dark switch and
 the presence grid behind the hero, `public/assets/`).
 
-| Page                   | File                                                             |
-| ---------------------- | ---------------------------------------------------------------- |
-| Home with contact form | [`public/index.html`](public/index.html)                         |
-| Thanks after the form  | [`public/danke/index.html`](public/danke/index.html)             |
-| English home           | [`public/en/index.html`](public/en/index.html)                   |
-| English thanks         | [`public/en/thanks/index.html`](public/en/thanks/index.html)     |
-| Impressum              | [`public/impressum/index.html`](public/impressum/index.html)     |
-| Datenschutzerklärung   | [`public/datenschutz/index.html`](public/datenschutz/index.html) |
-| Not found (both)       | [`public/404.html`](public/404.html)                             |
+| Page                   | File                                                                                                 |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| Home with contact form | [`public/index.html`](public/index.html)                                                             |
+| Thanks after the form  | [`public/danke/index.html`](public/danke/index.html)                                                 |
+| English home           | [`public/en/index.html`](public/en/index.html)                                                       |
+| English thanks         | [`public/en/thanks/index.html`](public/en/thanks/index.html)                                         |
+| Roadmap (DE / EN)      | [`public/roadmap/`](public/roadmap/index.html), [`public/en/roadmap/`](public/en/roadmap/index.html) |
+| Impressum              | [`public/impressum/index.html`](public/impressum/index.html)                                         |
+| Datenschutzerklärung   | [`public/datenschutz/index.html`](public/datenschutz/index.html)                                     |
+| Not found (both)       | [`public/404.html`](public/404.html)                                                                 |
 
 The demo it links to (demo.azumus.ch) is described in
 [`docs/DEMO.md`](../docs/DEMO.md).
@@ -73,7 +74,7 @@ form detection on. What is left:
 1. Project configuration → Build & deploy → **Link repository** → GitHub →
    `jacwohlen/azumus`.
 2. **Base directory: `marketing`**. Build command and publish directory
-   come from [`marketing/netlify.toml`](netlify.toml) (`node
+   come from [`marketing/netlify.toml`](netlify.toml) (`node build-roadmap.mjs && node
 check-placeholders.mjs`, `public`). **Production branch: `main`**.
 3. Domains: `azumus.ch` as primary domain; `www.azumus.ch` and the old
    `alleda.ch` / `www.alleda.ch` as aliases, which `netlify.toml` redirects

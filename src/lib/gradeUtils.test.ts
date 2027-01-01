@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   beltRingColor,
-  danLevel,
   gradesBySection,
   highestGrade,
   medalEmoji,
@@ -59,18 +58,26 @@ describe('highestGrade', () => {
     expect(best?.section).toBe('Judo');
   });
 
-  it('compares sections by grade, not by their ladder positions', () => {
-    // Judo 2. Kyu sits higher on the longer Judo ladder (half belts) than Aikido 1. Dan
+  it('compares sections by level, not by their ladder positions', () => {
+    // 2. Kyu sits higher on the longer Judo ladder (half belts) than Aikido 1. Dan
     const best = highestGrade([
-      { section: 'Judo', grade: '2. Kyu', gradeRank: 8, isDan: false },
-      { section: 'Aikido', grade: '1. Dan', gradeRank: 7, isDan: true }
+      { section: 'Judo', gradeRank: 8, level: 8 },
+      { section: 'Aikido', gradeRank: 7, level: 101 }
     ]);
     expect(best?.section).toBe('Aikido');
     const kyu = highestGrade([
-      { section: 'Judo', grade: '4.5 Kyu', gradeRank: 4, isDan: false },
-      { section: 'Aikido', grade: '5. Kyu', gradeRank: 2, isDan: false }
+      { section: 'Judo', gradeRank: 4, level: 5.5 },
+      { section: 'Aikido', gradeRank: 2, level: 5 }
     ]);
     expect(kyu?.section).toBe('Judo');
+  });
+
+  it('falls back to the rank when a ladder has no level', () => {
+    const best = highestGrade([
+      { section: 'Turnen', gradeRank: 3, level: null },
+      { section: 'Judo', gradeRank: 8, level: 2 }
+    ]);
+    expect(best?.section).toBe('Turnen');
   });
 
   it('is undefined without grades', () => {
@@ -114,19 +121,5 @@ describe('sortMedals', () => {
       medal(3, '2026-03-15', 'gold')
     ]);
     expect(sorted.map((m) => m.id)).toEqual([3, 2, 1]);
-  });
-});
-
-describe('danLevel', () => {
-  it('reads the dan number from the grade name', () => {
-    expect(danLevel('1. Dan')).toBe(1);
-    expect(danLevel('6. Dan')).toBe(6);
-    expect(danLevel('3 Dan')).toBe(3);
-  });
-
-  it('gives null for kyu grades and levels beyond 6', () => {
-    expect(danLevel('1. Kyu')).toBeNull();
-    expect(danLevel('7. Dan')).toBeNull();
-    expect(danLevel('')).toBeNull();
   });
 });

@@ -7,6 +7,11 @@
   import { toaster } from '#lib/toast.ts';
   import { refreshAll } from '$app/navigation';
   import { _ } from 'svelte-i18n';
+  import { PUBLIC_MODE } from '$app/env/public';
+  import ModuleSettings from './ModuleSettings.svelte';
+  import TermSettings from './TermSettings.svelte';
+  import { TERMS_KEY } from '#lib/termSettings.ts';
+  import { MODULES_OFF_KEY } from '#lib/modules.ts';
 
   let { data }: { data: PageData } = $props();
   let busy = $state(false);
@@ -140,9 +145,17 @@
 
 <div class="page-header">
   <h1>{$_('page.settings.title')}</h1>
+  {#if PUBLIC_MODE !== 'DEMO'}
+    <a class="btn preset-tonal-surface" href="/dashboard?setup">
+      {$_('page.onboarding.openGuide')}
+    </a>
+  {/if}
 </div>
 
 <p class="text-sm text-surface-600-400 mb-4">{$_('page.settings.intro')}</p>
+
+<ModuleSettings value={data.overrides[MODULES_OFF_KEY]} />
+<TermSettings value={data.overrides[TERMS_KEY]} />
 
 {#snippet fieldInput(field: SettingField)}
   <label class="label" for={field.key}>

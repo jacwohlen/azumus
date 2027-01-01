@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach, beforeAll, beforeEach } from 'vite
 import { render, screen, cleanup, fireEvent, waitFor, within } from '@testing-library/svelte';
 import { addMessages, init } from 'svelte-i18n';
 import de from '#lib/i18n/locales/de.json';
+import { withTerms } from '#lib/i18n/terms.ts';
 import { invalidate } from '$app/navigation';
 import type { TrainingPlanSession } from '#lib/models.ts';
 import type { PlanTraining } from '#lib/trainingPlanUtils.ts';
@@ -12,7 +13,7 @@ import Page from './+page.svelte';
 
 // The real German texts, so a broken message (ICU syntax, missing key) shows here
 beforeAll(() => {
-  addMessages('de', de);
+  addMessages('de', withTerms(de));
   init({ fallbackLocale: 'de', initialLocale: 'de' });
   // The view switch (Skeleton's segmented control) measures itself; jsdom cannot
   vi.stubGlobal(

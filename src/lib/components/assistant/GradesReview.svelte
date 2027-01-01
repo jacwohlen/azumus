@@ -11,6 +11,7 @@
   } from '@fortawesome/free-solid-svg-icons';
   import dayjs from 'dayjs';
   import BeltStrip from '#lib/components/BeltStrip.svelte';
+  import { clubConfig } from '#lib/clubConfig.ts';
   import { gradesBySection } from '#lib/gradeUtils.ts';
   import type { GradeDefinition, MemberCurrentGrade, MemberGrade } from '#lib/models.ts';
   import { supabaseClient } from '#lib/supabase.ts';
@@ -88,7 +89,9 @@
 
   let ladders = $derived(gradesBySection(definitions));
   let sections = $derived([...ladders.keys()]);
-  let section = $state(untrack(() => initialSection(proposal, ladders, current)));
+  let section = $state(
+    untrack(() => initialSection(proposal, ladders, current, clubConfig.sections))
+  );
   let ladder = $derived(ladders.get(section) ?? []);
   let inputs = $state<GradeRowInput[]>(
     untrack(() => initialInputs(proposal, section, ladders.get(section) ?? []))
@@ -391,8 +394,7 @@
                   <BeltStrip
                     color={row.definition.beltColor}
                     color2={row.definition.beltColor2}
-                    isDan={row.definition.isDan}
-                    grade={row.definition.grade}
+                    stripes={row.definition.stripes}
                   />
                 {/if}
                 <select class="select text-sm" bind:value={inputs[i].grade} disabled={locked}>

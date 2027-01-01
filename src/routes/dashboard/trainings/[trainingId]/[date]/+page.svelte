@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { trainerIcon } from '#lib/trainerIcon.ts';
   import type { PageData } from './$types';
   import type { MMember } from './types';
   import type { Badge, Member } from '#lib/models.ts';
@@ -426,7 +427,7 @@
     </span>
     {#if mainTrainers.length > 0}
       <span class="chip bg-surface-100-900 text-surface-900-50">
-        <img class="inline-block w-3.5" src="/judo-icon.svg" alt={$_('page.stats.mainTrainer')} />
+        <img class="inline-block w-3.5" src={trainerIcon} alt={$_('page.stats.mainTrainer')} />
         <span>{mainTrainers.length}</span>
       </span>
     {/if}

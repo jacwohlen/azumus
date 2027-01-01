@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { MAX_ATTENDANCE_ROWS, TOOLS, toolHost, type ToolContext } from './tools';
+import { MAX_ATTENDANCE_ROWS, TOOLS, TOOL_MODULES, toolHost, type ToolContext } from './tools';
+import { modulesFrom } from '#lib/modules.ts';
 
 type Row = Record<string, unknown>;
 type Call = { table: string; method: string; args: unknown[] };
@@ -72,6 +73,21 @@ describe('the tool list', () => {
   it('answers null for an unknown tool', () => {
     const { client } = fakeClient({});
     expect(toolHost({ client, role: 'admin', now }).call('drop_tables', {})).toBeNull();
+  });
+
+  it('leaves out the tools of a module the club switched off', () => {
+    const { client } = fakeClient({});
+    const host = toolHost({ client, role: 'admin', now, modules: modulesFrom(['trainingPlan']) });
+    const names = host.list().map((d) => d.name);
+    expect(names).not.toContain('get_training_plan');
+    expect(names).toContain('list_trainings');
+    expect(host.call('get_training_plan', {})).toBeNull();
+    for (const name of Object.keys(TOOL_MODULES)) {
+      expect(
+        TOOLS.some((t) => t.definition.name === name),
+        name
+      ).toBe(true);
+    }
   });
 });
 

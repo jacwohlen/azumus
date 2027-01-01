@@ -18,6 +18,7 @@
 
   import type { PageData } from './$types';
   import { loadDayOverview } from './dayOverview';
+  import OnboardingGuide from './OnboardingGuide.svelte';
 
   export let data: PageData;
 
@@ -65,6 +66,10 @@
     showDay(adjacentDay(-1));
   }
 </script>
+
+{#if data.isAdmin}
+  <OnboardingGuide userId={data.session.user.id} />
+{/if}
 
 <div class="page-header">
   <div>
