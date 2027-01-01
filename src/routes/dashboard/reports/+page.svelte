@@ -6,6 +6,7 @@
   import { goto } from '$app/navigation';
   import dayjs from 'dayjs';
   import { buildPdf, PDF_MIME } from '#lib/pdf.ts';
+  import { loadPdfFonts } from '#lib/pdfFonts.ts';
   import {
     formatDays,
     activityReportPdf,
@@ -86,10 +87,11 @@
     URL.revokeObjectURL(url);
   }
 
-  function downloadPdf() {
+  async function downloadPdf() {
     try {
+      const fonts = await loadPdfFonts();
       const created = dayjs().format('DD.MM.YYYY HH:mm');
-      save(buildPdf(activityReportPdf(report, labels(), created)), PDF_MIME, 'pdf');
+      save(buildPdf(activityReportPdf(report, labels(), created), fonts), PDF_MIME, 'pdf');
     } catch (e) {
       console.error('PDF export failed:', e);
       toaster.error({ title: $_('page.reports.downloadError') });
