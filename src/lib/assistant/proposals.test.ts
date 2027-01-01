@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   cleanDate,
+  cleanEmail,
   cleanName,
+  cleanPhone,
   cleanPartialDate,
   cleanText,
   cleanTime,
@@ -10,6 +12,7 @@ import {
   sanitizeEvents,
   sanitizeGrades,
   sanitizeLessonPlan,
+  sanitizeMembers,
   sanitizeProposal,
   sanitizeTrainingPlan
 } from './proposals';
@@ -225,5 +228,53 @@ describe('sanitizeProposal', () => {
       holidays: [],
       warnings: []
     });
+  });
+});
+
+describe('sanitizeMembers', () => {
+  it('cleans names, dates, contacts and groups', () => {
+    const result = sanitizeMembers({
+      members: [
+        {
+          firstname: ' Lena ',
+          lastname: 'Müller<script>',
+          birthday: '04.03.2014',
+          email: 'mailto:Lena.Mueller@Example.CH ',
+          mobile: '=079 123 45 67 (Mutter)',
+          licenseNumber: '12 34-56',
+          groups: ['Kids', 'Kids', '=SUM(A1)', ''],
+          confidence: 'sure',
+          remark: 'x',
+          extra: 'dropped'
+        },
+        { firstname: '', lastname: '' }
+      ],
+      warnings: ['2 Kopfzeilen weggelassen']
+    });
+    expect(result).toEqual({
+      members: [
+        {
+          firstname: 'Lena',
+          lastname: 'Müllerscript',
+          birthday: '2014-03-04',
+          email: 'lena.mueller@example.ch',
+          mobile: '079 123 45 67',
+          licenseNumber: '1234-56',
+          groups: ['Kids', 'SUM(A1)'],
+          confidence: 'medium',
+          remark: 'x'
+        }
+      ],
+      warnings: ['2 Kopfzeilen weggelassen']
+    });
+  });
+
+  it('keeps only phone characters and plain addresses', () => {
+    expect(cleanPhone('+41 79 123 45 67 Natel')).toBe('+41 79 123 45 67');
+    expect(cleanEmail('<a@b.ch>')).toBe('a@b.ch');
+  });
+
+  it('is reached through sanitizeProposal', () => {
+    expect(sanitizeProposal('members', {})).toEqual({ members: [], warnings: [] });
   });
 });

@@ -1,4 +1,8 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import CreateButton from '#lib/components/assistant/CreateButton.svelte';
+  import { takeAssistantRequest } from '#lib/assistant/autoOpen.ts';
+  import { loadAssistantStatus } from '#lib/assistant/client.ts';
   import { modalDialog } from '#lib/modalDialog.ts';
   import type { PageData } from './$types';
   import Fa from 'svelte-fa';
@@ -16,6 +20,34 @@
   let showAll = $state(false);
   let isSubmitting = $state(false);
   let showMemberFormDialog = $state(false);
+  let showAssistant = $state(false);
+
+  // Opened from the Daten-Assistent overview or the setup guide with ?assistant=members
+  onMount(() => {
+    if (!takeAssistantRequest('members') || !data.canWrite) return;
+    loadAssistantStatus().then((s) => (showAssistant = s.configured));
+  });
+
+  /** The review saved part of the list and stays open: reload the list once it closes */
+  let assistantSavedSome = false;
+
+  function reloadMembers() {
+    invalidateQueryCache('members:');
+    invalidate('members:list');
+  }
+
+  function assistantApplied() {
+    assistantSavedSome = false;
+    showAssistant = false;
+    reloadMembers();
+  }
+
+  function closeAssistant() {
+    showAssistant = false;
+    if (!assistantSavedSome) return;
+    assistantSavedSome = false;
+    reloadMembers();
+  }
 
   // Precompute lowercased search keys once per list load so typing stays 60fps
   // even with hundreds of members on budget phones.
@@ -115,13 +147,32 @@
       </a>
     {/if}
     {#if data.canWrite}
-      <button class="btn preset-filled-primary-500" onclick={showMemberForm}>
-        <Fa icon={faPlus} />
-        <span>{$_('page.members.addMember')}</span>
-      </button>
+      <CreateButton
+        label={$_('page.members.addMember')}
+        icon={faPlus}
+        onclick={showMemberForm}
+        assistantLabel={$_('assistant.kinds.members.title')}
+        onassistant={() => (showAssistant = true)}
+      />
     {/if}
   </div>
 </div>
+
+{#if showAssistant && data.canWrite}
+  {#await Promise.all( [import('#lib/components/assistant/AssistantDialog.svelte'), import('#lib/components/assistant/MembersReview.svelte')] ) then [{ default: AssistantDialog }, { default: MembersReview }]}
+    <AssistantDialog kind="members" onclose={closeAssistant}>
+      {#snippet review(proposal, back)}
+        <MembersReview
+          {proposal}
+          onback={back}
+          oncancel={closeAssistant}
+          onapplied={assistantApplied}
+          onpartial={() => (assistantSavedSome = true)}
+        />
+      {/snippet}
+    </AssistantDialog>
+  {/await}
+{/if}
 
 {#if showMemberFormDialog}
   <!-- svelte-ignore a11y_no_static_element_interactions -->

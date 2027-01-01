@@ -11,6 +11,7 @@
     faShieldHalved,
     faTableList,
     faTriangleExclamation,
+    faUsers,
     faWandMagicSparkles
   } from '@fortawesome/free-solid-svg-icons';
   import { supabaseClient } from '#lib/supabase.ts';
@@ -113,6 +114,23 @@
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
   {#if data.canWrite}
+    <section class="card p-4 space-y-3">
+      <h2 class="h4 flex items-center gap-2">
+        <Fa icon={faUsers} />
+        <span>{$_('assistant.kinds.members.title')}</span>
+      </h2>
+      <p class="text-sm text-surface-600-400">{$_('assistant.kinds.members.description')}</p>
+      {#if ready}
+        <a
+          class="btn preset-filled-primary-500"
+          href={assistantHref('/dashboard/members', 'members')}
+        >
+          <span>{$_('assistant.page.start')}</span>
+          <Fa icon={faArrowRight} />
+        </a>
+      {/if}
+    </section>
+
     <section class="card p-4 space-y-3">
       <h2 class="h4 flex items-center gap-2">
         <Fa icon={faAward} />

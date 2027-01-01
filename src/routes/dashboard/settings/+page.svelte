@@ -7,6 +7,7 @@
   import { toaster } from '#lib/toast.ts';
   import { refreshAll } from '$app/navigation';
   import { _ } from 'svelte-i18n';
+  import { PUBLIC_MODE } from '$app/env/public';
 
   let { data }: { data: PageData } = $props();
   let busy = $state(false);
@@ -140,6 +141,11 @@
 
 <div class="page-header">
   <h1>{$_('page.settings.title')}</h1>
+  {#if PUBLIC_MODE !== 'DEMO'}
+    <a class="btn preset-tonal-surface" href="/dashboard?setup">
+      {$_('page.onboarding.openGuide')}
+    </a>
+  {/if}
 </div>
 
 <p class="text-sm text-surface-600-400 mb-4">{$_('page.settings.intro')}</p>

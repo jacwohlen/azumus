@@ -54,7 +54,14 @@ const KIND_PROMPTS: Record<AssistantKind, string> = {
 - One entry per event. "date" is the (first) day, "dateTo" the last day of a multi-day event.
 - Times as HH:MM (24 h).
 - "section": one of the sections listed in <context> when the event clearly belongs to one, else empty.
-- "description": further details as written (organiser, registration deadline, cost), nothing invented.`
+- "description": further details as written (organiser, registration deadline, cost), nothing invented.`,
+
+  members: `Document: a member list of the club (Mitgliederliste, Adressliste, export of a spreadsheet or another club software, a class list): one row or block per person with name and often birthday, e-mail, phone, licence number and groups.
+- One entry per person. Split the name into "firstname" and "lastname"; «Müller Lena» in a column «Name, Vorname» is lastname Müller, firstname Lena. Keep double names together.
+- "birthday" as YYYY-MM-DD; Swiss dates are day.month.year. Only a year of birth: leave it empty and say so in "remark".
+- "email" and "mobile" exactly as written; when a person has several, take the person's own (for a child the first one given) and put the others in "remark".
+- "groups": the groups, categories, sections or roles given for the person (Aktiv, Passiv, Junioren, Judo, Trainer), one value each, as written. Empty when the list has none.
+- Leave out header rows, totals and people who are crossed out or marked as left (ausgetreten), and say in "warnings" how many you left out.`
 };
 
 export function systemPrompt(kind: AssistantKind): string {
