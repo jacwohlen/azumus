@@ -57,9 +57,12 @@ issue labelled `idea` from the GitHub REST API and fills the region between
 `<!-- roadmap:start -->` and `<!-- roadmap:end -->` in
 `marketing/public/roadmap/index.html` and `marketing/public/en/roadmap/index.html`.
 
-- Only issues whose author is an owner, member or collaborator count
-  (`author_association`): anyone can open an issue, with the form's labels,
-  and only the author and maintainers can edit it.
+- Only issues written by the accounts in `ROADMAP_AUTHORS` (at the top of
+  `build-roadmap.mjs`, and the same list in the workflow) count: anyone can
+  open an issue, with the form's labels, and only the author and
+  maintainers can edit it. `author_association` would not do: for a
+  private organisation member GitHub reports `CONTRIBUTOR` to anonymous
+  requests and in workflow events. Add a maintainer to both lists.
 - Only the public fields are used, HTML-escaped; the club's text, the
   number and the link of the issue never appear. _Clubs asking_ is shown
   from 2 on.
