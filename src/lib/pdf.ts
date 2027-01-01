@@ -1,10 +1,22 @@
 /**
  * A small PDF writer for table reports, without a library: A4 portrait,
- * the standard fonts Helvetica and Helvetica-Bold (WinAnsi, so German
- * umlauts and the euro sign work; other characters become "?"), tables
- * with a heading row repeated on every page, wrapped cells and page
- * numbers. Text is only ever drawn as text, never interpreted.
+ * Liberation Sans regular and bold (metric-compatible with Helvetica),
+ * embedded as subsets with only the glyphs a document uses, so every
+ * character the font has prints, beyond Latin-1 too (ş, ć, ő, ł);
+ * characters the font lacks become "?". Tables with a heading row repeated
+ * on every page, wrapped cells and page numbers. Text is only ever drawn as
+ * text, never interpreted.
  */
+
+import { TrueTypeFont } from './pdfFont.ts';
+
+export { TrueTypeFont };
+
+/** The two fonts of a document, see `loadPdfFonts()` in `pdfFonts.ts` */
+export interface PdfFonts {
+  regular: TrueTypeFont;
+  bold: TrueTypeFont;
+}
 
 export interface PdfColumn {
   label: string;
@@ -43,101 +55,48 @@ const FONT = 9;
 const LINE = 11;
 const PAD = 3;
 
-// Advance widths (1/1000 em) of the printable ASCII characters 32..126
-// prettier-ignore
-const HELVETICA = [
-  278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
-  556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,
-  1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,
-  667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,
-  333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,
-  556,556,333,500,278,556,500,722,500,500,500,334,260,334,584
-];
-// prettier-ignore
-const HELVETICA_BOLD = [
-  278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,
-  556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,
-  975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,
-  667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,
-  333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,
-  611,611,389,556,333,611,556,778,556,556,500,389,280,389,584
-];
-
-/** Unicode characters of WinAnsiEncoding outside Latin-1 */
-const WIN_ANSI: Record<string, number> = {
-  '€': 0x80,
-  '‚': 0x82,
-  '„': 0x84,
-  '…': 0x85,
-  '‹': 0x8b,
-  '‘': 0x91,
-  '’': 0x92,
-  '“': 0x93,
-  '”': 0x94,
-  '•': 0x95,
-  '–': 0x96,
-  '—': 0x97,
-  '›': 0x9b
-};
-
-/** The WinAnsi byte of a character, '?' (63) when the font cannot show it */
-function winAnsiByte(ch: string): number {
-  const code = ch.codePointAt(0) ?? 63;
-  if (code >= 32 && code <= 126) return code;
-  if (code >= 0xa0 && code <= 0xff) return code;
-  return WIN_ANSI[ch] ?? 63;
-}
-
-function charWidth(ch: string, bold: boolean): number {
-  const table = bold ? HELVETICA_BOLD : HELVETICA;
-  const code = ch.codePointAt(0) ?? 63;
-  if (code >= 32 && code <= 126) return table[code - 32];
-  // Accented letters as their base letter (ä as a)
-  const base = ch.normalize('NFD')[0];
-  const b = base.codePointAt(0) ?? 63;
-  if (b >= 32 && b <= 126) return table[b - 32];
-  return 556;
+/** The glyphs of a text; characters the font lacks as "?" */
+export function glyphs(text: string, font: TrueTypeFont): number[] {
+  const out: number[] = [];
+  const fallback = font.glyph(63);
+  for (const ch of text.normalize('NFC').replace(/[\r\n\t]+/g, ' ')) {
+    out.push(font.glyph(ch.codePointAt(0)!) || fallback);
+  }
+  return out;
 }
 
 /** Width of a text in points */
-export function textWidth(text: string, size: number, bold = false): number {
+export function textWidth(text: string, size: number, font: TrueTypeFont): number {
   let w = 0;
-  for (const ch of text) w += charWidth(ch, bold);
+  for (const g of glyphs(text, font)) w += font.advance(g);
   return (w * size) / 1000;
 }
 
-/** A PDF string literal: WinAnsi bytes, ( ) \ escaped, others above 126 as octal */
-export function pdfString(text: string): string {
-  let out = '(';
-  for (const ch of text.replace(/[\r\n\t]+/g, ' ')) {
-    const b = winAnsiByte(ch);
-    if (b === 40 || b === 41 || b === 92) out += '\\' + String.fromCharCode(b);
-    else if (b > 126) out += '\\' + b.toString(8).padStart(3, '0');
-    else out += String.fromCharCode(b);
-  }
-  return out + ')';
+/** A PDF hex string of glyph ids (Identity-H: two bytes per glyph) */
+export function pdfGlyphString(ids: number[]): string {
+  return '<' + ids.map((g) => g.toString(16).padStart(4, '0').toUpperCase()).join('') + '>';
 }
 
 /** Lines of at most `width` points; a word too long on its own is cut */
-export function wrapText(text: string, width: number, size: number, bold = false): string[] {
+export function wrapText(text: string, width: number, size: number, font: TrueTypeFont): string[] {
   const words = text.replace(/\s+/g, ' ').trim().split(' ');
   const lines: string[] = [];
   let line = '';
   for (const word of words) {
     const next = line ? `${line} ${word}` : word;
-    if (textWidth(next, size, bold) <= width) {
+    if (textWidth(next, size, font) <= width) {
       line = next;
       continue;
     }
     if (line) lines.push(line);
-    let rest = word;
-    while (textWidth(rest, size, bold) > width && rest.length > 1) {
+    let rest = [...word];
+    while (textWidth(rest.join(''), size, font) > width && rest.length > 1) {
       let cut = rest.length - 1;
-      while (cut > 1 && textWidth(rest.slice(0, cut), size, bold) > width) cut--;
-      lines.push(rest.slice(0, cut));
+      while (cut > 1 && textWidth(rest.slice(0, cut).join(''), size, font) > width) cut--;
+      lines.push(rest.slice(0, cut).join(''));
       rest = rest.slice(cut);
     }
-    line = rest;
+    line = rest.join('');
   }
   if (line || lines.length === 0) lines.push(line);
   return lines;
@@ -148,21 +107,43 @@ const num = (n: number) => (Math.round(n * 100) / 100).toString();
 class PageWriter {
   pages: string[][] = [];
   y = 0;
+  /** Glyphs used per font, for the subsets */
+  used = { regular: new Set<number>(), bold: new Set<number>() };
+
+  constructor(readonly fonts: PdfFonts) {}
+
+  font(bold: boolean): TrueTypeFont {
+    return bold ? this.fonts.bold : this.fonts.regular;
+  }
+
+  width(text: string, size: number, bold = false): number {
+    return textWidth(text, size, this.font(bold));
+  }
+
+  wrap(text: string, width: number, size: number, bold = false): string[] {
+    return wrapText(text, width, size, this.font(bold));
+  }
+
+  /** The page drawn on */
+  page = -1;
 
   get ops() {
-    return this.pages[this.pages.length - 1];
+    return this.pages[this.page];
   }
 
   newPage() {
-    this.pages.push([]);
+    this.page = this.pages.push([]) - 1;
     this.y = PAGE_H - MARGIN;
   }
 
   text(x: number, y: number, text: string, size: number, bold = false, gray = false) {
     if (!text) return;
-    const color = gray ? '0.4 g ' : '';
+    const ids = glyphs(text, this.font(bold));
+    const used = bold ? this.used.bold : this.used.regular;
+    for (const g of ids) used.add(g);
+    const color = gray ? '0.4 g ' : '0 g ';
     this.ops.push(
-      `BT ${color}/${bold ? 'F2' : 'F1'} ${size} Tf ${num(x)} ${num(y)} Td ${pdfString(text)} Tj ET`
+      `BT ${color}/${bold ? 'F2' : 'F1'} ${size} Tf ${num(x)} ${num(y)} Td ${pdfGlyphString(ids)} Tj ET`
     );
   }
 
@@ -179,8 +160,8 @@ class PageWriter {
 
 const BOTTOM = MARGIN + 24;
 
-function cellLines(table: PdfTable, row: string[], bold: boolean): string[][] {
-  return table.columns.map((c, i) => wrapText(row[i] ?? '', c.width - 2 * PAD, FONT, bold));
+function cellLines(w: PageWriter, table: PdfTable, row: string[], bold: boolean): string[][] {
+  return table.columns.map((c, i) => w.wrap(row[i] ?? '', c.width - 2 * PAD, FONT, bold));
 }
 
 function drawRow(w: PageWriter, table: PdfTable, lines: string[][], bold: boolean, shaded = false) {
@@ -191,7 +172,7 @@ function drawRow(w: PageWriter, table: PdfTable, lines: string[][], bold: boolea
   table.columns.forEach((c, i) => {
     lines[i].forEach((line, j) => {
       const baseline = w.y - PAD - (j + 1) * LINE + 2.5;
-      const tx = c.align === 'right' ? x + c.width - PAD - textWidth(line, FONT, bold) : x + PAD;
+      const tx = c.align === 'right' ? x + c.width - PAD - w.width(line, FONT, bold) : x + PAD;
       w.text(tx, baseline, line, FONT, bold);
     });
     x += c.width;
@@ -206,13 +187,14 @@ function rowHeight(lines: string[][]): number {
 
 function drawTable(w: PageWriter, table: PdfTable) {
   const header = cellLines(
+    w,
     table,
     table.columns.map((c) => c.label),
     true
   );
   const headerH = rowHeight(header);
-  const noteLines = table.note ? wrapText(table.note, CONTENT_W, FONT) : [];
-  const firstRow = table.rows[0] ? rowHeight(cellLines(table, table.rows[0], false)) : 0;
+  const noteLines = table.note ? w.wrap(table.note, CONTENT_W, FONT) : [];
+  const firstRow = table.rows[0] ? rowHeight(cellLines(w, table, table.rows[0], false)) : 0;
 
   // Heading, note, header and the first row stay together
   if (w.y - (22 + noteLines.length * LINE + headerH + firstRow) < BOTTOM) w.newPage();
@@ -229,7 +211,7 @@ function drawTable(w: PageWriter, table: PdfTable) {
   const rows: [string[], boolean][] = table.rows.map((r) => [r, false]);
   if (table.footer) rows.push([table.footer, true]);
   for (const [row, bold] of rows) {
-    const lines = cellLines(table, row, bold);
+    const lines = cellLines(w, table, row, bold);
     if (w.y - rowHeight(lines) < BOTTOM) {
       w.newPage();
       drawRow(w, table, header, true, true);
@@ -239,9 +221,75 @@ function drawTable(w: PageWriter, table: PdfTable) {
   w.y -= 10;
 }
 
+/** The PDF objects of an embedded font subset: Type0 font, CIDFont, descriptor, file, ToUnicode */
+function fontObjects(font: TrueTypeFont, used: Set<number>, name: string, first: number): string[] {
+  const ids = [...used].sort((a, b) => a - b);
+  const widths = ids.map((g) => `${g} [${Math.round(font.advance(g))}]`).join(' ');
+  const file = font.subset(ids);
+  // One character per byte, see the end of buildPdf()
+  let binary = '';
+  for (let i = 0; i < file.length; i += 8192) {
+    binary += String.fromCharCode(...file.subarray(i, i + 8192));
+  }
+
+  // Which text each glyph stands for, so the PDF can be searched and copied
+  const unicode = new Map<number, string>();
+  for (let cp = 32; cp < 0x2500; cp++) {
+    const g = font.glyph(cp);
+    if (used.has(g) && !unicode.has(g)) unicode.set(g, String.fromCodePoint(cp));
+  }
+  const utf16 = (text: string) =>
+    [...text]
+      .flatMap((c) => {
+        const cp = c.codePointAt(0)!;
+        if (cp < 0x10000) return [cp];
+        const v = cp - 0x10000;
+        return [0xd800 + (v >> 10), 0xdc00 + (v & 0x3ff)];
+      })
+      .map((u) => u.toString(16).padStart(4, '0').toUpperCase())
+      .join('');
+  const pairs = [...unicode].map(([g, text]) => `${pdfGlyphString([g])} <${utf16(text)}>`);
+  const blocks: string[] = [];
+  for (let i = 0; i < pairs.length; i += 100) {
+    const chunk = pairs.slice(i, i + 100);
+    blocks.push(`${chunk.length} beginbfchar\n${chunk.join('\n')}\nendbfchar`);
+  }
+  const cmap = [
+    '/CIDInit /ProcSet findresource begin',
+    '12 dict begin',
+    'begincmap',
+    '/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def',
+    '/CMapName /Adobe-Identity-UCS def',
+    '/CMapType 2 def',
+    '1 begincodespacerange',
+    '<0000> <FFFF>',
+    'endcodespacerange',
+    ...blocks,
+    'endcmap',
+    'CMapName currentdict /CMapResource defineresource pop',
+    'end',
+    'end'
+  ].join('\n');
+
+  const [cid, descriptor, fontFile, toUnicode] = [first + 1, first + 2, first + 3, first + 4];
+  return [
+    `<< /Type /Font /Subtype /Type0 /BaseFont /${name} /Encoding /Identity-H ` +
+      `/DescendantFonts [${cid} 0 R] /ToUnicode ${toUnicode} 0 R >>`,
+    `<< /Type /Font /Subtype /CIDFontType2 /BaseFont /${name} ` +
+      '/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> ' +
+      `/FontDescriptor ${descriptor} 0 R /CIDToGIDMap /Identity ` +
+      `/DW ${Math.round(font.advance(0))} /W [${widths}] >>`,
+    `<< /Type /FontDescriptor /FontName /${name} /Flags 32 ` +
+      `/FontBBox [${font.bbox.join(' ')}] /ItalicAngle 0 /Ascent ${font.ascent} ` +
+      `/Descent ${font.descent} /CapHeight ${font.capHeight} /StemV 80 /FontFile2 ${fontFile} 0 R >>`,
+    `<< /Length ${file.length} /Length1 ${file.length} >>\nstream\n${binary}\nendstream`,
+    `<< /Length ${cmap.length} >>\nstream\n${cmap}\nendstream`
+  ];
+}
+
 /** The finished PDF file */
-export function buildPdf(doc: PdfDocument): Uint8Array<ArrayBuffer> {
-  const w = new PageWriter();
+export function buildPdf(doc: PdfDocument, fonts: PdfFonts): Uint8Array<ArrayBuffer> {
+  const w = new PageWriter(fonts);
   w.newPage();
   w.y -= 14;
   w.text(MARGIN, w.y, doc.title, 16, true);
@@ -253,37 +301,37 @@ export function buildPdf(doc: PdfDocument): Uint8Array<ArrayBuffer> {
   for (const table of doc.tables) drawTable(w, table);
 
   const pages = w.pages.length;
-  w.pages.forEach((ops, i) => {
+  // Footer and page numbers, once the number of pages is known
+  for (let i = 0; i < pages; i++) {
+    w.page = i;
     const y = MARGIN - 4;
-    if (doc.footer)
-      ops.push(`BT 0.4 g /F1 8 Tf ${num(MARGIN)} ${y} Td ${pdfString(doc.footer)} Tj ET`);
+    if (doc.footer) w.text(MARGIN, y, doc.footer, 8, false, true);
     if (doc.pageLabel) {
       const label = doc.pageLabel(i + 1, pages);
-      const x = PAGE_W - MARGIN - textWidth(label, 8);
-      ops.push(`BT 0.4 g /F1 8 Tf ${num(x)} ${y} Td ${pdfString(label)} Tj ET`);
+      w.text(PAGE_W - MARGIN - w.width(label, 8), y, label, 8, false, true);
     }
-  });
+  }
 
-  // Objects: 1 catalog, 2 pages, 3 and 4 fonts, then page and content pairs
+  // Objects: 1 catalog, 2 pages, 3-7 regular font, 8-12 bold font, then page and content pairs
+  const FIRST_PAGE = 13;
   const objects: string[] = [];
-  const kids = w.pages.map((_, i) => `${5 + 2 * i} 0 R`).join(' ');
+  const kids = w.pages.map((_, i) => `${FIRST_PAGE + 2 * i} 0 R`).join(' ');
   objects.push('<< /Type /Catalog /Pages 2 0 R >>');
   objects.push(`<< /Type /Pages /Kids [${kids}] /Count ${pages} >>`);
-  objects.push('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
-  objects.push(
-    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'
-  );
+  objects.push(...fontObjects(fonts.regular, w.used.regular, 'AZUMAA+LiberationSans', 3));
+  objects.push(...fontObjects(fonts.bold, w.used.bold, 'AZUMAB+LiberationSans-Bold', 8));
   w.pages.forEach((ops, i) => {
     const content = ops.join('\n');
     objects.push(
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PAGE_W} ${PAGE_H}] ` +
-        `/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + 2 * i} 0 R >>`
+        `/Resources << /Font << /F1 3 0 R /F2 8 0 R >> >> /Contents ${FIRST_PAGE + 1 + 2 * i} 0 R >>`
     );
     objects.push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`);
   });
 
-  // Everything is ASCII, so string offsets are byte offsets
-  let out = '%PDF-1.4\n';
+  // Every character is one byte (ASCII, the font files as characters 0-255),
+  // so string offsets are byte offsets
+  let out = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';
   const offsets: number[] = [];
   objects.forEach((body, i) => {
     offsets.push(out.length);

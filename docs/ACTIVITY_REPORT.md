@@ -9,8 +9,10 @@ shows per person:
 - **Trainings als Hilfstrainer** – dates checked in as assistant
 - **Coaching-Tage** – days coached at events (`event_logs."isCoach"`)
 
-and downloads it as a **PDF** (`src/lib/pdf.ts`, a small writer with the
-standard Helvetica fonts): the summary, the dates to check, every training
+and downloads it as a **PDF** (`src/lib/pdf.ts`, a small writer that
+embeds subsets of Liberation Sans, `src/lib/fonts/`, so names such as Ayşe
+or Petrović print as written; the fonts are fetched on the first download,
+`src/lib/pdfFonts.ts`): the summary, the dates to check, every training
 held with its trainers, its participants (checked in, without the trainers;
 `view_logs_summary`) and whether it had a lesson plan, and every event with
 coaches with its participants (without the coaches) and the coaches' days. It replaced the trainer
