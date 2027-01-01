@@ -1902,7 +1902,7 @@
           "text": "Anmeldeseite und E-Mails für Neue"
         },
         "exams": {
-          "title": "Q-Prüfungen",
+          "title": "[[Exams]]",
           "text": "Prüfungstage, Anmeldungen und Bögen"
         },
         "plan": {
@@ -1911,7 +1911,7 @@
         },
         "assistant": {
           "title": "Daten-Assistent",
-          "text": "Judo-Pässe, Listen und Pläne einlesen"
+          "text": "Graduierungen, Listen und Pläne einlesen"
         },
         "integrations": {
           "title": "Integrationen",

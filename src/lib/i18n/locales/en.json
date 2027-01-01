@@ -1902,7 +1902,7 @@
           "text": "Sign-up page and e-mails for newcomers"
         },
         "exams": {
-          "title": "Kyu gradings",
+          "title": "[[Exams]]",
           "text": "Exam days, registrations and sheets"
         },
         "plan": {
@@ -1911,7 +1911,7 @@
         },
         "assistant": {
           "title": "Data assistant",
-          "text": "Read Judo passes, lists and plans"
+          "text": "Read gradings, lists and plans"
         },
         "integrations": {
           "title": "Integrations",
