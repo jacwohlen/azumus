@@ -29,10 +29,17 @@ function files(dir: string): string[] {
 
 /** The code without comments (line, block and HTML comments). */
 function code(text: string): string {
-  return text
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
+  // Repeated until nothing changes, so a removed comment cannot leave a new one
+  let previous;
+  let current = text;
+  do {
+    previous = current;
+    current = current
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/\/\*[\s\S]*?\*\//g, ' ')
+      .replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
+  } while (current !== previous);
+  return current;
 }
 
 /** String literals: single, double and template quotes on one line. */
