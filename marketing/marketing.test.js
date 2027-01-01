@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { findPlaceholders } from './check-placeholders.mjs';
+import { PAGES, fillPage, formFields, renderRoadmap, roadmapItem } from './build-roadmap.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, 'public');
@@ -259,4 +260,102 @@ describe('netlify.toml', () => {
       expect(doc.querySelectorAll('[style]'), name).toHaveLength(0);
     }
   });
+});
+
+describe('roadmap', () => {
+  const now = new Date('2027-01-01T12:00:00Z');
+  const body = [
+    '### What the club wants to achieve',
+    '',
+    'Internal text, never shown',
+    '',
+    '### Clubs asking',
+    '',
+    '3',
+    '',
+    '### Public title (German)',
+    '',
+    'Gurtfarben pro Sportart',
+    '',
+    '### Public title (English)',
+    '',
+    'Belt colours per sport',
+    '',
+    '### Public description (German)',
+    '',
+    '<b>Eigene</b> Gurte',
+    '',
+    '### Public description (English)',
+    '',
+    '_No response_'
+  ].join('\n');
+  const issue = (overrides = {}) => ({
+    number: 7,
+    state: 'open',
+    author_association: 'OWNER',
+    labels: [{ name: 'idea' }, { name: 'status: planned' }],
+    body,
+    closed_at: null,
+    ...overrides
+  });
+
+  it('reads the answers of the issue form', () => {
+    const fields = formFields(body);
+    expect(fields['Clubs asking']).toBe('3');
+    expect(fields['Public title (German)']).toBe('Gurtfarben pro Sportart');
+    expect(fields['Public description (English)']).toBe('');
+  });
+
+  it('takes only the public fields of a planned idea', () => {
+    expect(roadmapItem(issue(), now)).toEqual({
+      number: 7,
+      group: 'status: planned',
+      title: { de: 'Gurtfarben pro Sportart', en: 'Belt colours per sport' },
+      summary: { de: '<b>Eigene</b> Gurte', en: '' },
+      clubs: 3,
+      shippedAt: null
+    });
+  });
+
+  it('leaves out what does not belong on the public page', () => {
+    // Anyone can open an issue: only the maintainers' ones count
+    expect(roadmapItem(issue({ author_association: 'NONE' }), now)).toBeNull();
+    expect(roadmapItem(issue({ author_association: 'CONTRIBUTOR' }), now)).toBeNull();
+    expect(roadmapItem(issue({ labels: [{ name: 'status: planned' }] }), now)).toBeNull();
+    expect(roadmapItem(issue({ labels: ['idea', 'status: submitted'] }), now)).toBeNull();
+    expect(
+      roadmapItem(issue({ state: 'closed', closed_at: '2026-12-01T00:00:00Z' }), now)
+    ).toBeNull();
+    expect(
+      roadmapItem(issue({ body: '### Public title (German)\n\nNur Deutsch' }), now)
+    ).toBeNull();
+    expect(roadmapItem(issue({ pull_request: {} }), now)).toBeNull();
+    const shipped = (closed_at) =>
+      issue({ state: 'closed', closed_at, labels: ['idea', 'status: shipped'] });
+    expect(roadmapItem(shipped('2026-12-20T10:00:00Z'), now)?.shippedAt).toBe(
+      '2026-12-20T10:00:00Z'
+    );
+    expect(roadmapItem(shipped('2025-11-30T10:00:00Z'), now)).toBeNull();
+  });
+
+  it('escapes the text and names the clubs only from two on', () => {
+    const html = renderRoadmap([roadmapItem(issue(), now)], 'de', now);
+    expect(html).toContain('&lt;b&gt;Eigene&lt;/b&gt; Gurte');
+    expect(html).not.toContain('<b>');
+    expect(html).toContain('3 Vereine wünschen sich das');
+    expect(html).toContain('Stand: 1. Januar 2027');
+    const one = roadmapItem(issue({ body: body.replace('\n3\n', '\n1\n') }), now);
+    expect(renderRoadmap([one], 'en', now)).not.toContain('clubs');
+  });
+
+  it.each(Object.entries(PAGES))(
+    '%s has the markers and fills the same way twice',
+    (lang, file) => {
+      const html = pages.find((p) => p.name === file).html;
+      const region = renderRoadmap([roadmapItem(issue(), now)], lang, now);
+      const once = fillPage(html, region);
+      expect(once).toContain(lang === 'de' ? 'Gurtfarben pro Sportart' : 'Belt colours per sport');
+      expect(fillPage(once, region)).toBe(once);
+    }
+  );
 });

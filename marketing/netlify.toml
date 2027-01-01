@@ -3,9 +3,10 @@
 # Static files only: no framework, no JavaScript. See marketing/README.md.
 
 [build]
-  # Fails production deploys while the legal pages still contain
-  # [[placeholders]]; previews only warn.
-  command = "node check-placeholders.mjs"
+  # Fills the roadmap from the ideas on GitHub (keeps the committed pages
+  # if GitHub cannot be reached), then fails production deploys while the
+  # legal pages still contain [[placeholders]]; previews only warn.
+  command = "node build-roadmap.mjs && node check-placeholders.mjs"
   publish = "public"
 
 [build.environment]

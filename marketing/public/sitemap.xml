@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://azumus.ch/</loc></url>
   <url><loc>https://azumus.ch/en/</loc></url>
+  <url><loc>https://azumus.ch/roadmap/</loc></url>
+  <url><loc>https://azumus.ch/en/roadmap/</loc></url>
   <url><loc>https://azumus.ch/impressum/</loc></url>
   <url><loc>https://azumus.ch/datenschutz/</loc></url>
 </urlset>
