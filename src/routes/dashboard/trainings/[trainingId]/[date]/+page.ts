@@ -17,6 +17,7 @@ import { error as err } from '@sveltejs/kit';
 import { buildMembersWithStreaks } from '#lib/trainingUtils.ts';
 import { breakOn } from '#lib/trainingPlanUtils.ts';
 import { displayConfig, loadAppSettings } from '#lib/appSettings.ts';
+import { moduleOn } from '#lib/modules.ts';
 
 export const load = (async ({ params, parent }) => {
   // Page loads run concurrently with the root layout load, so the streak
@@ -84,12 +85,13 @@ export const load = (async ({ params, parent }) => {
 
   // Current grade per member in every section; the page picks the training's section
   const gradeMap: Record<string, MemberSectionGrade[]> = {};
-  for (const g of grades) {
+  // Switched-off modules show nothing here (the settings are loaded by now)
+  for (const g of moduleOn('grades') ? grades : []) {
     (gradeMap[g.memberId] ??= []).push(g);
   }
 
   const medalMap: Record<string, MedalCounts> = {};
-  for (const m of medalCounts) {
+  for (const m of moduleOn('medals') ? medalCounts : []) {
     medalMap[m.memberId] = m;
   }
 
@@ -136,10 +138,12 @@ export const load = (async ({ params, parent }) => {
     medalMap,
     trialCountMap,
     trialMap,
-    plan: layoutData.isPlannedTraining
-      ? { session: planSession ?? null, break: breakOn(params.date, planBreaks ?? []) }
-      : planSession
-        ? { session: planSession, break: null }
-        : null
+    plan: !moduleOn('trainingPlan')
+      ? null
+      : layoutData.isPlannedTraining
+        ? { session: planSession ?? null, break: breakOn(params.date, planBreaks ?? []) }
+        : planSession
+          ? { session: planSession, break: null }
+          : null
   };
 }) satisfies PageLoad;

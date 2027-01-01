@@ -8,6 +8,8 @@
   import { refreshAll } from '$app/navigation';
   import { _ } from 'svelte-i18n';
   import { PUBLIC_MODE } from '$app/env/public';
+  import ModuleSettings from './ModuleSettings.svelte';
+  import { MODULES_OFF_KEY } from '#lib/modules.ts';
 
   let { data }: { data: PageData } = $props();
   let busy = $state(false);
@@ -267,3 +269,5 @@
     </button>
   </div>
 </form>
+
+<ModuleSettings value={data.overrides[MODULES_OFF_KEY]} />

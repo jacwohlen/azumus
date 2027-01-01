@@ -56,6 +56,37 @@ in when a locale loads, before svelte-i18n parses the messages.
 Tests that load `de.json` into svelte-i18n themselves use
 `addMessages('de', withTerms(de))`.
 
+## Modules
+
+Parts of Azumus that not every club needs can be switched off by an admin in
+the settings (section _Module_): grades (`grades`), medals (`medals`),
+gradings (`exams`, needs grades), the training plan (`trainingPlan`) and the
+Daten-Assistent (`assistant`). The core (members, trainings and check-in,
+events, trials, the member area, reports, API, integrations) is always on;
+the J+S export keeps its own switch on the Integrations page.
+
+- **Stored** in the `app_settings` row `modules.off`, a JSON array of the ids
+  that are off. No row means everything is on, so existing clubs change
+  nothing. Switching off deletes no data: switched on again, it is all back.
+- **Database:** `module_enabled(id)` reads the row. Every table of a module
+  has a restrictive RLS policy `<table>_module` with it, so a module that is
+  off is closed for the app, the MCP server and every other client, not only
+  hidden. `api_key_use()` refuses the `training_plan:read` scope,
+  `calendar_feed()` answers nothing and `ai_imports` refuses new imports of
+  the assistant or of a kind whose module is off (`MODULE_OFF`). Checked by
+  `supabase/checks/modules.sql`; other checks that list a table's policies
+  only look at the permissive ones.
+- **App:** `src/lib/modules.ts` (`moduleOn(id)`, filled by the settings load
+  like `clubConfig`). The routes of a module have a `+layout.ts` calling
+  `requireModule()` (404 while off; `modules.test.ts` checks every entry of
+  `MODULE_ROUTES`), the menu, the trainings page, the check-in, the member
+  profile, the member area and the assistant overview leave out what is off,
+  and the MCP server does not offer a module's tools (`TOOL_MODULES`).
+- **A new module:** add its id to `MODULE_IDS` (with `MODULE_REQUIRES`), the
+  restrictive policy on each of its tables in a migration (and in
+  `supabase/checks/modules.sql`), its routes to `MODULE_ROUTES`, and its
+  title and description under `page.settings.modules` in both locale files.
+
 ## Other places
 
 - Trainer pictogram: `src/lib/trainerIcon.ts` (one place for every page).

@@ -37,6 +37,7 @@ import {
   type ApiPlanTraining
 } from '#lib/publicApi.ts';
 import type { ToolDefinition, ToolHost, ToolResult } from './protocol.ts';
+import type { ModuleConfig, ModuleId } from '#lib/modules.ts';
 
 export interface ToolContext {
   /** A Supabase client sending the person's token */
@@ -44,6 +45,8 @@ export interface ToolContext {
   /** The person's role (staff only reach the tools) */
   role: UserRole;
   now: Date;
+  /** The club's modules (src/lib/modules.ts); a tool of a module that is off is not offered */
+  modules?: ModuleConfig;
 }
 
 /** A mistake in the arguments: told to the model, which can correct it */
@@ -885,11 +888,20 @@ function text(value: unknown, isError = false): ToolResult {
   };
 }
 
+/** Tools that belong to a module (the database closes its tables too) */
+export const TOOL_MODULES: Record<string, ModuleId> = {
+  get_training_plan: 'trainingPlan'
+};
+
 /** The tools for one request, run with the person's client */
 export function toolHost(ctx: ToolContext): ToolHost {
-  const byName = new Map(TOOLS.map((t) => [t.definition.name, t]));
+  const offered = TOOLS.filter((t) => {
+    const id = TOOL_MODULES[t.definition.name];
+    return !id || ctx.modules?.[id] !== false;
+  });
+  const byName = new Map(offered.map((t) => [t.definition.name, t]));
   return {
-    list: () => TOOLS.map((t) => t.definition),
+    list: () => offered.map((t) => t.definition),
     call: (name, args) => {
       const t = byName.get(name);
       if (!t) return null;

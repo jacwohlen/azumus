@@ -342,6 +342,9 @@
                       </a>
                     {/each}
                   </div>
+                  <a class="anchor text-sm" href="/dashboard/settings#modules">
+                    {$_('page.onboarding.modules.switch')}
+                  </a>
                   <button
                     type="button"
                     class="btn btn-sm preset-tonal-surface"

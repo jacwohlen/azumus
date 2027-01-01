@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { moduleOn } from '#lib/modules.ts';
   import { _ } from 'svelte-i18n';
   import dayjs from 'dayjs';
   import Fa from 'svelte-fa';
@@ -72,11 +73,13 @@
     children?: Snippet;
   } = $props();
 
-  let topGrade = $derived(highestGrade(achievements.currentGrades));
+  // Switched-off modules hide their part of the header too
+  let shownGrades = $derived(moduleOn('grades') ? achievements.currentGrades : []);
+  let topGrade = $derived(highestGrade(shownGrades));
   let ringColor = $derived(
     topGrade ? beltRingColor(topGrade.beltColor, topGrade.beltColor2) : null
   );
-  let tally = $derived(medalTally(achievements.medals));
+  let tally = $derived(medalTally(moduleOn('medals') ? achievements.medals : []));
   let gradeSections = $derived([...new Set(achievements.gradeDefinitions.map((d) => d.section))]);
   let age = $derived(calculateAge(details?.birthday ?? undefined));
 
@@ -148,13 +151,13 @@
         </div>
       {/if}
 
-      {#if achievements.currentGrades.length > 0 || tally.total > 0}
+      {#if shownGrades.length > 0 || tally.total > 0}
         <div
           class="flex flex-wrap items-center justify-center sm:justify-between gap-3 mt-4 pt-4 border-t border-surface-200-800"
         >
-          {#if achievements.currentGrades.length > 0}
+          {#if shownGrades.length > 0}
             <div class="flex flex-wrap justify-center gap-x-4 gap-y-1">
-              {#each achievements.currentGrades as g (g.section)}
+              {#each shownGrades as g (g.section)}
                 <span class="inline-flex items-center gap-2 text-sm" title={g.grade}>
                   <BeltStrip color={g.beltColor} color2={g.beltColor2} stripes={g.stripes} />
                   <span class="font-semibold">{g.grade}</span>
@@ -228,27 +231,31 @@
 
   <!-- Achievements -->
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    <section class="card border border-surface-200-800 p-4">
-      <MemberGrades
-        memberId={id}
-        current={achievements.currentGrades}
-        history={achievements.gradeHistory}
-        definitions={achievements.gradeDefinitions}
-        onchanged={editing?.onchanged}
-        readonly={!editing}
-        member={{ firstname, lastname, birthday: details?.birthday }}
-      />
-    </section>
-    <section class="card border border-surface-200-800 p-4">
-      <MemberMedals
-        memberId={id}
-        medals={achievements.medals}
-        events={editing?.events}
-        sections={gradeSections}
-        onchanged={editing?.onchanged}
-        readonly={!editing}
-      />
-    </section>
+    {#if moduleOn('grades')}
+      <section class="card border border-surface-200-800 p-4">
+        <MemberGrades
+          memberId={id}
+          current={achievements.currentGrades}
+          history={achievements.gradeHistory}
+          definitions={achievements.gradeDefinitions}
+          onchanged={editing?.onchanged}
+          readonly={!editing}
+          member={{ firstname, lastname, birthday: details?.birthday }}
+        />
+      </section>
+    {/if}
+    {#if moduleOn('medals')}
+      <section class="card border border-surface-200-800 p-4">
+        <MemberMedals
+          memberId={id}
+          medals={achievements.medals}
+          events={editing?.events}
+          sections={gradeSections}
+          onchanged={editing?.onchanged}
+          readonly={!editing}
+        />
+      </section>
+    {/if}
   </div>
   <section class="card border border-surface-200-800 p-4">
     <MemberBadges

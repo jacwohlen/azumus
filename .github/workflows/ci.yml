@@ -211,6 +211,13 @@ jobs:
           psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
           -v ON_ERROR_STOP=1 -q -f supabase/checks/mcp_read_only.sql
 
+      # A module a club switched off is closed for the app, the API, the
+      # calendar feeds and the Daten-Assistent, and its data stays
+      - name: Check switchable modules
+        run: >-
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+          -v ON_ERROR_STOP=1 -q -f supabase/checks/modules.sql
+
       # What member accounts see of other members (badges, grades, medals and
       # photos of the club's members only, staff everything), probed over
       # every table, view and RPC; fails for an API function bypassing RLS
