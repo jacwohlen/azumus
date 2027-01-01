@@ -88,8 +88,9 @@ describe.each(pages)('$name', ({ name, html, doc }) => {
       }
       const file = targetFile(url);
       if (!file) {
+        // Our own sites, the contact address and the tutorial channel on YouTube
         expect(url, url).toMatch(
-          /^(https:\/\/(demo\.)?azumus\.ch(\/|$)|mailto:kontakt@azumus\.ch$)/
+          /^(https:\/\/(demo\.)?azumus\.ch(\/|$)|mailto:kontakt@azumus\.ch$|https:\/\/www\.youtube\.com\/@azumusapp$)/
         );
         continue;
       }
