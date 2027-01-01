@@ -26,7 +26,13 @@ export const GROUPS = [
 /** Shipped ideas stay on the page this long after their issue was closed. */
 const SHIPPED_DAYS = 365;
 
-const TRUSTED = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
+/**
+ * The GitHub accounts whose idea issues count. Not author_association: for a
+ * private organisation member, GitHub reports CONTRIBUTOR or NONE to
+ * anonymous requests and in workflow events. Keep in step with
+ * .github/workflows/roadmap.yml (a test compares them).
+ */
+export const ROADMAP_AUTHORS = ['kraeki'];
 
 const START = '<!-- roadmap:start -->';
 const END = '<!-- roadmap:end -->';
@@ -49,7 +55,7 @@ export function formFields(body) {
  * @param {Date} now
  */
 export function roadmapItem(issue, now = new Date()) {
-  if (issue.pull_request || !TRUSTED.has(issue.author_association)) return null;
+  if (issue.pull_request || !ROADMAP_AUTHORS.includes(issue.user?.login)) return null;
   const labels = (issue.labels ?? []).map((l) => (typeof l === 'string' ? l : l.name));
   if (!labels.includes('idea')) return null;
   const group = GROUPS.find((g) => labels.includes(g.label));

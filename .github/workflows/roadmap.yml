@@ -2,7 +2,9 @@ name: Roadmap
 
 # Rebuilds the marketing site when an idea on GitHub changes, so
 # azumus.ch/roadmap (marketing/build-roadmap.mjs) shows the new status.
-# Only issues by the maintainers count, as on the page itself: an issue
+# Only issues by the maintainers count, as on the page itself (the list is
+# ROADMAP_AUTHORS in marketing/build-roadmap.mjs; author_association does not
+# work, private organisation members show up as CONTRIBUTOR): an issue
 # someone else opens never reaches the roadmap and never triggers a build.
 # See docs/IDEAS.md.
 
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   rebuild:
     if: >-
-      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association) &&
+      contains(fromJSON('["kraeki"]'), github.event.issue.user.login) &&
       (contains(github.event.issue.labels.*.name, 'idea') || github.event.label.name == 'idea')
     runs-on: ubuntu-latest
     timeout-minutes: 5

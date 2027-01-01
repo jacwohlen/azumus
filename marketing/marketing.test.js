@@ -7,7 +7,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { findPlaceholders } from './check-placeholders.mjs';
-import { PAGES, fillPage, formFields, renderRoadmap, roadmapItem } from './build-roadmap.mjs';
+import {
+  PAGES,
+  ROADMAP_AUTHORS,
+  fillPage,
+  formFields,
+  renderRoadmap,
+  roadmapItem
+} from './build-roadmap.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(here, 'public');
@@ -292,11 +299,17 @@ describe('roadmap', () => {
   const issue = (overrides = {}) => ({
     number: 7,
     state: 'open',
-    author_association: 'OWNER',
+    author_association: 'CONTRIBUTOR',
+    user: { login: 'kraeki' },
     labels: [{ name: 'idea' }, { name: 'status: planned' }],
     body,
     closed_at: null,
     ...overrides
+  });
+
+  it('the workflow rebuilds for the same authors the page shows', () => {
+    const workflow = readFileSync(path.join(repoRoot, '.github/workflows/roadmap.yml'), 'utf8');
+    expect(workflow).toContain(`fromJSON('${JSON.stringify(ROADMAP_AUTHORS)}')`);
   });
 
   it('reads the answers of the issue form', () => {
@@ -319,8 +332,11 @@ describe('roadmap', () => {
 
   it('leaves out what does not belong on the public page', () => {
     // Anyone can open an issue: only the maintainers' ones count
-    expect(roadmapItem(issue({ author_association: 'NONE' }), now)).toBeNull();
-    expect(roadmapItem(issue({ author_association: 'CONTRIBUTOR' }), now)).toBeNull();
+    expect(roadmapItem(issue({ user: { login: 'someone-else' } }), now)).toBeNull();
+    expect(
+      roadmapItem(issue({ user: { login: 'someone-else' }, author_association: 'OWNER' }), now)
+    ).toBeNull();
+    expect(roadmapItem(issue({ user: null }), now)).toBeNull();
     expect(roadmapItem(issue({ labels: [{ name: 'status: planned' }] }), now)).toBeNull();
     expect(roadmapItem(issue({ labels: ['idea', 'status: submitted'] }), now)).toBeNull();
     expect(
