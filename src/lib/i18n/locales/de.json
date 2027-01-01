@@ -20,7 +20,7 @@
       "settings": "Einstellungen",
       "myProfile": "Mein Profil",
       "js": "J+S-Export",
-      "exams": "Q-Prüfungen",
+      "exams": "[[Exams]]",
       "assistant": "Daten-Assistent",
       "integrations": "Integrationen",
       "integrationsAlert": "Eine Integration braucht deine Aufmerksamkeit",
@@ -49,7 +49,7 @@
       "unlinked": "Kein Mitglied verknüpft",
       "roleLabel": "Rolle",
       "memberLabel": "Verknüpftes Mitglied",
-      "examRoleLabel": "Prüfungsrolle (Q-Prüfungen)",
+      "examRoleLabel": "Prüfungsrolle ([[Exams]])",
       "you": "Du",
       "selfLocked": "Eigene Rolle und Status können nicht geändert werden",
       "pendingCount": "{count} Benutzer warten auf Freigabe",
@@ -377,7 +377,7 @@
         "new": "Neu",
         "gone": "Nicht mehr in {provider}",
         "calendars": "Kalender",
-        "calendarsHelp": "Events landen in der Sparte, Ferien in der Trainingsplanung. Ferien bis zur angegebenen Anzahl Tage schliessen das Dojo, leer heisst immer. Gilt ab dem nächsten Event-Lauf.",
+        "calendarsHelp": "Events landen in der Sparte, Ferien in der Trainingsplanung. Ferien bis zur angegebenen Anzahl Tage gelten als «[[venueClosed]]», leer heisst immer. Gilt ab dem nächsten Event-Lauf.",
         "noCalendars": "Noch keine Kalender.",
         "calendar": "Kalender",
         "target": "Ziel",
@@ -387,7 +387,7 @@
           "ignore": "Ignorieren"
         },
         "section": "Sparte",
-        "closedMaxDays": "Dojo zu bis (Tage)",
+        "closedMaxDays": "[[venueClosed]] bis (Tage)",
         "invalid": "Rang und Tage sind Zahlen von 0 bis 999.",
         "preview": "Vorschau",
         "save": "Speichern",
@@ -544,7 +544,7 @@
       "edit_training": "Training bearbeiten",
       "form": {
         "title": "Trainingstitel",
-        "title_placeholder": "z.B. Kinder Judo, Fortgeschrittenes Aikido…",
+        "title_placeholder": "z.B. Kinder, Jugend, Fortgeschrittene…",
         "weekday": "Wochentag",
         "select_weekday": "Wochentag auswählen…",
         "time_from": "Startzeit",
@@ -692,7 +692,7 @@
           "grades": "Graduierungen",
           "medals": "Medaillen",
           "badges": "Abzeichen",
-          "exams": "Q-Prüfungen",
+          "exams": "[[Exams]]",
           "trialEmails": "Probetraining-E-Mails",
           "planSessions": "Einträge im Trainingsplan",
           "mainTrainer": "Haupttrainer von Trainings",
@@ -706,12 +706,12 @@
         },
         "conflictsTitle": "Bei beiden vorhanden",
         "conflict": {
-          "gradeExam": "{grade} ({section}): Die Graduierung aus der Q-Prüfung bleibt, die Notizen werden zusammengefügt.",
+          "gradeExam": "{grade} ({section}): Die Graduierung aus der Prüfung bleibt, die Notizen werden zusammengefügt.",
           "gradeKeep": "{grade} ({section}): Die Graduierung des bleibenden Eintrags bleibt, die Notizen werden zusammengefügt.",
           "medal": "{competition}: {kept} bleibt, {dropped} fällt weg.",
           "medalSame": "{competition}: bei beiden {medal}, die Medaille bleibt einmal.",
-          "examSheet": "Q-Prüfung {title} ({date}): Die Anmeldung mit dem begonnenen Prüfungsblatt bleibt. Sie bekommt den weiteren Status beider (aufgeboten vor angemeldet vor abgemeldet) und die Notizen beider.",
-          "examStatus": "Q-Prüfung {title} ({date}): Die Anmeldung mit dem weiteren Status bleibt (aufgeboten vor angemeldet vor abgemeldet). Die Notizen werden zusammengefügt, leere Angaben kommen von der anderen.",
+          "examSheet": "[[Exam]] {title} ({date}): Die Anmeldung mit dem begonnenen Prüfungsblatt bleibt. Sie bekommt den weiteren Status beider (aufgeboten vor angemeldet vor abgemeldet) und die Notizen beider.",
+          "examStatus": "[[Exam]] {title} ({date}): Die Anmeldung mit dem weiteren Status bleibt (aufgeboten vor angemeldet vor abgemeldet). Die Notizen werden zusammengefügt, leere Angaben kommen von der anderen.",
           "other": "{ref}: Ein Eintrag bleibt."
         },
         "fieldsTitle": "Angaben des bleibenden Eintrags",
@@ -759,7 +759,7 @@
           "BOTH_IN_PROVIDER": "Beide Einträge kommen aus {provider}. Führe sie zuerst dort zusammen.",
           "KEEP_PROVIDER_ROW": "Der Eintrag aus {provider} muss bleiben.",
           "ACCOUNT_CONFLICT": "Beide Einträge sind mit einem Benutzerkonto verknüpft. Löse zuerst eine Verknüpfung unter Benutzer.",
-          "EXAM_CONFLICT": "Beide Einträge wurden am selben Prüfungstag geprüft. Kläre das zuerst in den Q-Prüfungen.",
+          "EXAM_CONFLICT": "Beide Einträge wurden am selben Prüfungstag geprüft. Kläre das zuerst in den [[Exams]].",
           "UNHANDLED_REFERENCE": "Zusammenführen ist gesperrt: Die Datenbank hat eine neue Verknüpfung zu Mitgliedern, die das Zusammenführen noch nicht kennt.",
           "unknown": "Zusammenführen fehlgeschlagen."
         }
@@ -1168,7 +1168,7 @@
       "allSections": "Alle",
       "noMatches": "Niemand gefunden",
       "exams": {
-        "title": "Q-Prüfung",
+        "title": "[[Exam]]",
         "deadline": "Anmeldung bis {date}",
         "closed": "Anmeldung geschlossen",
         "askTrainer": "Für Änderungen melde dich bei deiner Trainerin oder deinem Trainer.",
@@ -1272,7 +1272,7 @@
       "period": "Kursdauer",
       "form": {
         "title": "Bezeichnung",
-        "title_placeholder": "z.B. Judo Jugendsport 2026",
+        "title_placeholder": "z.B. Jugendsport 2026",
         "course_number": "Kursnummer (NDS)",
         "date_from": "Kursbeginn",
         "date_to": "Kursende",
@@ -1314,8 +1314,8 @@
       "backToCourse": "Zurück zum J+S-Kurs"
     },
     "exams": {
-      "title": "Q-Prüfungen",
-      "intro": "Prüfungstage, Anmeldungen und Bewertung der Kyu-Prüfungen. Prüfende wählen ihre Kandidaten aus und bewerten sie direkt auf dem Handy.",
+      "title": "[[Exams]]",
+      "intro": "Prüfungstage, Anmeldungen und Bewertung der [[exams]]. Prüfende wählen ihre Kandidaten aus und bewerten sie direkt auf dem Handy.",
       "create": "Neuer Prüfungstag",
       "edit": "Prüfungstag bearbeiten",
       "empty": "Noch keine Prüfungstage erfasst",
@@ -1327,9 +1327,9 @@
       "registrationOpen": "Anmeldung offen",
       "registrationClosed": "Anmeldung geschlossen",
       "toEvent": "Zum Anlass",
-      "backToList": "Zurück zu den Q-Prüfungen",
+      "backToList": "Zurück zu den [[Exams]]",
       "backToDay": "Zurück zum Prüfungstag",
-      "deleteConfirm": "Prüfungstag «{title}» mit allen Anmeldungen und Bewertungen löschen? Bereits erfasste Gurte bleiben bestehen.",
+      "deleteConfirm": "Prüfungstag «{title}» mit allen Anmeldungen und Bewertungen löschen? Bereits erfasste Graduierungen bleiben bestehen.",
       "deleteSuccess": "Prüfungstag gelöscht",
       "deleteError": "Fehler beim Löschen des Prüfungstags",
       "stats": {
@@ -1344,8 +1344,8 @@
       "noCandidates": "Noch niemand angemeldet",
       "noMine": "Du prüfst noch niemanden. Wähle Kandidaten aus und tippe auf «Bewerten».",
       "noGroup": "Ohne Gruppe",
-      "selectHint": "Kandidaten auswählen, um sie zu bewerten oder einer Gruppe zuzuteilen. Je zwei mit demselben Gurt bilden in der Reihenfolge des Antippens ein Paar auf einem Blatt; zwischen mehreren Blättern wechselst du durch Wischen.",
-      "selectHintGrade": "Kandidaten auswählen, um sie zu bewerten. Je zwei mit demselben Gurt bilden in der Reihenfolge des Antippens ein Paar auf einem Blatt; zwischen mehreren Blättern wechselst du durch Wischen.",
+      "selectHint": "Kandidaten auswählen, um sie zu bewerten oder einer Gruppe zuzuteilen. Je zwei mit derselben Graduierung bilden in der Reihenfolge des Antippens ein Paar auf einem Blatt; zwischen mehreren Blättern wechselst du durch Wischen.",
+      "selectHintGrade": "Kandidaten auswählen, um sie zu bewerten. Je zwei mit derselben Graduierung bilden in der Reihenfolge des Antippens ein Paar auf einem Blatt; zwischen mehreren Blättern wechselst du durch Wischen.",
       "selectHintAssign": "Kandidaten auswählen, um sie einer Gruppe zuzuteilen und aufzubieten.",
       "select": "{name} auswählen",
       "selected": "{count, plural, one {# Kandidat ausgewählt} other {# Kandidaten ausgewählt}}",
@@ -1413,7 +1413,7 @@
         "staffNoteHint": "Intern für das Team im Dashboard; Mitglieder sehen sie nie.",
         "statusLocked": "Das Resultat ist erfasst. Ändern lässt es sich erst, wenn Prüfende oder die TK das Blatt wieder öffnen.",
         "removeLocked": "Die Bewertung hat inzwischen begonnen; entfernen kann den Kandidaten nur noch die TK.",
-        "removeExaminedHint": "Blatt und Bewertung werden gelöscht. Ein bereits erfasster Gurt bleibt im Profil."
+        "removeExaminedHint": "Blatt und Bewertung werden gelöscht. Eine bereits erfasste Graduierung bleibt im Profil."
       },
       "sheet": {
         "title": "Prüfungsblatt",
@@ -1432,13 +1432,13 @@
         "suggestFailed": "Vorschlag: nicht bestanden",
         "feedback": "Rückmeldung",
         "feedbackPlaceholder": "Was gut war, woran weiterarbeiten…",
-        "feedbackHint": "Intern für das Team im Dashboard: Grundlage für das Feedback an das Mitglied. Das Mitglied sieht nur den neuen Kyu.",
+        "feedbackHint": "Intern für das Team im Dashboard: Grundlage für das Feedback an das Mitglied. Das Mitglied sieht nur die neue Graduierung.",
         "pass": "Bestanden",
         "fail": "Nicht bestanden",
         "reopen": "Wieder öffnen",
-        "confirmPass": "{name} hat die Prüfung bestanden? Der Gurt {grade} wird im Profil eingetragen.",
+        "confirmPass": "{name} hat die Prüfung bestanden? {grade} wird im Profil eingetragen.",
         "confirmFail": "{name} hat die Prüfung nicht bestanden?",
-        "confirmReopen": "Das Blatt von {name} wieder öffnen? Ein dabei eingetragener Gurt wird wieder entfernt.",
+        "confirmReopen": "Das Blatt von {name} wieder öffnen? Eine dabei eingetragene Graduierung wird wieder entfernt.",
         "againstSuggestion": "Die Punkte erreichen das Minimum nicht – trotzdem als bestanden erfassen?",
         "saved": "Ergebnis gespeichert",
         "reopened": "Blatt wieder geöffnet",
@@ -1457,7 +1457,7 @@
         "lastname": "Name",
         "firstname": "Vorname",
         "year": "Jahrgang",
-        "grade": "Kyu / Gurt",
+        "grade": "[[Grade]]",
         "beltLength": "Gürtellänge (cm)",
         "trainer": "Trainer/in",
         "group": "Gruppe · Zeit"
@@ -1465,8 +1465,8 @@
       "programs": {
         "title": "Prüfungsprogramme",
         "backToList": "Zurück zu den Prüfungsprogrammen",
-        "short": "Aufgaben und Punkte pro Gurt",
-        "intro": "Was für jeden Gurt gezeigt werden muss. Die Programme sind intern; ändern kann sie die TK.",
+        "short": "Aufgaben und Punkte pro [[grade]]",
+        "intro": "Was für jede Graduierung gezeigt werden muss. Die Programme sind intern; ändern kann sie die TK.",
         "summary": "Max. {max} Punkte · mind. {min} zum Bestehen",
         "points": "{points} P",
         "none": "Kein Programm hinterlegt",
@@ -1478,7 +1478,7 @@
         "oneSide": "einmal",
         "sides": "Seiten",
         "editHint": "Änderungen gelten für Prüfungen, die danach beginnen. Laufende und abgeschlossene Blätter behalten ihre Fassung.",
-        "beltName": "Gurt",
+        "beltName": "[[Grade]]",
         "minPoints": "Mindestpunktzahl",
         "useDefaultMin": "Auf 75 % setzen",
         "maxPoints": "Maximal {max} Punkte",
@@ -1547,9 +1547,9 @@
         "label": "Durchführung",
         "auto": "Findet statt",
         "autoBreak": "Automatisch: fällt aus ({title})",
-        "held": "Findet statt (auch wenn das Dojo zu ist)",
+        "held": "Findet statt (auch bei «[[venueClosed]]»)",
         "cancelled": "Fällt aus",
-        "hint": "Ist das Dojo geschlossen (unter «Trainings & Ferien»), fallen Trainings automatisch aus."
+        "hint": "Bei «[[venueClosed]]» (unter «Trainings & Ferien») fallen Trainings automatisch aus."
       },
       "rotation": {
         "button": "Rotation",
@@ -1584,21 +1584,21 @@
         "trainings": "Geplante Trainings",
         "trainingsHint": "Diese Trainings erscheinen in der Trainingsplanung, meist die Erwachsenentrainings.",
         "breaks": "Ferien und Ausfallzeiten",
-        "breaksHint": "Schulferien zur Orientierung (das Erwachsenentraining findet statt) und Tage, an denen das Dojo geschlossen ist (Weihnachten, Feiertage, Brückentage): dann fallen alle geplanten Trainings aus, ausser ein Termin ist ausdrücklich auf «Findet statt» gesetzt. Einzelne Tage mit gleichem Von und Bis.",
+        "breaksHint": "Schulferien zur Orientierung (das Erwachsenentraining findet statt) und Tage mit «[[venueClosed]]» (Weihnachten, Feiertage, Brückentage): dann fallen alle geplanten Trainings aus, ausser ein Termin ist ausdrücklich auf «Findet statt» gesetzt. Einzelne Tage mit gleichem Von und Bis.",
         "breakTitle": "Bezeichnung",
         "breakTitlePlaceholder": "z. B. Herbstferien",
         "breakInvalid": "Bitte Bezeichnung und gültigen Zeitraum angeben",
         "breakDeleteConfirm": "«{title}» löschen?",
         "noBreaks": "Noch keine Ferien erfasst",
-        "closed": "Dojo geschlossen: alle geplanten Trainings fallen aus",
-        "closedShort": "Dojo zu",
-        "fromProvider": "Aus {provider}: dort gepflegt, hier nur «Dojo zu»"
+        "closed": "[[venueClosedLong]]: alle geplanten Trainings fallen aus",
+        "closedShort": "[[venueClosed]]",
+        "fromProvider": "Aus {provider}: dort gepflegt, hier nur «[[venueClosed]]»"
       },
       "checkin": {
         "cancelled": "Laut Trainingsplan fällt dieses Training aus",
         "cancelledBreak": "Laut Trainingsplan fällt dieses Training aus: {title}"
       },
-      "breakClosed": "Dojo geschlossen, kein Training",
+      "breakClosed": "[[venueClosedLong]], kein Training",
       "breakOpen": "Erwachsenentraining findet statt",
       "mainTrainer": "Haupttrainer",
       "mainTrainerHint": "Als Haupttrainer planst du deine Trainings selber ({trainings}): Trainer und Stellvertretung, Thema, Bemerkung und Ausfälle, auch mit der Rotation und in der Tabelle. Ferien und welche Trainings in der Planung sind, bestimmt die TK.",
@@ -1902,7 +1902,7 @@
           "text": "Anmeldeseite und E-Mails für Neue"
         },
         "exams": {
-          "title": "Q-Prüfungen",
+          "title": "[[Exams]]",
           "text": "Prüfungstage, Anmeldungen und Bögen"
         },
         "plan": {
@@ -1911,7 +1911,7 @@
         },
         "assistant": {
           "title": "Daten-Assistent",
-          "text": "Judo-Pässe, Listen und Pläne einlesen"
+          "text": "Graduierungen, Listen und Pläne einlesen"
         },
         "integrations": {
           "title": "Integrationen",
@@ -2093,8 +2093,8 @@
       "description": "Die meisten Trainings einer Sektion in diesem Jahr geleitet"
     },
     "black_belt": {
-      "name": "Schwarzgurt",
-      "description": "Erste Dan-Prüfung bestanden"
+      "name": "[[masterBadge]]",
+      "description": "Erste [[masterGrade]]-Prüfung bestanden"
     },
     "medalist": {
       "name": "Medaillengewinner",
@@ -2213,10 +2213,10 @@
     "modelWarnings": "Hinweise zur Vorlage",
     "kinds": {
       "grades": {
-        "title": "Judo-Pass einlesen",
-        "hint": "Fotografiere die Seiten mit den Prüfungen (Kyu und Dan).",
-        "description": "Kyu- und Dan-Prüfungen aus dem Judo-Pass eines Mitglieds übernehmen.",
-        "example": "«5. Kyu am 12. Juni 2019, 4. Kyu am 3. Mai 2021»"
+        "title": "[[gradeBook]] einlesen",
+        "hint": "Fotografiere die Seiten mit den Prüfungen.",
+        "description": "Graduierungen aus [[gradeBook]] oder Urkunde eines Mitglieds übernehmen.",
+        "example": "[[gradeExample]]"
       },
       "attendance": {
         "title": "Präsenzliste einlesen",
@@ -2294,7 +2294,7 @@
     },
     "page": {
       "intro": "Der Assistent hilft beim Einstieg: Bestehende Unterlagen auf Papier, als PDF oder in Excel werden eingelesen, statt alles von Hand abzutippen.",
-      "step1": "Foto, PDF oder Text hochladen, z. B. einen Judo-Pass, eine Präsenzliste oder einen Trainingsplan.",
+      "step1": "Foto, PDF oder Text hochladen, z. B. [[gradeBook]], Präsenzliste oder Trainingsplan.",
       "step2": "Claude liest die Unterlagen und macht einen Vorschlag.",
       "step3": "Du prüfst den Vorschlag, ergänzt Fehlendes und korrigierst Abweichungen; Unsicheres ist markiert.",
       "step4": "Erst wenn du «Übernehmen» drückst, wird gespeichert, mit deinen normalen Berechtigungen.",
@@ -2335,7 +2335,7 @@
         "beforeLower": "Früher datiert als der tiefere {grade} ({date}) – Reihenfolge prüfen.",
         "afterHigher": "Später datiert als der höhere {grade} ({date}) – Reihenfolge prüfen.",
         "mismatch": "Im Pass steht «{written}», das passt nicht zum gewählten Grad.",
-        "dan": "Dan-Grad: wird zum aktuellen Gurt{badge, select, true { und vergibt das Abzeichen «{badgeName}»} other {}}."
+        "dan": "[[MasterGrade]]-Grad: wird zur aktuellen Graduierung{badge, select, true { und vergibt das Abzeichen «{badgeName}»} other {}}."
       },
       "saved": "Gespeichert",
       "saveFailed": {
@@ -2468,12 +2468,12 @@
         "empty": "Nichts eingetragen – wird nicht übernommen.",
         "trainerUnconfirmed": "«{name}» ist vermutlich {member} – bitte bestätigen oder anders zuordnen.",
         "trainerUnmatched": "Kein Mitglied für «{name}», der Name steht in der Bemerkung.",
-        "closedBreak": "Dojo geschlossen ({title}): Das Training fällt trotzdem aus.",
+        "closedBreak": "[[venueClosedLong]] ({title}): Das Training fällt trotzdem aus.",
         "unusualYear": "Ungewöhnliches Jahr – stimmt das Datum?",
         "trainingUnconfirmed": "Im Dokument steht kein geplantes Training, nach dem Wochentag wäre es dieses. Bitte bestätigen oder ein anderes wählen."
       },
       "holidays": "Ferien",
-      "holidaysHint": "Werden zu den Ferien und Ausfallzeiten hinzugefügt. «Dojo zu» lässt alle geplanten Trainings in dieser Zeit ausfallen.",
+      "holidaysHint": "Werden zu den Ferien und Ausfallzeiten hinzugefügt. «[[venueClosed]]» lässt alle geplanten Trainings in dieser Zeit ausfallen.",
       "addHoliday": "Übernehmen",
       "holidayExists": "Schon erfasst, wird nicht nochmals hinzugefügt.",
       "holidayFromProvider": "Kommt als «{title}» ({range}) aus {provider} und wird dort gepflegt, darum nicht übernommen.",
@@ -2496,7 +2496,7 @@
       "saveRetry": "{count, plural, one {Ein Eintrag wurde} other {# Einträge wurden}} nicht gespeichert. Versuche es nochmals oder schliesse den Assistenten – was gespeichert ist, bleibt gespeichert.",
       "holidayNotPreselected": "Nicht vorgewählt, weil sich der Zeitraum mit erfassten Ferien überschneidet. Kreuze «Übernehmen» nur an, wenn es zusätzliche Ferien sind.",
       "holidayOverlapsRow": "Überschneidet sich mit Zeile {row}, «{title}» ({range}).",
-      "holidayClosesOpen": "Überschneidet sich mit «{title}» ({range}), erfasst ohne «Dojo zu»: Dort findet das Training statt. Mit «Dojo zu» fallen in der Überschneidung alle geplanten Trainings aus."
+      "holidayClosesOpen": "Überschneidet sich mit «{title}» ({range}), erfasst ohne «[[venueClosed]]»: Dort findet das Training statt. Mit «[[venueClosed]]» fallen in der Überschneidung alle geplanten Trainings aus."
     },
     "lessonPlan": {
       "forDate": "Lektionsplan für den {date}",
@@ -2617,5 +2617,22 @@
   "demo": {
     "banner": "Demo – alle Daten sind erfunden und werden jede Woche zurückgesetzt.",
     "learnMore": "Mehr über Azumus"
+  },
+  "term": {
+    "venue": "Dojo",
+    "Venue": "Dojo",
+    "venueClosed": "Dojo zu",
+    "venueClosedLong": "Dojo geschlossen",
+    "grade": "Gurt",
+    "Grade": "Gurt",
+    "exam": "Q-Prüfung",
+    "Exam": "Q-Prüfung",
+    "exams": "Q-Prüfungen",
+    "Exams": "Q-Prüfungen",
+    "gradeBook": "Judo-Pass",
+    "masterGrade": "Dan",
+    "MasterGrade": "Dan",
+    "masterBadge": "Schwarzgurt",
+    "gradeExample": "«5. Kyu am 12. Juni 2019, 4. Kyu am 3. Mai 2021»"
   }
 }

@@ -1,27 +1,21 @@
 <script lang="ts">
-  import { danLevel } from '#lib/gradeUtils.ts';
-
   let {
     color,
     color2 = null,
-    isDan = false,
-    grade = '',
+    stripes = 0,
     size = 'md',
     title = ''
   }: {
     color: string;
     /** Second colour of a half belt, drawn as the lower half */
     color2?: string | null;
-    isDan?: boolean;
-    grade?: string;
+    /** Marks near the tip, e.g. one per dan (grade_definitions.stripes) */
+    stripes?: number;
     size?: 'sm' | 'md' | 'lg';
     title?: string;
   } = $props();
 
   const dims = { sm: 'w-7 h-[7px]', md: 'w-11 h-[11px]', lg: 'w-16 h-4' };
-
-  // One stripe per dan (1–6); a dan belt whose level we can't read stays plain black.
-  let stripes = $derived(isDan ? (danLevel(grade) ?? 0) : 0);
 </script>
 
 <span
@@ -55,7 +49,7 @@
   .half {
     background: linear-gradient(to bottom, var(--bc) 50%, var(--bc2) 50%);
   }
-  /* Dan stripes: one light bar per dan near the tip of the black belt */
+  /* Stripes: light bars near the tip (e.g. one per dan on a black belt) */
   .stripes {
     position: absolute;
     top: 0;

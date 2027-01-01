@@ -1,0 +1,75 @@
+# Sports: no sport built into the app
+
+Azumus started at a Judo and Aikido club, but nothing in the code may assume
+a sport. What differs between clubs comes from three places:
+
+1. **The core** every club gets: members, trainings and check-in, events,
+   training plan, trials, member area, reports, API, MCP, integrations.
+2. **Modules** a club switches on or off (grades, Q-Prüfungen, medals, J+S,
+   Daten-Assistent, …). _Planned: phase 2._
+3. **Sport presets**: data only (grade ladder, the club's words, exam program
+   templates, hints for the Daten-Assistent), applied when a club is set up.
+   _Planned: phase 3._
+
+The plan and its phases are in the concept "Azumus verallgemeinern:
+Architektur und Plan" (project docs). This file describes what is built.
+
+## Club identity and sections
+
+`DEFAULT_CLUB_CONFIG` (`src/lib/clubConfigParser.ts`) is Azumus itself with
+no sections. Every deployment sets its own values: `PUBLIC_CLUB_NAME`,
+`PUBLIC_CLUB_URL`, `PUBLIC_CLUB_LOGO`, `PUBLIC_CLUB_SECTIONS` on its Netlify
+site (club instances: `provision.js`, see `docs/CLUB_INSTANCES.md`), or
+`app_settings` from the settings page. JAC Wohlen sets them on its Netlify
+site for all contexts; the demo sets them in `supabase/demo/seed.sql`;
+`supabase/seed.sql` sets the sections for local runs.
+
+## Grade ladders
+
+`grade_definitions` carries what the app used to read out of a grade's name:
+
+| Column    | Meaning                                                                 |
+| --------- | ----------------------------------------------------------------------- |
+| `level`   | Height comparable across sections (higher = more advanced); null = rank |
+| `stripes` | Marks drawn on the belt (`BeltStrip`), e.g. one per dan                 |
+| `isDan`   | A master grade: no registration for it, the black belt badge            |
+
+`highestGrade()` compares `level` (else `gradeRank`); `BeltStrip` draws
+`stripes`. Migration `20270101140000_grade_level_and_stripes.sql` filled both
+for the existing kyu/dan ladders exactly as the app computed them before. A
+new ladder sets them itself. The current-grade RPCs return both.
+
+## The club's words (terms)
+
+Messages name sport-specific words as `[[term]]`; the values are in the
+`term` section of `de.json` and `en.json` (today the JAC words: Dojo, Gurt,
+Q-Prüfung, Judo-Pass, Dan, Schwarzgurt, …). `src/lib/i18n/terms.ts` fills them
+in when a locale loads, before svelte-i18n parses the messages.
+
+- Keep the glossary small: a term only for a word that differs between
+  sports. Other messages are written so they fit every sport (e.g.
+  "Graduierung" instead of "Gurt" where an article would depend on the word).
+- Capitalised variants (`Venue`, `Exam`) exist for English sentence starts.
+- `terms.test.ts` fails for an unknown or unfilled term.
+- Phase 3 lets a preset override the values (`withTerms(messages, overrides)`).
+
+Tests that load `de.json` into svelte-i18n themselves use
+`addMessages('de', withTerms(de))`.
+
+## Other places
+
+- Trainer pictogram: `src/lib/trainerIcon.ts` (one place for every page).
+- Daten-Assistent: the prompt speaks of a sports club; a pass without a
+  section read maps to the club's first section with a ladder
+  (`initialSection()`), not to a fixed one.
+
+## The check
+
+`src/lib/sportNeutral.test.ts` fails for a string literal in `src/` (outside
+tests and the locale files) that names a martial art or its vocabulary
+(Judo, Aikido, Kyu, Dan, Dojo, Tori, Uke, Budo). Comments are fine. The few
+files allowed to are listed in the test, each with its reason.
+
+Known leftovers, for later phases: the Judo and Aikido ladders and the Webling
+group catalog that early migrations insert into every database, the belt
+length on Q-Prüfung registrations, and the J+S default durations (Judo/Aikido).
