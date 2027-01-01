@@ -35,7 +35,7 @@ describe('parseAssistantRequest', () => {
   });
 
   it('rejects unknown kinds and empty requests', () => {
-    expect(code({ kind: 'members', text: 'x' })).toBe('400 invalid_request');
+    expect(code({ kind: 'payments', text: 'x' })).toBe('400 invalid_request');
     expect(code({ kind: 'events' })).toBe('400 invalid_request');
     expect(code({ kind: 'events', text: '   ' })).toBe('400 invalid_request');
     expect(code(null)).toBe('400 invalid_request');

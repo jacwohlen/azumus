@@ -155,5 +155,28 @@ export const ASSISTANT_SCHEMAS: Record<AssistantKind, Schema> = {
       'One entry per event'
     ),
     warnings
+  }),
+
+  members: object({
+    members: arrayOf(
+      object({
+        firstname: text('First name(s) as written'),
+        lastname: text('Last name as written'),
+        birthday: isoDate('Birthday'),
+        email: text('E-mail address as written, empty if none'),
+        mobile: text('Mobile or phone number as written, empty if none'),
+        licenseNumber: text(
+          'Licence or J+S person number (Lizenznummer) as written, empty if none'
+        ),
+        groups: arrayOf(
+          text('One group, category or role, e.g. Aktiv, Junioren, Trainer'),
+          'Groups, categories or roles given for this person'
+        ),
+        confidence,
+        remark
+      }),
+      'One entry per person on the list'
+    ),
+    warnings
   })
 };
