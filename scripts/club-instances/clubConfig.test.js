@@ -88,6 +88,7 @@ describe('authConfig', () => {
     expect(config.uri_allow_list).toBe('https://judo-muster.example.ch');
     expect(config.mailer_templates_magic_link_content).toBe('<p/>');
     expect(config.smtp_sender_name).toBe('Judo Club Muster (Azumus)');
+    expect(config.mailer_otp_length).toBe(8);
   });
 
   it('turns on the OAuth server for the MCP server, with the app’s consent page', () => {

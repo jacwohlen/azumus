@@ -1173,7 +1173,7 @@
       "or": "oder",
       "google": "Mit Google anmelden",
       "checkInbox": "Schau in dein Postfach",
-      "codeSent": "Wir haben dir einen {length}-stelligen Code geschickt an",
+      "codeSent": "Wir haben dir einen Anmeldecode geschickt an",
       "codeLabel": "Anmeldecode",
       "verify": "Anmelden",
       "changeEmail": "Andere E-Mail",

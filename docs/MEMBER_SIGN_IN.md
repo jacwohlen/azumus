@@ -19,7 +19,7 @@ profile via the avatar menu → _Mein Profil_.
 
 ## How it works
 
-1. On the login page the person enters their email and gets a 6-digit code
+1. On the login page the person enters their email and gets an 8-digit code
    (`signInWithOtp`), or uses Google as before.
 2. After the code is verified Supabase marks the email as confirmed. The
    `handle_auth_user_change` trigger then calls `grant_member_access`: if an
@@ -142,7 +142,12 @@ projects set this once in the Supabase dashboard:
    Azumus), paste both again into Prod right after promoting to `prod`;
    Dev, a persistent branch, gets them from `config.toml` with the next
    push to `main` — check that it did.
-3. **Email OTP length** stays at 6 digits (the app expects 6).
+3. **Email OTP length** (Authentication → Sign In / Providers → Email):
+   8 digits, as Supabase's security advisor recommends (`auth_otp_short_length`).
+   The login page accepts both 6 and 8 digits (`src/lib/otpCode.ts`), so a
+   project can switch at any time without a release; a pasted 6-digit code is
+   still verified right away, a typed one with the button. `config.toml` and
+   `authConfig()` for new club instances set 8.
 4. **Confirm email** (Authentication → Sign In / Providers → Email) must be
    **on**. Automatic approval trusts `auth.users.email_confirmed_at`: with
    confirmations off, Supabase sets it on a password sign-up without any
