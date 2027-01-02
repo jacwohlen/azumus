@@ -642,22 +642,19 @@
         "title": "Anwesenheitsübersicht",
         "open": "Wer kam wie oft",
         "period": "Zeitraum",
-        "period3m": "3 Monate",
-        "period12m": "12 Monate",
         "periodAll": "Alle",
-        "since": "Seit {date}",
-        "sinceStart": "Alle erfassten Trainings",
         "sessions": "Trainings",
         "average": "Ø pro Training",
         "persons": "Personen",
         "share": "{attended} von {sessions} Trainings",
         "lastDate": "zuletzt {date}",
-        "never": "im Zeitraum nie da",
+        "never": "in diesem Jahr nie da",
         "asTrainer": "{count}× als Trainer",
         "notOnList": "nicht auf der Liste",
         "notOnListHint": "War da, steht aber nicht (mehr) auf der Teilnehmerliste dieses Trainings",
-        "empty": "In diesem Zeitraum wurde keine Anwesenheit erfasst.",
-        "loadError": "Die Anwesenheit konnte nicht geladen werden."
+        "empty": "Für diesen Zeitraum ist keine Anwesenheit erfasst.",
+        "loadError": "Die Anwesenheit konnte nicht geladen werden.",
+        "neverAll": "nie da"
       }
     },
     "members": {

@@ -1,38 +1,23 @@
 import type { TrainerRole } from './models.ts';
 
-/** The periods a training's attendance overview can show */
-export const ATTENDANCE_PERIODS = ['3m', '12m', 'year', 'all'] as const;
-export type AttendancePeriod = (typeof ATTENDANCE_PERIODS)[number];
-export const DEFAULT_ATTENDANCE_PERIOD: AttendancePeriod = '12m';
+/** The year shown (calendar year), or null for all check-ins */
+export type AttendanceYear = number | null;
 
-export function parseAttendancePeriod(value: string | null): AttendancePeriod {
-  return (ATTENDANCE_PERIODS as readonly string[]).includes(value ?? '')
-    ? (value as AttendancePeriod)
-    : DEFAULT_ATTENDANCE_PERIOD;
+/**
+ * The period from the query: `?year=2026` a calendar year, `?year=all`
+ * every check-in, anything else the current year.
+ */
+export function parseAttendanceYear(value: string | null, today: Date): AttendanceYear {
+  if (value === 'all') return null;
+  const year = Number(value);
+  return Number.isInteger(year) && year >= 1900 && year <= today.getFullYear()
+    ? year
+    : today.getFullYear();
 }
 
-function isoDate(d: Date): string {
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
-/** First day (inclusive, YYYY-MM-DD) of a period, or null for all check-ins */
-export function periodStart(period: AttendancePeriod, today: Date): string | null {
-  const d = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  switch (period) {
-    case '3m':
-      d.setMonth(d.getMonth() - 3);
-      d.setDate(d.getDate() + 1);
-      return isoDate(d);
-    case '12m':
-      d.setFullYear(d.getFullYear() - 1);
-      d.setDate(d.getDate() + 1);
-      return isoDate(d);
-    case 'year':
-      return `${d.getFullYear()}-01-01`;
-    case 'all':
-      return null;
-  }
+/** First and last day (inclusive, YYYY-MM-DD) of a year, null for all check-ins */
+export function yearRange(year: AttendanceYear): { from: string; to: string } | null {
+  return year === null ? null : { from: `${year}-01-01`, to: `${year}-12-31` };
 }
 
 /** One check-in of the training, as `logs` holds it */

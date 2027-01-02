@@ -4,8 +4,8 @@ import { supabaseClient } from '#lib/supabase.ts';
 import { fetchAllRows } from '#lib/assistant/attendance.ts';
 import {
   buildAttendanceOverview,
-  parseAttendancePeriod,
-  periodStart,
+  parseAttendanceYear,
+  yearRange,
   type AttendanceLog,
   type AttendancePerson
 } from '#lib/trainingAttendance.ts';
@@ -14,8 +14,8 @@ import {
 const ID_CHUNK = 200;
 
 export const load: PageLoad = async ({ params, parent, url }) => {
-  const period = parseAttendancePeriod(url.searchParams.get('period'));
-  const from = periodStart(period, new Date());
+  const year = parseAttendanceYear(url.searchParams.get('year'), new Date());
+  const range = yearRange(year);
 
   // The check-ins depend only on the route, so they start alongside the
   // layout's training row instead of waiting for it
@@ -25,7 +25,7 @@ export const load: PageLoad = async ({ params, parent, url }) => {
       .select('date, memberId, trainerRole')
       .eq('trainingId', params.trainingId)
       .not('memberId', 'is', null);
-    if (from) q = q.gte('date', from);
+    if (range) q = q.gte('date', range.from).lte('date', range.to);
     return q.order('date').order('memberId').range(a, b).returns<AttendanceLog[]>();
   });
 
@@ -54,8 +54,7 @@ export const load: PageLoad = async ({ params, parent, url }) => {
   }
 
   return {
-    period,
-    from,
+    year,
     overview: buildAttendanceOverview(logs, people, listIds)
   };
 };

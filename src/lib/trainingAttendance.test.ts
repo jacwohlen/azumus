@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   buildAttendanceOverview,
-  parseAttendancePeriod,
-  periodStart,
+  parseAttendanceYear,
+  yearRange,
   type AttendanceLog
 } from './trainingAttendance.ts';
 
@@ -87,19 +87,19 @@ describe('buildAttendanceOverview', () => {
   });
 });
 
-describe('attendance periods', () => {
+describe('attendance year', () => {
   const today = new Date(2027, 0, 2);
 
-  it('starts each period on the right day', () => {
-    expect(periodStart('3m', today)).toBe('2026-10-03');
-    expect(periodStart('12m', today)).toBe('2026-01-03');
-    expect(periodStart('year', today)).toBe('2027-01-01');
-    expect(periodStart('all', today)).toBeNull();
+  it('reads a past year or all, else the current year', () => {
+    expect(parseAttendanceYear('2025', today)).toBe(2025);
+    expect(parseAttendanceYear('all', today)).toBeNull();
+    expect(parseAttendanceYear(null, today)).toBe(2027);
+    expect(parseAttendanceYear('2030', today)).toBe(2027);
+    expect(parseAttendanceYear('abc', today)).toBe(2027);
   });
 
-  it('falls back to 12 months for an unknown period', () => {
-    expect(parseAttendancePeriod(null)).toBe('12m');
-    expect(parseAttendancePeriod('week')).toBe('12m');
-    expect(parseAttendancePeriod('all')).toBe('all');
+  it('covers the calendar year', () => {
+    expect(yearRange(2026)).toEqual({ from: '2026-01-01', to: '2026-12-31' });
+    expect(yearRange(null)).toBeNull();
   });
 });

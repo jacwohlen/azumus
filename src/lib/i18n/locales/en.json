@@ -642,22 +642,19 @@
         "title": "Attendance overview",
         "open": "Who came how often",
         "period": "Period",
-        "period3m": "3 months",
-        "period12m": "12 months",
         "periodAll": "All",
-        "since": "Since {date}",
-        "sinceStart": "All recorded sessions",
         "sessions": "Sessions",
         "average": "Avg. per session",
         "persons": "People",
         "share": "{attended} of {sessions} sessions",
         "lastDate": "last {date}",
-        "never": "not there in this period",
+        "never": "not there this year",
         "asTrainer": "{count}× as trainer",
         "notOnList": "not on the list",
         "notOnListHint": "Came, but is not (or no longer) on this training's participant list",
-        "empty": "No attendance was recorded in this period.",
-        "loadError": "The attendance could not be loaded."
+        "empty": "No attendance is recorded for this period.",
+        "loadError": "The attendance could not be loaded.",
+        "neverAll": "never there"
       }
     },
     "members": {
