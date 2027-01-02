@@ -14,7 +14,8 @@
     faArrowLeft,
     faEdit,
     faTrash,
-    faUserTie
+    faUserTie,
+    faChartColumn
   } from '@fortawesome/free-solid-svg-icons';
   import { supabaseClient } from '#lib/supabase.ts';
   import { invalidateQueryCache } from '#lib/queryCache.ts';
@@ -143,5 +144,11 @@
 {/if}
 
 <!-- Logs section -->
-<h3>{$_('page.trainings.logs')}</h3>
+<div class="flex items-center justify-between gap-3 mb-2">
+  <h3 class="mb-0!">{$_('page.trainings.logs')}</h3>
+  <a href="/dashboard/trainings/{data.id}/attendance" class="btn btn-sm preset-tonal-surface">
+    <Fa icon={faChartColumn} />
+    <span>{$_('page.trainings.overview.open')}</span>
+  </a>
+</div>
 <LogList trainingId={data.id} initialLogs={data.logSummaries} />
