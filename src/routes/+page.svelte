@@ -19,6 +19,7 @@
   import { onDestroy, tick } from 'svelte';
   import { checkEmail, emailReachable } from '#lib/emailCheck.ts';
   import { isValidEmail } from '#lib/emailAddress.ts';
+  import { OTP_MAX_LENGTH, isCompleteOtp, normalizeOtp, shouldAutoVerify } from '#lib/otpCode.ts';
   import EmailSuggestion from '#lib/components/EmailSuggestion.svelte';
   import type { ActionData, PageData } from './$types';
 
@@ -51,14 +52,14 @@
   // Passwordless sign-in: members enter the email the club has on file, get a
   // one-time code and are in. Accounts whose email matches a member record are
   // approved automatically (see 20260926090100_member_self_service.sql).
-  // Must match auth.email.otp_length in supabase/config.toml.
-  const OTP_LENGTH = 6;
   const RESEND_SECONDS = 60;
 
   let step: 'email' | 'code' = $state('email');
   // Prefilled when the form was submitted natively before hydration finished.
   let email = $state(page.url.searchParams.get('email') ?? '');
   let code = $state('');
+  // The code before the last input, to tell a pasted code from typed digits
+  let previousCode = '';
   let busy = $state(false);
   let otpError = $state('');
   // A likely typo in the address ("Meintest du …?"), and the address the
@@ -114,7 +115,7 @@
       return;
     }
     step = 'code';
-    code = '';
+    code = previousCode = '';
     startResendCountdown();
     await tick();
     codeInput?.focus();
@@ -122,7 +123,7 @@
 
   async function verifyCode(e?: Event) {
     e?.preventDefault();
-    if (busy || code.length !== OTP_LENGTH) return;
+    if (busy || !isCompleteOtp(code)) return;
     otpError = '';
     busy = true;
     const { error: verifyError } = await supabaseClient.auth.verifyOtp({
@@ -132,7 +133,7 @@
     });
     if (verifyError) {
       busy = false;
-      code = '';
+      code = previousCode = '';
       otpError = authErrorMessage(verifyError, 'page.login.errorCode');
       codeInput?.focus();
       return;
@@ -143,13 +144,15 @@
   }
 
   function onCodeInput() {
-    code = code.replace(/\D/g, '').slice(0, OTP_LENGTH);
-    if (code.length === OTP_LENGTH) verifyCode();
+    code = normalizeOtp(code);
+    const previous = previousCode;
+    previousCode = code;
+    if (shouldAutoVerify(code, previous)) verifyCode();
   }
 
   function changeEmail() {
     step = 'email';
-    code = '';
+    code = previousCode = '';
     otpError = '';
   }
 
@@ -360,7 +363,7 @@
               <div class="space-y-1">
                 <h2 class="font-semibold">{$_('page.login.checkInbox')}</h2>
                 <p class="text-sm text-surface-600-400">
-                  {$_('page.login.codeSent', { values: { length: OTP_LENGTH } })}
+                  {$_('page.login.codeSent')}
                   <strong class="break-all">{email}</strong>
                 </p>
               </div>
@@ -374,8 +377,8 @@
                   autocomplete="one-time-code"
                   inputmode="numeric"
                   pattern="[0-9]*"
-                  maxlength={OTP_LENGTH}
-                  placeholder={'•'.repeat(OTP_LENGTH)}
+                  maxlength={OTP_MAX_LENGTH}
+                  placeholder={'•'.repeat(OTP_MAX_LENGTH)}
                   aria-label={$_('page.login.codeLabel')}
                   bind:value={code}
                   oninput={onCodeInput}
@@ -386,7 +389,7 @@
               <button
                 class="btn preset-filled-primary-500 w-full"
                 type="submit"
-                disabled={busy || code.length !== OTP_LENGTH}
+                disabled={busy || !isCompleteOtp(code)}
               >
                 {#if busy}
                   <Fa icon={faSpinner} spin />

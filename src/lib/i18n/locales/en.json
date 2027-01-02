@@ -1173,7 +1173,7 @@
       "or": "or",
       "google": "Continue with Google",
       "checkInbox": "Check your inbox",
-      "codeSent": "We sent a {length}-digit code to",
+      "codeSent": "We sent a sign-in code to",
       "codeLabel": "Sign-in code",
       "verify": "Sign in",
       "changeEmail": "Different email",

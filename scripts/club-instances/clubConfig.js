@@ -203,7 +203,7 @@ export function authConfig(club, op, signInCodeTemplate) {
     security_refresh_token_reuse_interval: 10,
     mailer_autoconfirm: false,
     mailer_secure_email_change_enabled: true,
-    mailer_otp_length: 6,
+    mailer_otp_length: 8,
     mailer_otp_exp: 3600,
     mailer_subjects_magic_link: subject,
     mailer_templates_magic_link_content: signInCodeTemplate,
