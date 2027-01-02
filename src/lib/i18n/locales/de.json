@@ -637,7 +637,28 @@
       "removeTrialConfirm": "{name} ist im Probetraining. Ist es das letzte Training, wird {name} als «nicht erschienen» gemeldet, damit jemand nachfragt. Trotzdem entfernen?",
       "trialNoShowReported": "{name} wurde als «nicht erschienen» gemeldet.",
       "removeParticipantError": "Teilnehmer konnte nicht entfernt werden",
-      "trialFrom": "Probetraining ab {date}"
+      "trialFrom": "Probetraining ab {date}",
+      "overview": {
+        "title": "Anwesenheitsübersicht",
+        "open": "Wer kam wie oft",
+        "period": "Zeitraum",
+        "period3m": "3 Monate",
+        "period12m": "12 Monate",
+        "periodAll": "Alle",
+        "since": "Seit {date}",
+        "sinceStart": "Alle erfassten Trainings",
+        "sessions": "Trainings",
+        "average": "Ø pro Training",
+        "persons": "Personen",
+        "share": "{attended} von {sessions} Trainings",
+        "lastDate": "zuletzt {date}",
+        "never": "im Zeitraum nie da",
+        "asTrainer": "{count}× als Trainer",
+        "notOnList": "nicht auf der Liste",
+        "notOnListHint": "War da, steht aber nicht (mehr) auf der Teilnehmerliste dieses Trainings",
+        "empty": "In diesem Zeitraum wurde keine Anwesenheit erfasst.",
+        "loadError": "Die Anwesenheit konnte nicht geladen werden."
+      }
     },
     "members": {
       "title": "Mitglieder",

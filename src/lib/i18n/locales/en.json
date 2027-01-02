@@ -637,7 +637,28 @@
       "removeTrialConfirm": "{name} is in a trial. If this is their last training, {name} is reported as a no-show so someone follows up. Remove anyway?",
       "trialNoShowReported": "{name} was reported as a no-show.",
       "removeParticipantError": "Participant could not be removed",
-      "trialFrom": "Trial from {date}"
+      "trialFrom": "Trial from {date}",
+      "overview": {
+        "title": "Attendance overview",
+        "open": "Who came how often",
+        "period": "Period",
+        "period3m": "3 months",
+        "period12m": "12 months",
+        "periodAll": "All",
+        "since": "Since {date}",
+        "sinceStart": "All recorded sessions",
+        "sessions": "Sessions",
+        "average": "Avg. per session",
+        "persons": "People",
+        "share": "{attended} of {sessions} sessions",
+        "lastDate": "last {date}",
+        "never": "not there in this period",
+        "asTrainer": "{count}× as trainer",
+        "notOnList": "not on the list",
+        "notOnListHint": "Came, but is not (or no longer) on this training's participant list",
+        "empty": "No attendance was recorded in this period.",
+        "loadError": "The attendance could not be loaded."
+      }
     },
     "members": {
       "title": "Members",
