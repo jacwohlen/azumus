@@ -15,7 +15,6 @@
     faChevronRight,
     faCalendarDays,
     faChildReaching,
-    faBan,
     faBookOpen,
     faExclamationTriangle,
     faCalendarCheck,
@@ -31,8 +30,6 @@
     ? Math.round(recent.reduce((a, l) => a + l.count, 0) / recent.length)
     : 0;
   const last = data.logs[0]?.date;
-  const bars = data.logs.slice(0, 26).reverse();
-  const max = Math.max(1, ...bars.map((b) => b.count));
   const sess = new Map(data.sessions.map((s) => [s.date, s]));
   const brk = (date: string) => data.breaks.find((b) => b.date_from <= date && date <= b.date_to);
   // upcoming dates: next 4 weekdays
@@ -53,8 +50,8 @@
   const people = [...data.people]
     .filter((p) => p.members)
     .sort((a, b) => a.members.lastname.localeCompare(b.members.lastname));
-  const byYear = Object.entries(
-    Object.groupBy(data.logs.slice(0, 14), (l) => l.date.slice(0, 4))
+  const byMonth = Object.entries(
+    Object.groupBy(data.logs.slice(0, 9), (l) => l.date.slice(0, 7))
   ).sort((a, b) => b[0].localeCompare(a[0]));
 </script>
 
@@ -109,28 +106,17 @@
   {/each}
 </section>
 
-<!-- 4: trend + link to "Wer kam wie oft" as one card -->
+<!-- 4: same entry card as "Trainingsplanung" on the trainings list -->
 <a
   href="/dashboard/trainings/{data.id}/attendance"
-  class="card border border-surface-200-800 p-3 mb-6 flex items-end gap-3 hover:bg-surface-100-900 transition-colors"
+  class="card border border-surface-200-800 flex items-center gap-3 px-3 py-2.5 mb-6 hover:bg-surface-100-900 transition-colors"
 >
+  <div class="entity-badge text-primary-600-400"><Fa icon={faChartColumn} size="lg" /></div>
   <div class="flex-1 min-w-0">
-    <div class="flex items-center gap-2 text-sm font-semibold mb-2">
-      <Fa icon={faChartColumn} class="text-primary-600-400" />Wer kam wie oft
-    </div>
-    <div class="flex items-end gap-[3px] h-12" aria-hidden="true">
-      {#each bars as b (b.date)}<span
-          class="flex-1 rounded-t-sm"
-          style="background: var(--color-primary-500); opacity: .75; height: {(Number(b.count) /
-            max) *
-            100}%"
-        ></span>{/each}
-    </div>
-    <div class="text-xs text-surface-600-400 mt-1">
-      Teilnehmende der letzten {bars.length} Trainings
-    </div>
+    <p class="font-semibold truncate">Wer kam wie oft</p>
+    <p class="text-sm text-surface-600-400 truncate">Anwesenheit pro Person über das Jahr</p>
   </div>
-  <Fa icon={faChevronRight} class="text-surface-400-600 flex-none mb-6" />
+  <Fa icon={faChevronRight} class="text-surface-400-600 flex-none" />
 </a>
 
 <!-- 5: one view switch (PillToggle) instead of a bare list -->
@@ -148,85 +134,93 @@
 </div>
 
 {#if tab === 'dates'}
-  <!-- 6: upcoming dates from the training plan -->
-  <h3 class="mb-2!">Nächste Termine</h3>
-  <section class="card border border-surface-200-800 px-2 py-1 mb-6">
-    <ol class="divide-y divide-surface-200-800">
-      {#each next as date (date)}
-        {@const s = sess.get(date)}{@const b = brk(date)}{@const off =
-          s?.cancelled ?? b?.cancels_training ?? false}
-        <li class="flex items-center gap-3 py-2 px-2 {off ? 'opacity-60' : ''}">
-          <div class="text-center flex-none w-14">
-            <p class="text-xs text-surface-600-400 uppercase">{wd(date)}</p>
-            <p class="font-bold text-sm">{dayjs(date).format('DD.MM.')}</p>
-          </div>
-          <div class="flex-1 min-w-0 text-sm">
-            {#if off}<span class="chip preset-tonal-warning text-xs"
-                ><Fa icon={faBan} size="xs" />Fällt aus{b ? ` · ${b.title}` : ''}</span
+  <div class="space-y-4">
+    <!-- 6: upcoming dates, rows as on the training plan page -->
+    <section>
+      <h3 class="mb-1.5!">Nächste Termine</h3>
+      <ul
+        class="card border border-surface-200-800 divide-y divide-surface-200-800 overflow-hidden"
+      >
+        {#each next as date (date)}
+          {@const s = sess.get(date)}{@const b = brk(date)}{@const off =
+            s?.cancelled ?? b?.cancels_training ?? false}
+          <li
+            class="flex items-center gap-3 px-3 py-2.5 text-sm {off ? 'preset-tonal-warning' : ''}"
+          >
+            <div class="w-12 flex-none text-center leading-tight">
+              <span class="block text-xs text-surface-600-400">{wd(date)}</span><span
+                class="font-semibold tabular-nums">{dayjs(date).format('DD.MM.')}</span
               >
-            {:else}
-              <p class="truncate font-medium">{s?.topic ?? 'Thema offen'}</p>
-              <p class="truncate text-xs text-surface-600-400">
-                {s?.trainer ? `${s.trainer.firstname} ${s.trainer.lastname}` : 'Trainer offen'}
-              </p>
-            {/if}
-          </div>
-          <Fa icon={faChevronRight} class="text-surface-400-600 flex-none" />
-        </li>
-      {/each}
-    </ol>
-  </section>
-
-  <!-- 7: past dates: who led and what, warning only when really missing -->
-  <h3 class="mb-2!">Vergangene Trainings</h3>
-  {#each byYear as [year, logs] (year)}
-    <p class="text-xs font-semibold text-surface-600-400 uppercase mt-2 mb-1">{year}</p>
-    <section class="card border border-surface-200-800 px-2 py-1 mb-3">
-      <ol class="divide-y divide-surface-200-800">
-        {#each logs ?? [] as l (l.date)}
-          {@const s = sess.get(l.date)}
-          <li>
-            <a
-              href="/dashboard/trainings/{data.id}/{l.date}"
-              class="flex items-center gap-3 py-2 px-2 rounded hover:bg-surface-100-900"
-            >
-              <div class="text-center flex-none w-14">
-                <p class="text-xs text-surface-600-400 uppercase">{wd(l.date)}</p>
-                <p class="font-bold text-sm">{dayjs(l.date).format('DD.MM.')}</p>
-              </div>
-              <div class="flex-1 min-w-0 text-sm">
-                <p class="truncate font-medium">{s?.topic ?? '–'}</p>
-                <p class="truncate text-xs text-surface-600-400 flex items-center gap-1">
-                  {#if l.totalTrainerCount > 0}<img
-                      class="inline-block w-3"
-                      src={trainerIcon}
-                      alt=""
-                    />{s?.trainer
-                      ? `${s.trainer.firstname} ${s.trainer.lastname}`
-                      : `${l.totalTrainerCount} Trainer`}{:else}<span class="text-warning-700-300"
-                      ><Fa icon={faExclamationTriangle} size="xs" class="inline" /> kein Trainer erfasst</span
-                    >{/if}
-                  {#if l.hasLessonPlan}<span title="Lektionsplan"
-                      >· <Fa icon={faBookOpen} size="xs" class="inline" /></span
-                    >{/if}
-                </p>
-              </div>
-              <span class="tabular-nums text-right flex-none"
-                ><span class="font-semibold">{l.count}</span><span
-                  class="block text-xs text-surface-600-400">da</span
-                ></span
-              >
-              <Fa icon={faChevronRight} class="text-surface-400-600 flex-none" />
-            </a>
+            </div>
+            <div class="flex-1 min-w-0">
+              {#if off}<span class="font-semibold">Fällt aus</span>{#if b}<span
+                    class="block text-xs opacity-80">{b.title}</span
+                  >{/if}
+              {:else}
+                <span class="block truncate font-medium">{s?.topic ?? 'Thema offen'}</span>
+                <span class="block truncate text-xs text-surface-600-400"
+                  >{s?.trainer
+                    ? `${s.trainer.firstname} ${s.trainer.lastname}`
+                    : 'Trainer offen'}</span
+                >
+              {/if}
+            </div>
           </li>
         {/each}
-      </ol>
+      </ul>
     </section>
-  {/each}
-  <button class="btn preset-tonal-surface w-full mt-2">Ältere anzeigen</button>
+
+    <!-- 7: past dates by month, like the training plan -->
+    {#each byMonth as [month, logs] (month)}
+      <section>
+        <h3 class="mb-1.5!">{dayjs(month + '-01').format('MMMM YYYY')}</h3>
+        <ul
+          class="card border border-surface-200-800 divide-y divide-surface-200-800 overflow-hidden"
+        >
+          {#each logs ?? [] as l (l.date)}
+            {@const s = sess.get(l.date)}
+            <li>
+              <a
+                href="/dashboard/trainings/{data.id}/{l.date}"
+                class="flex items-center gap-3 px-3 py-2.5 text-sm hover:bg-surface-100-900 transition-colors"
+              >
+                <div class="w-12 flex-none text-center leading-tight">
+                  <span class="block text-xs text-surface-600-400">{wd(l.date)}</span><span
+                    class="font-semibold tabular-nums">{dayjs(l.date).format('DD.MM.')}</span
+                  >
+                </div>
+                <div class="flex-1 min-w-0">
+                  <span class="block truncate font-medium">{s?.topic ?? 'Kein Thema geplant'}</span>
+                  <span class="truncate text-xs text-surface-600-400 flex items-center gap-1">
+                    {#if l.totalTrainerCount > 0}<img
+                        class="inline-block w-3"
+                        src={trainerIcon}
+                        alt=""
+                      />{s?.trainer
+                        ? `${s.trainer.firstname} ${s.trainer.lastname}`
+                        : `${l.totalTrainerCount} Trainer`}{:else}<span class="text-warning-700-300"
+                        ><Fa icon={faExclamationTriangle} size="xs" class="inline" /> kein Trainer erfasst</span
+                      >{/if}
+                    {#if l.hasLessonPlan}<span title="Lektionsplan"
+                        >· <Fa icon={faBookOpen} size="xs" class="inline" /></span
+                      >{/if}
+                  </span>
+                </div>
+                <span class="chip preset-tonal-surface text-xs tabular-nums flex-none"
+                  ><Fa icon={faUsers} size="xs" />{l.count}</span
+                >
+                <Fa icon={faChevronRight} class="text-surface-400-600 flex-none" />
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </section>
+    {/each}
+    <button class="btn preset-tonal-surface w-full">Ältere anzeigen</button>
+  </div>
 {:else}
-  <section class="card border border-surface-200-800 px-2 py-1">
-    <ol class="divide-y divide-surface-200-800">
+  <section>
+    <ol class="card border border-surface-200-800 divide-y divide-surface-200-800 overflow-hidden">
       {#each people as p (p.memberId)}
         <li>
           <a
